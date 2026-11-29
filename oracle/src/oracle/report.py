@@ -91,6 +91,23 @@ def render_markdown(report: dict[str, Any]) -> str:
             )
         lines.append("")
 
+    if any("observations" in s for s in report.get("steps", [])):
+        lines.extend(
+            [
+                "## Observation comparisons",
+                "",
+                "| Step | Signal | Outcome | Reason |",
+                "|------|--------|---------|--------|",
+            ]
+        )
+        for step in report["steps"]:
+            for comparison in step.get("observations", {}).get("comparisons", []):
+                lines.append(
+                    f"| {step['index']} | {comparison['signal']} | "
+                    f"{comparison['outcome']} | `{comparison['reason']}` |"
+                )
+        lines.append("")
+
     # timing
     timing = report.get("timing", {})
     if timing:

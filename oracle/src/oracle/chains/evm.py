@@ -6,6 +6,7 @@ from typing import Any
 
 from eth_abi import decode as abi_decode
 from eth_utils import event_abi_to_log_topic
+from eth_utils.abi import collapse_if_tuple
 from web3 import Web3
 from web3.exceptions import ContractLogicError
 
@@ -181,7 +182,7 @@ class AnvilChain(ChainAdapter):
         if not outputs:
             value: Any = None
         else:
-            decoded = abi_decode([o["type"] for o in outputs], raw)
+            decoded = abi_decode([collapse_if_tuple(o) for o in outputs], raw)
             value = list(decoded) if len(outputs) > 1 else decoded[0]
         return DryRunOutcome(
             "success",
@@ -229,6 +230,14 @@ class AnvilChain(ChainAdapter):
             block_hash=receipt.blockHash.hex(),
             gas_used=receipt.gasUsed,
             events=events,
+            raw_events=[
+                {
+                    "address": log.address,
+                    "topics": ["0x" + bytes(t).hex() for t in log.topics],
+                    "data": "0x" + bytes(log.data).hex(),
+                }
+                for log in receipt.logs
+            ],
         )
 
     def _decode_log(self, log) -> dict:
@@ -244,7 +253,7 @@ class AnvilChain(ChainAdapter):
         args = []
         for k, inp in enumerate(indexed):
             topic_word = log.topics[k + 1]
-            if inp["type"] in ("string", "bytes") or "[" in inp["type"]:
+            if inp["type"] in ("string", "bytes", "tuple") or "[" in inp["type"]:
                 args.append(
                     {"name": inp["name"], "value": "0x" + bytes(topic_word).hex()}
                 )
@@ -252,7 +261,7 @@ class AnvilChain(ChainAdapter):
                 (v,) = abi_decode([inp["type"]], bytes(topic_word))
                 args.append({"name": inp["name"], "value": norm_value(v)})
         if plain:
-            decoded = abi_decode([i["type"] for i in plain], bytes(log.data))
+            decoded = abi_decode([collapse_if_tuple(i) for i in plain], bytes(log.data))
             for inp, v in zip(plain, decoded, strict=True):
                 args.append({"name": inp["name"], "value": norm_value(v)})
         # restore declaration order

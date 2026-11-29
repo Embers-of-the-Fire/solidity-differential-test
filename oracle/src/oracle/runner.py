@@ -10,6 +10,7 @@ from .accounts import LabelResolver, default_accounts
 from .chains import AnvilChain, ChainAdapter, ContractsNodeChain
 from .compare import compare_compile, compare_deploy, compare_step
 from .compilers import CompileOutcome, compile_solang, compile_solc, tool_versions
+from .observations import compare_reference_step
 from .schema import Divergence, StepChainResult, dumps
 from .spec import TestSpec
 from .timing import Timer, now_epoch, now_iso
@@ -190,13 +191,26 @@ class DifferentialRunner:
                             "snapshot_ms": snap_ms,
                         }
                         step_report["timing"][f"{name}_total_ms"] = t_step.elapsed_ms
-                    step_divs = compare_step(
-                        i,
-                        results["evm"],
-                        results["polkadot"],
-                        spec.oracle,
-                        function=step.function,
-                    )
+                    if spec.profile == "reference":
+                        step_divs, observations = compare_reference_step(
+                            i,
+                            results["evm"],
+                            results["polkadot"],
+                            spec.oracle,
+                            step.function,
+                            len(step.args),
+                            solc_out.artifacts["abi"],
+                            self.labels,
+                        )
+                        step_report["observations"] = observations
+                    else:
+                        step_divs = compare_step(
+                            i,
+                            results["evm"],
+                            results["polkadot"],
+                            spec.oracle,
+                            function=step.function,
+                        )
                     for d in step_divs:
                         self.log(f"  DIVERGENCE {d.kind}: {d.detail}")
                     step_report["divergences"] = [d.to_dict() for d in step_divs]

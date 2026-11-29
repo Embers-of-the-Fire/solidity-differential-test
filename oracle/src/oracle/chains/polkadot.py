@@ -8,10 +8,11 @@ import tempfile
 from pathlib import Path
 from typing import Any
 
-from scalecodec.base import ScaleBytes
+from scalecodec.base import ScaleBytes, ScaleDecoder
+from scalecodec.types import Str
 from scalecodec.utils.ss58 import ss58_decode
 from substrateinterface import Keypair, SubstrateInterface
-from substrateinterface.contracts import ContractCode
+from substrateinterface.contracts import ContractCode, ContractEvent
 
 from ..accounts import LabelResolver
 from ..scalemini import (
@@ -26,6 +27,50 @@ from .base import ChainAdapter, DeployOutcome, free_port
 
 GENEROUS_GAS = {"ref_time": 900_000_000_000, "proof_size": 8_000_000}
 CHILD_STORAGE_PREFIX = b":child_storage:default:"
+
+
+def _scale_observation(value: Any) -> Any:
+    """Preserve byte vectors before scalecodec renders them as UTF-8 strings."""
+    if isinstance(value, Str):
+        return value.value
+    if isinstance(value, ScaleDecoder):
+        decoded = value.value_object
+        return _scale_observation(decoded if decoded is not None else value.value)
+    if isinstance(value, dict):
+        return {k: _scale_observation(v) for k, v in value.items()}
+    if isinstance(value, (list, tuple)):
+        return [_scale_observation(v) for v in value]
+    return norm_value(value)
+
+
+def _raw_contract_event(event) -> dict:
+    raw = norm_value(event.value)
+    try:
+        # Read the byte-preserving SCALE object before its UTF-8 rendering.
+        data = event["event"][1][1]["data"].value_object
+        raw["data_hex"] = "0x" + bytes(data).hex()
+    except Exception:
+        raw["data_hex"] = None
+    return raw
+
+
+class _ObservationEvent(ContractEvent):
+    def process(self):
+        event_id = self.process_type("u8").value
+        event = self.contract_metadata.get_event_data(event_id)
+        args = []
+        for argument in event["args"]:
+            kind = self.contract_metadata.get_type_string_for_metadata_type(
+                argument["type"]["type"]
+            )
+            value = self.process_type(kind)
+            args.append(
+                {
+                    "name": argument["label"],
+                    "value": _scale_observation(value),
+                }
+            )
+        return {"name": event["label"], "args": args}
 
 
 class ContractsNodeChain(ChainAdapter):
@@ -98,12 +143,20 @@ class ContractsNodeChain(ChainAdapter):
     def _keypair(self, label: str) -> Keypair:
         return self._keypairs[label]
 
-    def _decode_return_value(self, method: str, data: bytes) -> Any:
+    def _decode_return_value(
+        self, method: str, data: bytes, *, observation: bool = False
+    ) -> Any:
         type_string = self.contract.metadata.get_return_type_string_for_message(method)
         if type_string is None:
             return None
         obj = self.substrate.create_scale_object(type_string)
         obj.decode(ScaleBytes(data))
+        if observation:
+            try:
+                typed = {"value": _scale_observation(obj)}
+            except Exception:
+                typed = None
+            return norm_value(obj.value), typed
         return norm_value(obj.value)
 
     # -- contract lifecycle --------------------------------------------------
@@ -187,14 +240,19 @@ class ContractsNodeChain(ChainAdapter):
                 debug_message=debug,
             )
         try:
-            value = self._decode_return_value(step.function, data)
+            decoded = self._decode_return_value(step.function, data, observation=True)
+            value, observation = (
+                decoded if decoded is not None else (None, {"value": None})
+            )
         except Exception:
             value = None
+            observation = None
         return DryRunOutcome(
             "success",
             return_value=value,
             return_data_raw=ok["data"],
             debug_message=debug,
+            decoded_observation=observation,
         )
 
     def transact(self, step: StepSpec) -> TxOutcome:
@@ -213,6 +271,7 @@ class ContractsNodeChain(ChainAdapter):
         # any pallet-contracts module failure reverts the contract's state
         status = "success" if receipt.is_success else "revert"
         events = []
+        observations = []
         if status == "success":
             try:
                 for ce in receipt.contract_events or []:
@@ -241,6 +300,18 @@ class ContractsNodeChain(ChainAdapter):
                                 ),
                             }
                         )
+            try:
+                for ce in receipt.contract_events or []:
+                    # ContractEvent mutates args shared by repeated instances.
+                    independent = _ObservationEvent(
+                        data=ScaleBytes(bytes(ce.data.data)),
+                        runtime_config=self.substrate.runtime_config,
+                        contract_metadata=self.contract.metadata,
+                    )
+                    independent.decode()
+                    observations.append(independent.value)
+            except Exception:
+                observations = None
         gas = None
         for e in receipt.triggered_events or []:
             if e.value.get("event_id") == "ExtrinsicSuccess":
@@ -252,6 +323,13 @@ class ContractsNodeChain(ChainAdapter):
             block_hash=receipt.block_hash,
             gas_used=gas,
             events=events,
+            decoded_observations=observations,
+            raw_events=[
+                _raw_contract_event(e)
+                for e in receipt.triggered_events or []
+                if e.value.get("module_id") == "Contracts"
+                and e.value.get("event_id") == "ContractEmitted"
+            ],
             error=None if receipt.is_success else str(receipt.error_message),
         )
 

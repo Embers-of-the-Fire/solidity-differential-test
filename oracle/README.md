@@ -114,9 +114,9 @@ Step fields:
 
 `profile` is `legacy` (the default, preserving existing specifications) or
 `reference` (standard Solidity as implemented by solc/EVM, compared with
-Solang/Polkadot). The profile is recorded in every report; selecting it does
-not change comparison rules, divergence signatures, or verdicts. New campaign
-specifications should opt into `reference`; old replay inputs remain `legacy`.
+Solang/Polkadot). New campaign specifications should opt into `reference`;
+old replay inputs remain `legacy`. Legacy comparison rules and signatures are
+preserved. The reference profile uses the typed observations described below.
 
 Optional `assessments` is keyed by divergence `signature` and records a
 human-reviewed `reason` plus an optional `note`. Valid reasons are
@@ -133,7 +133,8 @@ counts, not deduplicated root-cause clusters.
 The reference is standard Solidity/solc-EVM behavior. Checked arithmetic,
 ABI values, rollback, getters/state, events, raw storage, addresses, bytes,
 environment values, reentrancy, and value transfers are compared using the
-signals described below; raw storage uses the configured normalization mode.
+signals described below. Legacy raw storage uses the configured normalization
+mode. Reference raw storage is diagnostic evidence.
 Gas/weight is excluded by default because the models are incomparable, and
 block metadata/balances are trace-only. A documented Polkadot limitation is
 still a broad candidate but is excluded from the strict compiler-defect
@@ -203,6 +204,46 @@ address returned on both chains compares equal regardless of the 20-byte
 - `exact`: raw key->value map equality (only meaningful for same-target setups).
 - `off`: storage is recorded in the report but not compared.
 
+### Reference-profile observations
+
+Reference reports add `steps[i].observations` alongside the original outcomes.
+The solc ABI supplies the declared return and event types. Typed values cover
+integers, booleans, strings, bytes, addresses, arrays, and tuples/structs.
+Explicit getter/query steps and function returns provide logical state evidence.
+State coverage depends on the queries included in the specification.
+
+Each observation retains its ABI types, encoding, logical value, and decoding
+reason. Each signal comparison records an outcome and reason, including disabled
+or unavailable signals. Markdown reports show these comparison labels. Original
+decoded returns/events, raw return data, and raw storage stay in the JSON report.
+Transactions also retain `raw_events`, including EVM topics/data and Polkadot
+event records with byte-preserving `data_hex` when available.
+
+The reference profile treats storage snapshots and their configured summaries
+as diagnostics in every storage mode. Packing, signed-cell rendering, and stale
+tracked slots can differ independently of getter values. Storage diagnostics
+include both summaries, native encodings, and raw-map equality. They do not
+produce reference-profile `STORAGE_MISMATCH` divergences.
+
+Polkadot `decoded_observation` and `decoded_observations` retain byte-preserving
+SCALE values and independently decoded event payloads. This handles empty byte
+vectors rendered as `""` and UTF-8 byte content that starts with `0x`. Known
+addresses map through the existing account labels, and zero addresses map to
+`$zero`. Unknown native addresses retain their full encoding and width.
+
+`substrate-interface` 1.8.1 shares mutable argument metadata among repeated
+`ContractEvent` instances. Independently decoding retained payloads avoids
+repeating the final event's arguments. The comparison reason
+`independent_event_payload_decode` exposes this correction while retaining the
+legacy decoded list. Genuine independently decoded payload differences still
+produce `EVENT_MISMATCH`.
+
+Dynamic indexed EVM event arguments are hashes. Polkadot decoded arguments
+retain their target representation. These observations carry
+`indexed_topic_representation`; differing representations remain divergences,
+and uninterpretable equal representations are marked inconclusive. Invalid
+typed returns remain visible as divergences.
+
 ## Divergence kinds
 
 `COMPILE_ASYMMETRY`, `DEPLOY_MISMATCH`, `STATUS_MISMATCH`, `RETURN_MISMATCH`,
@@ -222,6 +263,11 @@ type-shape pair, reason-class pair, first structural event difference,
 storage mode tag) — deliberately not the values themselves. The report's
 `earliest_divergence` field (point + signature) identifies the causal head
 of a witness; the agent's dedup and reduction are defined over it.
+
+Reference return signatures use `typed(<ABI-output-types>)/<decoding-reasons>`
+as their relation. Argument values and dynamic-array lengths can shrink while
+this identity stays stable. Storage diagnostics cannot become the earliest
+reference divergence. Other kinds reuse the existing structural signatures.
 
 ## Execution modes
 

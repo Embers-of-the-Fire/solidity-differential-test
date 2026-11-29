@@ -2,7 +2,7 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T07:30:00Z. Milestone 2 (reference profile) implementation
+Updated at 2026-11-29T07:23:30Z. Milestone 3 (oracle observations) implementation
 and validation are complete; changes are uncommitted.
 
 ## Current objective
@@ -55,12 +55,76 @@ current state.
 
 ## Active milestone and next action
 
-Milestone 2 (reference profile) is implemented and recorded as complete in
-`plans/2-reference-profile.md`. Milestone 1 still needs its concise family-level
-baseline summary. Next code work is Milestone 3 (typed oracle observations and
-representation-artifact regressions), subject to checking existing
-implementation before adding machinery. No new campaign or paid model run is
-active.
+Milestones 2 and 3 are implemented and recorded as complete in their plans.
+Milestone 1 still needs its concise family-level baseline summary. Milestone 4
+(classification/preflight) is the next planned implementation milestone.
+This session implemented only Milestone 3. No new campaign or paid model run
+is active.
+
+### Milestone 3 implementation evidence (2026-11-29)
+
+- Reused the existing comparator, account resolver, storage summaries,
+  signatures, executor, and reducer. Added reference-profile typed
+  observations in `oracle/src/oracle/observations.py`, selected by `runner.py`.
+  Legacy comparison rules and signatures retain their existing path.
+- Reference observations use declared solc ABI types for explicit returns and
+  getter queries. They support bytes, addresses, primitive values, arrays,
+  tuples/structs, and multiple outputs. State coverage follows the explicit
+  queries in the specification. Raw storage is diagnostic for this profile
+  in all configured storage modes.
+- JSON reports retain original decoded values and raw return data/storage,
+  add raw transaction events and lossless SCALE observations, and record
+  comparison outcomes/reasons. Markdown renders the comparison labels.
+  Indexed dynamic topic representations remain visible as divergences or
+  inconclusive observations. Invalid typed returns remain divergences.
+- `oracle/tests/test_observations.py` adds 14 cases. Regressions cover packing,
+  signed-cell rendering, stale tracked slots, empty bytes, byte content
+  beginning with `0x`, indexed topics, address encodings, nested values,
+  genuine event differences, raw evidence retention, and stable typed-return
+  signatures as values and array lengths shrink. An on-chain reference case
+  checks getters, multiple outputs, arrays, structs, bytes, addresses, and
+  events, then exercises the legacy path with the same specification.
+- `agent/tests/test_minimize.py::test_reference_witness_reduces_and_replays_on_chain`
+  runs the existing executor/reducer on signed `int8` division overflow.
+  The reducer removes a trailing query and a helper function. The reduced
+  specification preserves its reference profile and replays with earliest
+  signature `STATUS_MISMATCH|0|f|revert≠success`.
+- Exact checks from the repository root
+  - `uv run --package solidity-diff-oracle pytest oracle/tests/ -q`
+    yielded **64 passed**.
+  - `uv run --package solidity-diff-agent pytest agent/tests/test_minimize.py -q`
+    yielded **11 passed**, including the real on-chain reduction/replay test.
+  - `uv run --package solidity-diff-agent pytest agent/tests/ -m 'not slow' -q -rs`
+    yielded **224 passed, 1 skipped, 4 deselected**. The skip is
+    `agent/tests/test_seeds_derived.py:27`, an empty `(path)` parameter set.
+    The marker filter deselects four slow tests.
+  - `uvx ruff format oracle/src oracle/tests agent/tests/test_minimize.py`
+    yielded **27 files left unchanged** on the final run.
+  - `uvx ruff check oracle/src oracle/tests agent/src agent/tests`
+    yielded **All checks passed!**
+  - `git diff --check` passed.
+- Each pytest command emitted the existing third-party
+  `websockets.legacy` deprecation warning. Verified tooling was UV 0.12.5,
+  Ruff 0.17.6, pytest 9.1.1, web3 7.16.0, substrate-interface 1.8.1,
+  solc 0.8.33, solang 0.3.5, anvil 1.7.1-dev, and
+  substrate-contracts-node 0.42.0-f209befc88c.
+- No campaign launched, paid model invoked, or upstream contacted.
+
+#### Correction to the earlier repeated-event interpretation
+
+The historical notes below inferred compiler-side event-payload overwrite from
+the legacy decoded `A(3),A(3),A(3)` list. The new on-chain regression retains
+the actual Polkadot payload bytes and independently decodes them as
+`A(1),A(2),A(3)`. Local inspection of installed substrate-interface 1.8.1
+shows `ContractEvent.process` mutating argument dictionaries shared through
+contract metadata. Its already-decoded event instances therefore all expose
+the final arguments. The reference report retains both decoded views and
+labels the independent decoding.
+
+This evidence establishes a decoder artifact for the new repeated-event
+control. Historical stored reports have not been rewritten or individually
+re-adjudicated. The earlier decoded list alone cannot establish compiler-side
+overwrite or an exact match to issue #1399.
 
 ### Milestone 2 implementation evidence (2026-11-29)
 

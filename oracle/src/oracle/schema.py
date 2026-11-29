@@ -81,6 +81,7 @@ class DryRunOutcome:
     return_data_raw: str | None = None
     debug_message: str | None = None
     error: str | None = None
+    decoded_observation: dict | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -90,6 +91,7 @@ class DryRunOutcome:
             "return_data_raw": self.return_data_raw,
             "debug_message": self.debug_message,
             "error": self.error,
+            "decoded_observation": norm_value(self.decoded_observation),
         }
 
 
@@ -101,6 +103,8 @@ class TxOutcome:
     gas_used: int | None = None
     events: list[dict] = field(default_factory=list)
     error: str | None = None
+    raw_events: list[dict] = field(default_factory=list)
+    decoded_observations: list[dict] | None = None
 
     def to_dict(self) -> dict:
         return {
@@ -109,6 +113,8 @@ class TxOutcome:
             "block_hash": self.block_hash,
             "gas_used": self.gas_used,
             "events": norm_value(self.events),
+            "raw_events": norm_value(self.raw_events),
+            "decoded_observations": norm_value(self.decoded_observations),
             "error": self.error,
         }
 

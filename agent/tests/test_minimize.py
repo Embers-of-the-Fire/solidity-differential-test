@@ -4,6 +4,8 @@ No chain nodes: `run` is a pure function of the spec dict. solc is used for
 gate-1 parse checks and AST spans (devshell binary, ~ms per call).
 """
 
+import pytest
+
 from agent.minimize import Reducer, make_predicate, minimize
 
 SIG = "RETURN_MISMATCH|0|f|int≠int"
@@ -174,3 +176,47 @@ def _unlimited():
     from agent.minimize import _Budget
 
     return _Budget(1 << 30, {"x": 0}, "x")
+
+
+@pytest.mark.slow
+def test_reference_witness_reduces_and_replays_on_chain(tmp_path):
+    from agent.executor import run_spec_dict
+
+    spec = {
+        "name": "reference-reduction",
+        "profile": "reference",
+        "contract": "C",
+        "solidity": """pragma solidity >=0.8.0;
+contract C {
+    function f(int8 x) public pure returns (int8) { return x / int8(-1); }
+    function helper() public pure returns (uint256) { return 7; }
+}""",
+        "steps": [
+            {"action": "query", "function": "f", "args": [-128]},
+            {"action": "query", "function": "helper"},
+        ],
+    }
+    reports = []
+
+    def run(candidate):
+        report = run_spec_dict(candidate, workdir=tmp_path / str(len(reports)))
+        reports.append(report)
+        return report
+
+    original = run(spec)
+    expected = {"point": 0, "signature": "STATUS_MISMATCH|0|f|revert≠success"}
+    assert original["earliest_divergence"] == expected, original
+    reducer = Reducer(original, run)
+    reduced = reducer.reduce_steps(spec)
+    reduced = reducer.dead_function_sweep(reduced)
+    assert reduced["profile"] == "reference"
+    assert len(reduced["steps"]) == 1
+    assert "helper" not in reduced["solidity"]
+    replay = run(reduced)
+    assert replay["earliest_divergence"] == expected
+    assert make_predicate(original, "signature")(replay)
+    assert replay["steps"][0]["observations"]["comparisons"][0] == {
+        "signal": "status",
+        "outcome": "different",
+        "reason": "status_difference",
+    }
