@@ -29,7 +29,7 @@ import time
 from pathlib import Path
 from typing import Any
 
-from .executor import divergence_kinds
+from .executor import divergence_kinds, earliest_signature
 
 ENERGY_INIT = 1.0
 ENERGY_DIVERGENT = 1.0
@@ -77,6 +77,36 @@ class Corpus:
             if e["seed"] == seed_id and e["outcome"]["kinds"]
         }
 
+    @staticmethod
+    def _semantic_class(category: str, report: dict[str, Any]) -> str:
+        assessments = report.get("triage", {}).get("assessments", [])
+        earliest = next(
+            (
+                a
+                for a in assessments
+                if a.get("signature") == earliest_signature(report)
+            ),
+            None,
+        )
+        if earliest and earliest.get("reason"):
+            return earliest["reason"]
+        kinds = ",".join(sorted(divergence_kinds(report)))
+        return f"{category}:{kinds}" if kinds else category
+
+    def _novel_class(self, seed_id: str, report: dict[str, Any], category: str) -> bool:
+        signature = earliest_signature(report)
+        semantic_class = self._semantic_class(category, report)
+        for entry in self._entries:
+            if entry["seed"] != seed_id:
+                continue
+            prior = entry.get("earliest_signature")
+            prior_class = entry.get("semantic_class", entry["outcome"].get("category"))
+            if signature is not None and signature == prior:
+                return False
+            if semantic_class == prior_class:
+                return False
+        return True
+
     # --- admission ----------------------------------------------------------
 
     def admit(
@@ -102,14 +132,25 @@ class Corpus:
         if self._by_id(entry_id) is not None:
             return None  # content-derived id: re-admission is a no-op
         kinds = sorted(divergence_kinds(report))
+        signature = earliest_signature(report)
+        semantic_class = self._semantic_class(category, report)
+        mutation_eligible = (
+            report.get("verdict") == "DIVERGENCE"
+            and category == "bug_candidate"
+            and not known_finding
+        )
         admitted_by = None
         if admit_all:
             admitted_by = "unfiltered"
         elif origin == "seed":
             admitted_by = "seed"
-        elif report.get("verdict") == "DIVERGENCE" and not known_finding:
+        elif mutation_eligible and self._novel_class(seed_id, report, category):
             admitted_by = "divergence"
-        elif kinds and tuple(kinds) not in self._kind_combos(seed_id):
+        elif (
+            mutation_eligible
+            and kinds
+            and tuple(kinds) not in self._kind_combos(seed_id)
+        ):
             admitted_by = "novel_kinds"
         if admitted_by is None:
             return None
@@ -126,6 +167,9 @@ class Corpus:
                 "category": category,
             },
             "admitted_by": admitted_by,
+            "mutation_eligible": mutation_eligible or origin == "seed",
+            "earliest_signature": signature,
+            "semantic_class": semantic_class,
             "energy": ENERGY_INIT,
             "offspring": {"runs": 0, "divergent": 0, "novel": 0, "invalid": 0},
         }
@@ -147,9 +191,11 @@ class Corpus:
             return "duplicate"
         if report.get("verdict") == "ERROR" or category == "invalid_probe":
             return "invalid"
+        if not parent.get("mutation_eligible", True):
+            return "ineligible"
         kinds = sorted(divergence_kinds(report))
         if kinds:
-            if tuple(kinds) not in self._kind_combos(parent["seed"]):
+            if self._novel_class(parent["seed"], report, category):
                 return "novel"
             return "divergent"
         return "pass"
@@ -178,7 +224,7 @@ class Corpus:
 
     def select_parent(self, seed_id: str, rng: random.Random) -> dict[str, Any] | None:
         """Fitness-proportional (roulette) selection within one seed."""
-        entries = self.entries(seed_id)
+        entries = [e for e in self.entries(seed_id) if e.get("mutation_eligible", True)]
         if not entries:
             return None
         return rng.choices(entries, weights=[e["energy"] for e in entries], k=1)[0]

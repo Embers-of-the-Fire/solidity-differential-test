@@ -2,8 +2,8 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T07:42:00Z. Milestone 4 (triage and preflight) implementation
-and validation are complete; changes are uncommitted.
+Updated at 2026-11-29 after Milestone 5 implementation, based on repository
+revision `fe659e8` plus the current uncommitted Milestone 5 changes.
 
 ## Current objective
 
@@ -55,11 +55,38 @@ current state.
 
 ## Active milestone and next action
 
-Milestones 2, 3, and 4 are implemented and recorded as complete in their plans.
-Milestone 1 still needs its concise family-level baseline summary. Milestone 5
-(corpus and feedback) is the next planned implementation milestone.
-This session implemented only Milestone 4. Campaign launches, paid model calls,
-and upstream contacts during this session totaled zero.
+Milestones 2, 3, and 4 are implemented, validated, committed, and recorded as
+complete in their plans (`fd09eea`, `c5f0317`, `fe659e8`). Milestone 5 (corpus
+and feedback) is implemented and its focused non-slow agent suite, formatter,
+and linter pass; exact evidence follows. Milestone 1 still needs its concise
+family-level baseline summary. No campaign launched and no upstream contacted.
+
+### Milestone 5 implementation evidence (2026-11-29)
+
+- Reused existing probe/report archives, earliest-signature identity,
+  reference triage assessments, notebook feedback, and usage/cost counters.
+  `corpus.jsonl` now distinguishes archival records from mutation-eligible
+  parents, stores earliest signature and semantic class, and excludes known
+  findings, non-candidates, invalid probes, and execution errors from ordinary
+  parent selection. Seed bootstrap entries and legacy corpus entries lacking
+  the new field remain eligible.
+- Earliest-signature/semantic-class novelty drives admission and offspring
+  energy classification, with divergence-kind fallback for unsigned legacy
+  reports. Reference-profile reflection is gated to divergent bug candidates;
+  legacy reflection and triage behavior remain unchanged. Probe records retain
+  existing per-probe LLM usage counters.
+- Checks from repository root:
+  - `uv run --package solidity-diff-agent pytest agent/tests/test_corpus.py agent/tests/test_loop.py agent/tests/test_reflect.py agent/tests/test_triage.py -q`
+    -> **42 passed**.
+  - `uv run --package solidity-diff-agent pytest agent/tests/ -m 'not slow' -q -rs`
+    -> **268 passed, 1 skipped, 6 deselected**. Skip:
+    `agent/tests/test_seeds_derived.py:27` (empty parameter set); six slow tests
+    were deselected.
+  - `uvx ruff format agent/src agent/tests` -> **64 files unchanged**.
+  - `uvx ruff check oracle/src oracle/tests agent/src agent/tests` ->
+    **All checks passed**.
+- Pytest emitted the existing `websockets.legacy` deprecation warning. No
+  campaign launched, paid model calls, or upstream contacts.
 
 ### Milestone 4 implementation evidence (2026-11-29)
 

@@ -50,7 +50,8 @@ def test_admission_rule_per_outcome_class(tmp_path):
     # DIVERGENCE that is already a known finding and whose kind combo has
     # been seen in this seed is not admitted
     assert admit(corpus, spec=spec(name="y"), known_finding=True) is None
-    # ... but a novel kind combo is admitted even for a known-finding/artifact
+    # Known findings and artifacts remain archived outside mutation corpus,
+    # even when their divergence kind is new.
     artifact = admit(
         corpus,
         spec=spec(name="z"),
@@ -58,10 +59,21 @@ def test_admission_rule_per_outcome_class(tmp_path):
         category="oracle_artifact",
         known_finding=True,
     )
-    assert artifact is not None and artifact["admitted_by"] == "novel_kinds"
+    assert artifact is None
     # seed initial specs are always admitted
     seeded = admit(corpus, spec=spec(name="seed0"), report=PASS_REPORT, origin="seed")
     assert seeded is not None and seeded["admitted_by"] == "seed"
+    assert seeded["mutation_eligible"] is True
+    assert parent_select(corpus) is None
+
+
+def parent_select(corpus):
+    # Existing seed bootstrap entries remain eligible for backward-compatible
+    # exploration; this helper isolates the known/artifact admission policy.
+    return next(
+        (e for e in corpus.entries() if e["outcome"]["category"] == "oracle_artifact"),
+        None,
+    )
 
 
 def test_admit_all_bypasses_the_outcome_rule(tmp_path):

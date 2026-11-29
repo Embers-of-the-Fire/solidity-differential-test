@@ -37,8 +37,12 @@ A feedback-driven fuzzing loop around the oracle
   is the corpus's job.
 - **Corpus** (`corpus.py`): admitted specs with lineage (`parent_id`,
   `origin`) and per-parent offspring stats. Admission rule: divergence (not a
-  known fingerprint), novel divergence-kind combination for the seed, seed
+  known fingerprint) with a novel earliest signature/semantic class, seed
   bootstrap entries, or everything when `admission=off` (evaluation control).
+  Every divergence remains in the probe artifact archive; known findings,
+  non-candidate classifications, invalid probes, and execution errors are not
+  ordinary mutation parents. Older corpus entries without an eligibility field
+  remain selectable for compatibility.
   Parent selection is fitness-proportional on `energy`: +1 divergent
   offspring, +2 novel, −0.1 invalid/duplicate, floor 0.1, ×0.95 decay/round.
 - **Mutation** (`mutate.py`): two operator families. Programmatic
@@ -53,8 +57,9 @@ A feedback-driven fuzzing loop around the oracle
   (which is incomparable across EVM and WASM backends). After each probe a
   reflect call updates the per-seed notebook
   (`findings/hypotheses/<seed_id>.json`): add / confirm / refute / refine /
-  retarget ops, validated deterministically. `reflect=never` is the feedback
-  ablation axis.
+  retarget ops, validated deterministically. Reference-profile reflection is
+  limited to divergent bug candidates; legacy reflection keeps its prior
+  per-probe behavior. `reflect=never` is the feedback ablation axis.
 - **Generation** (`generator.py`): from-scratch spec generation for empty or
   under-explored corpus partitions; a validate-and-repair loop (`llm.py`)
   enforces the schema before any oracle run.

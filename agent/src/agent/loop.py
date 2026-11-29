@@ -151,6 +151,7 @@ class HuntLoop:
         )
         phase_ms["triage_ms"] = (time.perf_counter() - t0) * 1000.0
         category = triage["category"]
+        report["triage"] = triage
         self.log(
             f"[triage] {category}: {triage.get('summary', triage.get('rationale'))}"
         )
@@ -189,7 +190,15 @@ class HuntLoop:
         corpus.decay()
         corpus.save()
 
-        if category != "error" and not problems and self.cfg.reflect != "never":
+        feedback_relevant = spec.get("profile", "legacy") != "reference" or (
+            category == "bug_candidate" and verdict == "DIVERGENCE"
+        )
+        if (
+            feedback_relevant
+            and category != "error"
+            and not problems
+            and self.cfg.reflect != "never"
+        ):
             t0 = time.perf_counter()
             notebook = reflect_notebook(
                 self.client, self.store.root, seed, spec, report, triage, log=self.log
@@ -387,6 +396,7 @@ class HuntLoop:
                     self.client, spec, report, backend=self.cfg.triage_backend
                 )
             )
+            report["triage"] = triages[-1]
             discovery_counters.append(
                 (
                     self.client.calls,
@@ -459,7 +469,14 @@ class HuntLoop:
         # minimize each bug_candidate (known fingerprints skipped first).
         t0 = time.perf_counter()
         for (spec, _), report, triage in zip(batch, reports, triages, strict=True):
-            if report.get("verdict") == "DIVERGENCE" and self.cfg.reflect != "never":
+            feedback_relevant = spec.get("profile", "legacy") != "reference" or (
+                triage["category"] == "bug_candidate"
+            )
+            if (
+                report.get("verdict") == "DIVERGENCE"
+                and feedback_relevant
+                and self.cfg.reflect != "never"
+            ):
                 notebook = reflect_notebook(
                     self.client,
                     self.store.root,
