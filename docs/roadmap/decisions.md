@@ -67,6 +67,19 @@ The study target is at least 15 meaningful upstream reports, subject to the
 available budget. Sibling witnesses from one root cause should normally be
 grouped into one report unless upstream triage establishes separate issues.
 
+## Existing upstream reports and historical findings
+
+An observed defect that matches an already-open upstream report must be labeled
+as previously identified, not counted as a new distinct upstream report. It may
+still be retained as reproducibility or rediscovery evidence, with a link to the
+existing report and a separate disposition field.
+
+The historical 20261110 campaign is a noisy diagnostic baseline. Do not spend
+the next project phase exhaustively re-reviewing every similar or trivial
+finding. Preserve a family-level summary and revisit an individual witness
+only when needed to validate a rule, establish a distinct root cause, or
+support an upstream report.
+
 ## Model configurations
 
 The real campaign should evaluate up to three model configurations.

@@ -2,10 +2,9 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T05:21:50Z against repository revision `dbb99b1`.
-The research roadmap was moved from `docs/agents/stablize/` to
-`docs/roadmap/` and is now intended to be version-controlled. The project-local
-OpenCode research agent is tracked at `.opencode/agents/research.md`.
+Updated at 2026-11-29T06:48:48Z against repository revision `e3ba624`.
+The roadmap move and agent-prompt update are committed. The working tree has
+untracked manual-control specs/reports/node artifacts and this handoff update.
 
 ## Current objective
 
@@ -39,6 +38,19 @@ current state.
 - On 2026-11-29, the researcher directed that the roadmap and handoff be moved
   from `docs/agents/stablize/` to `docs/roadmap/`, and that the agent prompt be
   updated to use the new location.
+- The researcher reports prior inspection found most campaign candidates
+  unpromising (packing/unpacking or arithmetic), with
+  `f1b5ee465b0f5583` potentially distinctive. A dossier confirms that its
+  minimized case is a simple `this.f(x)` external self-call, not an overload
+  or inheritance case. This remains a candidate, not a confirmed defect.
+- A read-only independent audit found approximately four strict compiler-defect
+  clusters (signed division/modulo overflow, shift semantics, ABI encoding,
+  and compile-time override/overload resolution), one likely event-payload
+  clobber defect cluster that screening rejected, two target-limitation
+  clusters, two oracle-artifact clusters, and one invalid workload. The audit
+  also decoded the self-call failures as pallet-contracts
+  `ReentranceDenied`; this makes `f1b5ee465b0f5583` a compatibility/target-
+  limitation witness rather than a confirmed Solang dispatch defect.
 - The previous handoff stated that `opencode debug agents` discovered the
   research agent; behavioral verification in a fresh session remains pending.
 
@@ -50,6 +62,91 @@ Milestone 1, baseline and review, remains marked pending in
 the candidates, and check legacy witness replay against recorded verdicts and
 signatures. The campaign’s existing probe and finding counts are prior-review
 observations and must be rechecked before being reported as current.
+
+An independent read-only evidence audit of the screened campaign findings has
+been delegated to a subagent in the current session. It is asked to assess the
+packing/arithmetic noise pattern and the self-call witness, then recommend a
+targeted next step. No new campaign, paid model calls, or replay has been
+authorized or launched.
+
+The audit recommends a fresh deterministic 6–8-run control matrix before code
+changes or upstream filing: self-call/cross-contract/cycle/try-catch/value
+controls, plus repeated same-signature event emissions to confirm or reject
+the suspected event-payload clobber cluster. This recommendation is not yet
+executed.
+
+The researcher ran one self-call control, `findings/manual-controls-20261129T061047Z/self-call.json`,
+using solc 0.8.33, solang 0.3.5, anvil 1.7.1-dev, and
+substrate-contracts-node 0.42.0. It reproduced the divergence: EVM `g(0)`
+returned 200 and committed `hits=1,result=200`; Polkadot reverted with decoded
+`ReentranceDenied` and retained zero state. Queries therefore returned 1/200
+versus 0/0. Full report:
+`findings/manual-controls-20261129T061047Z/self-call-report.json`.
+This confirms the target runtime's non-reentrant self-call restriction for this
+case, but is one execution and does not yet test the event cluster or other
+call-boundary controls. No source implementation changes or paid calls.
+
+The researcher also ran the repeated-event control
+`findings/manual-controls-events-20261129T062705Z/events.json`. On EVM the
+committed `emitMany()` transaction recorded `A(1), A(2), A(3)`; on Polkadot
+the three decoded records were `A(3), A(3), A(3)`. Both compilers and
+deployments succeeded, and the transaction succeeded on both chains. This is
+strong direct evidence for target-side event-payload clobber in this
+reproducer, consistent with a Solang code-generation defect; confirmation by
+replay/control and an upstream-history check remain outstanding. Full report:
+`findings/manual-controls-events-20261129T062705Z/report.json`.
+
+Follow-up controls were run in fresh directory
+`findings/manual-controls-events-followup-20261129T063136Z/` (three oracle
+runs, same compiler/node versions):
+
+- Repeated same-signature event in one transaction reproduced:
+  EVM `A(1),A(2),A(3)` vs Polkadot `A(3),A(3),A(3)`.
+- Distinct signatures in one transaction reproduced selective overwrite:
+  EVM `A(1),B(9),A(2)` vs Polkadot `A(2),B(9),A(2)`.
+- The same event emitted in three separate transactions passed on both sides
+  with values 1, 2, 3.
+
+This strengthens the hypothesis that multiple event emissions within one
+contract call overwrite earlier payloads, rather than a general event decoder
+or signature issue. The same-call reports are direct runtime evidence, but
+upstream history and replay of the mismatch still need checking before treating
+this as a report-ready compiler defect. Total manually run controls so far:
+five (one self-call, one initial repeated-event, three follow-up).
+
+An upstream-history lookup on 2026-11-29 found Solang issue #1399,
+“Scratch buffer data leakages” (opened 2023-06-26; still open when accessed):
+https://github.com/hyperledger-solang/solang/issues/1399. It describes
+Polkadot-target scratch-buffer reuse in event emission as a potential source
+of stale/bogus payload data. This is a close known-upstream match to the
+observed repeated-event overwrite, so the campaign witness may be evidence
+supporting an existing report rather than a new distinct report. Do not count
+it as a new upstream issue without checking whether the exact defect is covered
+or still present in current Solang.
+
+Per researcher authorization, the authenticated GitHub CLI was used read-only
+on 2026-11-29: `gh issue view 1399 --repo hyperledger-solang/solang --json
+number,title,state,createdAt,updatedAt,url,labels,body,comments` returned OPEN,
+labels `bug` and `polkadot`, created 2023-06-26 and last updated 2023-07-07;
+the body discusses scratch-buffer reuse and stale/bogus data during `emit`.
+The issue has no comments. A separate read-only PR search for `1399` returned
+only unrelated PR #1390, so it did not establish a fix. This confirms a
+strongly related open report, but does not establish whether the current
+reproducer is already covered or whether current upstream code fixed it.
+
+The researcher prefers to treat the repeated-event behavior as already
+identified under issue #1399 and does not consider exhaustive additional
+digging through similar historical findings useful. The roadmap now records
+that matches to existing upstream reports are not new-report yield and changes
+Milestone 1 to a family-level baseline summary with selective witness checks,
+not exhaustive per-finding review.
+
+Recommended next phase: proceed to the reference-behavior/target-reason profile
+and oracle observation work (Milestones 2–3), then implement deterministic
+classification/preflight (Milestone 4). In particular, do not classify #1399
+as a documented target limitation solely because it is previously reported:
+track it as an existing compiler defect/upstream report, while excluding it
+from novel-report yield.
 
 ## Experiment and submission authorization
 
