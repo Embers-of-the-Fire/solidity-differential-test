@@ -84,6 +84,13 @@ A test environment is a single JSON file:
     "revert_reasons": true,
     "gas": false
   },
+  "profile": "legacy",
+  "assessments": {
+    "<divergence-signature>": {
+      "reason": "documented_target_limitation",
+      "note": "evidence for the human adjudication"
+    }
+  },
   "steps": [
     { "action": "query", "function": "count" },
     { "action": "call", "function": "inc", "args": [5], "sender": "alice", "value": 0 }
@@ -102,6 +109,36 @@ Step fields:
   `0x..` strings become bytes for `bytes*` params.
 - `sender`: account label (default `deployer`).
 - `value`: native units sent along (wei on EVM, planck on Polkadot).
+
+### Reference profile and candidate assessments
+
+`profile` is `legacy` (the default, preserving existing specifications) or
+`reference` (standard Solidity as implemented by solc/EVM, compared with
+Solang/Polkadot). The profile is recorded in every report; selecting it does
+not change comparison rules, divergence signatures, or verdicts. New campaign
+specifications should opt into `reference`; old replay inputs remain `legacy`.
+
+Optional `assessments` is keyed by divergence `signature` and records a
+human-reviewed `reason` plus an optional `note`. Valid reasons are
+`compiler_semantic_defect`, `documented_target_limitation`,
+`undocumented_compatibility_gap`, `oracle_artifact`,
+`invalid_or_unexercisable_probe`, and `execution_or_harness_error`.
+Unassessed divergences are labeled `unclassified`; they are never silently
+adjudicated from their kind. Reports retain all raw divergences and expose
+`candidate_metrics`: broad candidates count compiler defects, documented
+target limitations, and undocumented compatibility gaps; strict compiler
+defects count only `compiler_semantic_defect`. These are divergence-instance
+counts, not deduplicated root-cause clusters.
+
+The reference is standard Solidity/solc-EVM behavior. Checked arithmetic,
+ABI values, rollback, getters/state, events, raw storage, addresses, bytes,
+environment values, reentrancy, and value transfers are compared using the
+signals described below; raw storage uses the configured normalization mode.
+Gas/weight is excluded by default because the models are incomparable, and
+block metadata/balances are trace-only. A documented Polkadot limitation is
+still a broad candidate but is excluded from the strict compiler-defect
+metric. Artifacts, invalid probes, and harness errors remain visible but are
+not broad candidates.
 
 ## Block-state schema
 

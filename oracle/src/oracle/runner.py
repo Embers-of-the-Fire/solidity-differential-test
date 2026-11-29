@@ -15,6 +15,29 @@ from .spec import TestSpec
 from .timing import Timer, now_epoch, now_iso
 
 
+def _profile_evidence(divergences: list[Divergence], spec: TestSpec) -> dict[str, Any]:
+    assessed = []
+    for divergence in divergences:
+        item = divergence.to_dict()
+        assessment = spec.assessments.get(divergence.signature)
+        item["assessment"] = assessment or {"reason": "unclassified"}
+        assessed.append(item)
+    candidate_reasons = {
+        "compiler_semantic_defect",
+        "documented_target_limitation",
+        "undocumented_compatibility_gap",
+    }
+    reasons = [d["assessment"]["reason"] for d in assessed]
+    return {
+        "divergences": assessed,
+        "candidate_metrics": {
+            "broad_candidates": sum(reason in candidate_reasons for reason in reasons),
+            "strict_compiler_defects": reasons.count("compiler_semantic_defect"),
+            "unclassified": reasons.count("unclassified"),
+        },
+    }
+
+
 def _earliest(divergences: list[Divergence]) -> dict[str, Any] | None:
     """Report-level earliest divergence (point + signature).
 
@@ -58,6 +81,7 @@ class DifferentialRunner:
                 "gas": spec.oracle.gas,
             },
             "execution": spec.execution,
+            "profile": spec.profile,
             "workdir": str(self.workdir),
             "timing": {
                 "started_at": now_iso(),
@@ -90,7 +114,9 @@ class DifferentialRunner:
         report["compile"]["solang"]["elapsed_ms"] = t_solang.elapsed_ms
         divergences.extend(compare_compile(solc_out, solang_out))
         if not solc_out.ok or not solang_out.ok:
-            report["divergences"] = [d.to_dict() for d in divergences]
+            profile_evidence = _profile_evidence(divergences, spec)
+            report["divergences"] = profile_evidence["divergences"]
+            report["candidate_metrics"] = profile_evidence["candidate_metrics"]
             report["earliest_divergence"] = _earliest(divergences)
             report["verdict"] = "DIVERGENCE" if divergences else "PASS"
             total.__exit__()
@@ -186,7 +212,9 @@ class DifferentialRunner:
                     t_stop.elapsed_ms
                 )
 
-        report["divergences"] = [d.to_dict() for d in divergences]
+        profile_evidence = _profile_evidence(divergences, spec)
+        report["divergences"] = profile_evidence["divergences"]
+        report["candidate_metrics"] = profile_evidence["candidate_metrics"]
         report["earliest_divergence"] = _earliest(divergences)
         report["verdict"] = "DIVERGENCE" if divergences else "PASS"
         total.__exit__()

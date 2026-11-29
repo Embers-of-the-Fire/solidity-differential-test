@@ -78,6 +78,8 @@ class TestSpec:
     solang_settings: dict = field(default_factory=dict)
     oracle: OracleConfig = field(default_factory=OracleConfig)
     execution: str = "on-chain"  # "on-chain" | "dry-run-only"
+    profile: str = "legacy"
+    assessments: dict[str, dict[str, str]] = field(default_factory=dict)
 
 
 def load_test_spec(path: str | Path) -> TestSpec:
@@ -133,6 +135,27 @@ def load_test_spec(path: str | Path) -> TestSpec:
     if execution not in ("on-chain", "dry-run-only"):
         raise ValueError("execution must be 'on-chain' or 'dry-run-only'")
 
+    profile = raw.get("profile", "legacy")
+    if profile not in ("legacy", "reference"):
+        raise ValueError("profile must be 'legacy' or 'reference'")
+    assessments = raw.get("assessments", {})
+    if not isinstance(assessments, dict):
+        raise ValueError("assessments must be an object keyed by divergence signature")
+    valid_reasons = {
+        "compiler_semantic_defect",
+        "documented_target_limitation",
+        "undocumented_compatibility_gap",
+        "oracle_artifact",
+        "invalid_or_unexercisable_probe",
+        "execution_or_harness_error",
+    }
+    for signature, assessment in assessments.items():
+        if (
+            not isinstance(assessment, dict)
+            or assessment.get("reason") not in valid_reasons
+        ):
+            raise ValueError(f"assessment {signature!r} must have a valid reason label")
+
     return TestSpec(
         name=raw.get("name", path.stem),
         source=source,
@@ -143,4 +166,6 @@ def load_test_spec(path: str | Path) -> TestSpec:
         solang_settings=dict(raw.get("solang", {})),
         oracle=oracle,
         execution=execution,
+        profile=profile,
+        assessments={str(k): dict(v) for k, v in assessments.items()},
     )

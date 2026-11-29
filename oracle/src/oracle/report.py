@@ -20,6 +20,14 @@ def render_markdown(report: dict[str, Any]) -> str:
     lines.append("")
     lines.append(f"**Verdict: {verdict}**")
     lines.append("")
+    lines.append(f"- Profile: `{report.get('profile', 'legacy')}`")
+    metrics = report.get("candidate_metrics")
+    if metrics is not None:
+        lines.append(
+            f"- Candidates: broad={metrics['broad_candidates']}, "
+            f"strict compiler defects={metrics['strict_compiler_defects']}, "
+            f"unclassified={metrics['unclassified']}"
+        )
     lines.append(f"- Contract: `{report['contract']}`")
     lines.append(f"- solc: {report['tool_versions'].get('solc', '?')}")
     lines.append(f"- solang: {report['tool_versions'].get('solang', '?')}")
@@ -109,7 +117,8 @@ def render_markdown(report: dict[str, Any]) -> str:
     if report.get("divergences"):
         for d in report["divergences"]:
             step = f"step {d['step']}" if d["step"] is not None else "setup"
-            lines.append(f"- **{d['kind']}** ({step}): {d['detail']}")
+            reason = d.get("assessment", {}).get("reason", "unclassified")
+            lines.append(f"- **{d['kind']}** ({step}; `{reason}`): {d['detail']}")
             lines.append(f"  - evm: `{dumps(d.get('evm'))[:400]}`")
             lines.append(f"  - polkadot: `{dumps(d.get('polkadot'))[:400]}`")
     else:

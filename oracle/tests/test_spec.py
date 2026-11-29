@@ -34,6 +34,33 @@ def test_execution_unknown_value_rejected(tmp_path):
         write(tmp_path, {**BASE, "execution": "simulated"})
 
 
+def test_profile_defaults_to_legacy_and_reference_is_opt_in(tmp_path):
+    assert write(tmp_path, BASE).profile == "legacy"
+    assert write(tmp_path, {**BASE, "profile": "reference"}).profile == "reference"
+
+
+def test_profile_and_assessment_validation(tmp_path):
+    with pytest.raises(ValueError, match="profile"):
+        write(tmp_path, {**BASE, "profile": "other"})
+    with pytest.raises(ValueError, match="reason"):
+        write(
+            tmp_path,
+            {**BASE, "assessments": {"sig": {"reason": "not-a-reason"}}},
+        )
+
+
+def test_reference_assessment_keeps_reason_and_note(tmp_path):
+    assessment = {
+        "reason": "documented_target_limitation",
+        "note": "runtime restriction",
+    }
+    spec = write(
+        tmp_path,
+        {**BASE, "profile": "reference", "assessments": {"sig": assessment}},
+    )
+    assert spec.assessments == {"sig": assessment}
+
+
 def test_storage_mode_validation(tmp_path):
     with pytest.raises(ValueError, match="storage"):
         write(tmp_path, {**BASE, "oracle": {"storage": "fuzzy"}})

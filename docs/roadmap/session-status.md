@@ -2,9 +2,8 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T06:50:00Z against repository revision `e3ba624`.
-The roadmap move and agent-prompt update are committed. The working tree has
-untracked manual-control specs/reports/node artifacts and this handoff update.
+Updated at 2026-11-29T07:30:00Z. Milestone 2 (reference profile) implementation
+and validation are complete; changes are uncommitted.
 
 ## Current objective
 
@@ -56,13 +55,34 @@ current state.
 
 ## Active milestone and next action
 
-Milestone 1 remains pending only for a concise family-level baseline summary
-using the completed independent audit and manual controls; the researcher has
-directed against exhaustive re-review of repetitive historical findings.
-Next code work follows Milestone 2 (reference profile) and then Milestone 3
-(typed oracle observations and representation-artifact regressions), subject
-to checking existing implementation before adding machinery. No new campaign
-or paid model run is active.
+Milestone 2 (reference profile) is implemented and recorded as complete in
+`plans/2-reference-profile.md`. Milestone 1 still needs its concise family-level
+baseline summary. Next code work is Milestone 3 (typed oracle observations and
+representation-artifact regressions), subject to checking existing
+implementation before adding machinery. No new campaign or paid model run is
+active.
+
+### Milestone 2 implementation evidence (2026-11-29)
+
+- Added spec `profile` values `legacy` (default) and `reference`; no existing
+  spec changes behavior unless it opts in.
+- Added optional per-signature human assessments with validated labels:
+  `compiler_semantic_defect`, `documented_target_limitation`,
+  `undocumented_compatibility_gap`, `oracle_artifact`,
+  `invalid_or_unexercisable_probe`, and `execution_or_harness_error`.
+- Reports retain divergence data and signatures, add assessment or
+  `unclassified`, and report divergence-instance counts for broad candidates
+  (first three candidate labels) and strict compiler defects (compiler semantic
+  defect only). No automatic categorization from divergence kind.
+- `oracle/README.md` documents profile coexistence, assessment schema, metrics,
+  and reference comparison boundaries. The milestone plan records files and
+  validation evidence.
+- Exact checks: `uv run --package solidity-diff-oracle pytest oracle/tests/`
+  -> **50 passed** (one third-party `websockets.legacy` deprecation warning);
+  `uvx ruff format oracle/src oracle/tests` -> **24 files unchanged** on the
+  final run; `uvx ruff check oracle/src/oracle oracle/tests` -> **All checks
+  passed!**
+- No campaign launched; no upstream contacted.
 
 The researcher ran one self-call control, `findings/manual-controls-20261129T061047Z/self-call.json`,
 using solc 0.8.33, solang 0.3.5, anvil 1.7.1-dev, and
