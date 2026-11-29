@@ -29,7 +29,7 @@ from .corpus import spec_id
 from .generator import MAX_STEPS, SENDERS, validate_spec_dict
 from .hypotheses import render_for_prompt
 from .llm import ChatClient
-from .prompts import load_prompt
+from .prompts import load_prompt, profile_context
 from .seeds import Seed
 
 _FUNC_RE = re.compile(r"\bfunction\s+([A-Za-z_]\w*)")
@@ -253,7 +253,7 @@ def llm_mutants(
         parent_outcome=parent_outcome,
         parent_spec_json=json.dumps(parent_spec, indent=2),
         n=n,
-    )
+    ) + profile_context(parent_spec)
     out = client.chat_json(
         system, user, validate=_validate_mutants_envelope, stage="mutate"
     )
@@ -263,6 +263,8 @@ def llm_mutants(
     seen = {spec_id(parent_body)}
     for cand in out["mutants"]:
         body = {kk: vv for kk, vv in cand.items() if kk != "meta"}
+        if parent_spec.get("profile") == "reference":
+            body["profile"] = "reference"
         if validate_spec_dict(body):
             invalid.append(cand)
             continue

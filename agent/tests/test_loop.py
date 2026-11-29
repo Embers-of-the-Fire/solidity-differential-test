@@ -290,6 +290,56 @@ def make_mutation_loop(tmp_path, *, budget=200):
     return loop, llm
 
 
+def test_reference_preflight_archives_generated_probe_without_execution(
+    tmp_path, monkeypatch
+):
+    loop, llm = make_loop(tmp_path)
+    probe = {
+        **CANNED_SPEC,
+        "profile": "reference",
+        "solidity": CANNED_SOURCE.replace("public pure", "internal pure"),
+    }
+    monkeypatch.setattr(loop, "_generate", lambda *_: probe)
+    result = loop.round(only_seeds=["int-semantics"])
+    assert result["category"] == "invalid_probe"
+    assert loop.executor.runs == llm.calls == 0
+    record = loop.store.probes()[0]
+    assert record["reason"] == "invalid_or_unexercisable_probe"
+    archived = json.loads((tmp_path / record["report_path"]).read_text())
+    assert archived["preflight"][0]["code"] == "uncallable_entry_point"
+    assert (
+        json.loads((tmp_path / record["spec_path"]).read_text())["profile"]
+        == "reference"
+    )
+
+
+def test_reference_preflight_filters_mixed_mutation_batch(tmp_path, monkeypatch):
+    loop, _ = make_mutation_loop(tmp_path)
+    loop.cfg.reflect = "never"
+    invalid = {
+        **CANNED_SPEC,
+        "profile": "reference",
+        "solidity": CANNED_SOURCE.replace("public pure", "internal pure"),
+    }
+    valid = {
+        "profile": "reference",
+        "contract": "C",
+        "solidity": "contract C { function f() public {} }",
+        "steps": [{"function": "f"}],
+    }
+    monkeypatch.setattr(
+        "agent.loop.programmatic_mutants", lambda *_, **__: ([invalid, valid], 0)
+    )
+    monkeypatch.setattr("agent.loop.llm_mutants", lambda *_, **__: ([], []))
+    before = loop.executor.runs
+    result = loop.round(only_seeds=["int-semantics"])
+    assert loop.executor.runs - before == 1
+    assert result["mutants_invalid"] == 1
+    assert [m["verdict"] for m in result["mutants"]] == ["INVALID", "PASS"]
+    record = next(p for p in loop.store.probes() if p["verdict"] == "INVALID")
+    assert json.loads((tmp_path / record["report_path"]).read_text())["preflight"]
+
+
 def test_mutation_round_runs_a_batch(tmp_path):
     loop, llm = make_mutation_loop(tmp_path)
     summary = loop.round(only_seeds=["int-semantics"])

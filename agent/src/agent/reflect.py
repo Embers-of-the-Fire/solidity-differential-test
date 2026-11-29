@@ -18,7 +18,7 @@ from .hypotheses import (
     save_notebook,
 )
 from .llm import ChatClient, LLMError
-from .prompts import load_prompt
+from .prompts import load_prompt, profile_context
 from .seeds import Seed
 
 
@@ -59,7 +59,7 @@ def reflect_notebook(
         category=triage.get("category"),
         divergences_json=json.dumps(report.get("divergences", []), indent=2),
         max_open=MAX_OPEN_HYPOTHESES,
-    )
+    ) + profile_context(spec, {"report": report, "triage": triage})
     try:
         out = client.chat_json(
             system, user, validate=_validate_reflect, stage="reflect"

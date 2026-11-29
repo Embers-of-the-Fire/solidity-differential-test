@@ -76,6 +76,28 @@ A feedback-driven fuzzing loop around the oracle
 - **Store** (`store.py`): append-only `findings.jsonl` + `probes.jsonl` +
   `corpus.jsonl` + full reports, fingerprint dedup.
 
+### Reference-profile triage and preflight
+
+Specifications with `"profile": "reference"` use evidence-based triage with
+per-divergence `reason`, stable `code`, and `note` entries under
+`report.triage.assessments`. Probe records retain this triage and the full
+report. Supplied human assessments take precedence. Target limitations and
+compatibility gaps remain `bug_candidate` cases for retention and reduction.
+`triage.candidate_metrics` counts broad candidates, strict compiler defects,
+and unclassified divergence instances using the same reason mapping as the
+oracle's human-assessment metrics. The oracle's original metrics remain the
+human-assessment view.
+
+Reference preflight reuses the solc AST to check deployable targets,
+constructor argument counts, external visibility, and name/arity ambiguity,
+including inheritance and overrides. Rejected probes are archived as `INVALID`
+with explicit reasons before either chain starts. Solc parse/type failures
+continue to the oracle for compile-asymmetry investigation. Unsupported target
+constructs reach compilation and triage with their diagnostics. Rules-only
+triage defers unresolved cases to offline review. Generation prompts request
+the reference profile, and mutation preserves a reference parent's profile.
+Specifications that omit `profile` retain legacy execution and triage.
+
 **LLM-call arithmetic**: a generation round costs ~2–3 calls (1 generate +
 0–1 triage + 0–1 reflect, + minimize on candidates). A mutation round costs
 1 batch-mutate call + (triage + reflect) **per divergent mutant** + minimize

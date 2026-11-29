@@ -29,7 +29,7 @@ from . import solast
 from .ddmin import ddmin
 from .executor import divergence_kinds, earliest_signature
 from .llm import ChatClient, LLMError
-from .prompts import load_prompt
+from .prompts import load_prompt, profile_context
 from .shrink_args import shrink_candidates, with_arg
 
 RunFn = Callable[[dict[str, Any]], dict[str, Any]]  # spec dict -> oracle report
@@ -311,7 +311,7 @@ class Reducer:
                     self.report.get("divergences", []), indent=2
                 ),
                 source=best["solidity"],
-            )
+            ) + profile_context(best, self.report)
             try:
                 shrunk = self.client.chat_json(
                     system, user, validate=_validate_shrunk, stage="minimize"

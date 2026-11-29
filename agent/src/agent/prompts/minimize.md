@@ -9,7 +9,7 @@ Make the contract AS SMALL AS POSSIBLE while preserving the divergence.
 - Remove unrelated state variables, functions, events and code paths.
 - Simplify expressions only when the divergent behavior is preserved.
 - Keep "pragma solidity >=0.8.0;" and a single contract named "$contract".
-- Do NOT use structs/tuples in public function signatures.
+- Preserve the witness's public function signatures, including tuple/struct returns.
 
 # Divergence evidence
 

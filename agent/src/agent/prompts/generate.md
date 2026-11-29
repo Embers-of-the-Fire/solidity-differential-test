@@ -35,14 +35,15 @@ You output ONE test-environment spec as a single JSON object. Nothing else.
 - Senders: only "deployer", "alice", "bob", "charlie".
 - Addresses in args: use "$$deployer", "$$alice", "$$bob", "$$charlie", "$$contract".
 - Args must be JSON scalars, hex strings for bytesN/bytes ("0x..."), or arrays.
-  NO structs/tuples as args or return values of called functions.
+  Tuple/struct object arguments exceed the current input schema.
+  Typed tuple/struct returns are supported by the reference profile.
 - value: integer (wei on EVM, planck on Polkadot). Keep it small (<= 10**15).
 - Max 8 steps. Keep contracts small (< 60 lines). Every step must exist in the contract.
 - No external contract calls (one contract only), no imports, no external libraries.
 - Solidity pragma: use "pragma solidity >=0.8.0;" (or >=0.8.13 for push() on bytes storage).
 - Both compilers must accept the source UNLESS the asymmetry itself is the probe.
-- Avoid: block.number/timestamp/hash/gasleft/coinbase VALUES as returns (chains differ
-  by design and these are documented non-bugs) — unless the seed card says otherwise.
+- Avoid repeated block.number/timestamp/hash/gasleft/coinbase value probes unless
+  the seed card requests them. Record their chain-environment reason when observed.
 
 # Probe design guidance
 

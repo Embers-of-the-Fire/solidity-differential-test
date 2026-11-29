@@ -12,7 +12,7 @@ from typing import Any
 
 from .hypotheses import render_for_prompt
 from .llm import ChatClient
-from .prompts import load_prompt
+from .prompts import load_prompt, profile_context
 from .seeds import Seed
 
 SENDERS = {"deployer", "alice", "bob", "charlie"}
@@ -131,7 +131,7 @@ def build_generation_prompt(
         "You design differential-testing probes for Solidity compilers. "
         "You reply with a single JSON object and nothing else."
     )
-    return system, prompt
+    return system, prompt + profile_context()
 
 
 def generate_spec(

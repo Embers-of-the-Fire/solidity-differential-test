@@ -198,6 +198,16 @@ def test_llm_mutants_valid_batch():
     assert len(valid) == 1
     assert valid[0]["oracle"]["gas"] is False
     assert valid[0]["oracle"]["storage"] == "count"
+    assert "profile" not in valid[0]
+
+
+def test_reference_mutants_retain_parent_profile():
+    parent = {**PARENT, "profile": "reference"}
+    for mutant in (VALID_MUTANT, {**VALID_MUTANT, "profile": "legacy"}):
+        client = FakeMutateLLM([mutant])
+        valid, invalid = llm_mutants(client, parent, "PASS/pass", SEED, NOTEBOOK, 1)
+        assert not invalid
+        assert valid[0]["profile"] == "reference"
 
 
 def test_llm_mutants_discards_invalid_without_repair():

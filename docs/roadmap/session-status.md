@@ -2,7 +2,7 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T07:23:30Z. Milestone 3 (oracle observations) implementation
+Updated at 2026-11-29T07:42:00Z. Milestone 4 (triage and preflight) implementation
 and validation are complete; changes are uncommitted.
 
 ## Current objective
@@ -55,11 +55,76 @@ current state.
 
 ## Active milestone and next action
 
-Milestones 2 and 3 are implemented and recorded as complete in their plans.
-Milestone 1 still needs its concise family-level baseline summary. Milestone 4
-(classification/preflight) is the next planned implementation milestone.
-This session implemented only Milestone 3. No new campaign or paid model run
-is active.
+Milestones 2, 3, and 4 are implemented and recorded as complete in their plans.
+Milestone 1 still needs its concise family-level baseline summary. Milestone 5
+(corpus and feedback) is the next planned implementation milestone.
+This session implemented only Milestone 4. Campaign launches, paid model calls,
+and upstream contacts during this session totaled zero.
+
+### Milestone 4 implementation evidence (2026-11-29)
+
+- The requested plan exists as `plans/4-triage-and-preflight.md`. Reused the
+  existing triage entry point and rule table, structural validation, solc AST
+  parser, execution paths, retained probe artifacts, and category-driven
+  reduction. Oracle source and comparison logic retain their existing behavior.
+- Reference-profile triage adds per-divergence reason labels, stable codes,
+  and evidence notes. Rules cover direct-return environment values,
+  gas/weight models, typed address/bytes representations, verified indexed
+  bytes/string topic hashes, diagnostic storage layouts, explicit
+  `ReentranceDenied`, native existential-deposit diagnostics, and explicit
+  unsupported-Polkadot compiler diagnostics. Unrelated source markers and
+  genuine event argument differences remain unresolved for review.
+- Supplied assessments take precedence. Remaining cases reach the LLM with
+  the full spec/report, raw and typed observations, compiler/node versions,
+  diagnostics, and partial deterministic assessments. Rules-only mode and
+  LLM failures preserve unclassified candidates. Reasons and automated
+  divergence-instance metrics persist under `report.triage` and in probe
+  records. The oracle's original candidate metrics retain the human-assessment
+  view. Broad triage counts include target limitations and compatibility gaps.
+  Strict triage counts include compiler semantic defects.
+- Reference preflight detects non-deployable targets, constructor argument
+  mismatches, inaccessible entry points, and same-arity overload ambiguity.
+  Inheritance, overrides, parameter data locations, public getters, and
+  distinct-arity overloads have regressions. Solc failures continue to the
+  oracle for compile-asymmetry evidence. Generated and batched invalid probes
+  retain full artifacts and explicit reasons before chain execution.
+  Integration tests verify zero executions for a rejected generated probe and
+  exactly one execution for a mixed valid/invalid two-mutant batch.
+- Shared policy reaches generation, mutation, triage, reflection, and
+  reduction prompts. Reference LLM mutations preserve their parent's profile
+  when the proposed mutant omits or changes it. Legacy execution and triage
+  retain their existing path. `agent/README.md` documents the new fields.
+- Offline pilot
+  `agent/tests/test_reference_triage.py::test_offline_fixture_pilot_reduces_triage_calls`
+  compares four fixed cases covering reentrancy, native balance restrictions,
+  unsupported target constructs, and event topic rendering. Scripted triage
+  calls are **4 through legacy and 0 through reference**. This measures the
+  fixture routing behavior. Campaign-scale noise rates and report yield await
+  the campaign milestone.
+- Two real on-chain regressions in
+  `agent/tests/test_e2e_smoke.py::test_reference_reasons_with_real_oracle`
+  classify `gasleft()` as an environment limitation and verify indexed string
+  topic hashes as a representation artifact. Both require zero LLM calls,
+  preserve original divergences, and assert broad/strict/unclassified counts.
+- Final exact checks from the repository root
+  - `uv run --package solidity-diff-agent pytest agent/tests/ -q -rs`
+    yielded **274 passed, 1 skipped**. All six slow cases ran. The skip is
+    `agent/tests/test_seeds_derived.py:27`, an empty `(path)` parameter set.
+  - `uv run --package solidity-diff-oracle pytest oracle/tests/ -q`
+    yielded **64 passed**.
+  - `uvx ruff format agent/src agent/tests` yielded
+    **64 files left unchanged** on the final formatting run.
+  - `uvx ruff format --check agent/src agent/tests` yielded
+    **64 files already formatted**.
+  - `uvx ruff check oracle/src oracle/tests agent/src agent/tests` yielded
+    **All checks passed!**
+  - `git diff --check` passed.
+- Both full pytest commands emitted the existing third-party
+  `websockets.legacy` deprecation warning. Verified versions were UV 0.12.5,
+  Ruff 0.17.6, pytest 9.1.1, eth-utils 5.3.1, web3 7.16.0,
+  substrate-interface 1.8.1, solc 0.8.33+commit.64118f21,
+  solang 0.3.5, anvil 1.7.1-dev, and
+  substrate-contracts-node 0.42.0-f209befc88c.
 
 ### Milestone 3 implementation evidence (2026-11-29)
 

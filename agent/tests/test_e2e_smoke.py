@@ -60,6 +60,41 @@ def test_e2e_known_divergence_triaged_without_llm(tmp_path):
 
 
 @pytest.mark.slow
+@pytest.mark.parametrize("signal", ["environment", "event_topics"])
+def test_reference_reasons_with_real_oracle(signal):
+    spec = {**GASLEFT_SPEC, "profile": "reference"}
+    if signal == "event_topics":
+        spec = {
+            "profile": "reference",
+            "contract": "C",
+            "solidity": (
+                "pragma solidity >=0.8.0; contract C { "
+                "event E(string indexed text, uint count); "
+                'function f() public { emit E("hello", 7); } }'
+            ),
+            "steps": [{"action": "call", "function": "f"}],
+        }
+    executor = Executor(parallel=1)
+    try:
+        report = executor.run(spec)
+    finally:
+        executor.close()
+    assert report["verdict"] == "DIVERGENCE", report
+    original = list(report["divergences"])
+    result = triage_report(NoLLM(), spec, report)
+    assert report["divergences"] == original
+    assert result["candidate_metrics"] == {
+        "broad_candidates": int(signal == "environment"),
+        "strict_compiler_defects": 0,
+        "unclassified": 0,
+    }
+    expected = (
+        "environment_value" if signal == "environment" else "event_topic_representation"
+    )
+    assert {a["code"] for a in result["assessments"]} == {expected}
+
+
+@pytest.mark.slow
 def test_e2e_hunt_loop_one_round(tmp_path):
     """One full loop round: canned generation, real oracle, rule triage."""
 

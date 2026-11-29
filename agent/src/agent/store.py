@@ -93,7 +93,11 @@ class FindingStore:
             "llm_calls_total": llm_calls_total,
             "llm_tokens_total": llm_tokens_total,
         }
-        if report.get("verdict") == "DIVERGENCE":
+        if report.get("triage"):
+            record["triage"] = report["triage"]
+        if report.get("verdict") == "INVALID":
+            record["reason"] = report.get("reason", "invalid_or_unexercisable_probe")
+        if report.get("verdict") in ("DIVERGENCE", "INVALID"):
             artifact_dir = self.root / "artifacts" / "probes" / probe_id
             artifact_dir.mkdir(parents=True, exist_ok=True)
             spec_path = artifact_dir / "spec.json"

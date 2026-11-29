@@ -15,11 +15,12 @@ from .executor import (
     divergence_signatures,
     earliest_signature,
 )
-from .generator import generate_spec
+from .generator import generate_spec, validate_spec_dict
 from .hypotheses import load_notebook, summary_counts
 from .llm import ChatClient, LLMClient, LLMError, NullChatClient
 from .minimize import ReduceConfig, minimize
 from .mutate import llm_mutants, programmatic_mutants
+from .preflight import invalid_report, preflight
 from .reflect import reflect_notebook
 from .seeds import load_seeds, pick_seed
 from .stop import LoopState, StopPolicy
@@ -137,7 +138,8 @@ class HuntLoop:
 
         self.log(f"[run] {spec.get('name')} ({len(spec.get('steps', []))} steps)")
         t0 = time.perf_counter()
-        report = self.executor.run(spec)
+        problems = preflight(spec)
+        report = invalid_report(problems) if problems else self.executor.run(spec)
         phase_ms["oracle_ms"] = (time.perf_counter() - t0) * 1000.0
         verdict = report.get("verdict")
         kinds = divergence_kinds(report)
@@ -187,7 +189,7 @@ class HuntLoop:
         corpus.decay()
         corpus.save()
 
-        if category != "error" and self.cfg.reflect != "never":
+        if category != "error" and not problems and self.cfg.reflect != "never":
             t0 = time.perf_counter()
             notebook = reflect_notebook(
                 self.client, self.store.root, seed, spec, report, triage, log=self.log
@@ -352,7 +354,10 @@ class HuntLoop:
             cand["meta"] = {"parent_id": parent_id, "origin": "mutated_llm"}
             self.store.record_probe(
                 spec=cand,
-                report={"verdict": "INVALID", "divergences": []},
+                report={
+                    **invalid_report([]),
+                    "validation_problems": validate_spec_dict(cand),
+                },
                 seed_id=seed.id,
                 category="invalid_probe",
                 parent_id=parent_id,
@@ -364,7 +369,13 @@ class HuntLoop:
             corpus.record_offspring(parent_id, "invalid")
 
         t0 = time.perf_counter()
-        reports = self.executor.run_many([s for s, _ in batch])
+        problems = [preflight(s) for s, _ in batch]
+        executed = iter(
+            self.executor.run_many(
+                [s for (s, _), p in zip(batch, problems, strict=True) if not p]
+            )
+        )
+        reports = [invalid_report(p) if p else next(executed) for p in problems]
         phase_ms["oracle_ms"] = (time.perf_counter() - t0) * 1000.0
 
         t0 = time.perf_counter()
@@ -516,7 +527,7 @@ class HuntLoop:
             "parent_id": parent_id,
             "origin": "mutated",
             "mutants": per_mutant,
-            "mutants_invalid": len(invalid),
+            "mutants_invalid": len(invalid) + sum(bool(p) for p in problems),
             "finding_id": finding_ids[0] if finding_ids else None,
             "finding_ids": finding_ids,
             "hypotheses_open": sum(

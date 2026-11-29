@@ -10,5 +10,29 @@
     "kinds": ["GAS_MISMATCH"],
     "source_markers": [],
     "rationale": "EVM gas and Substrate weights are incomparable models"
+  },
+  {
+    "id": "runtime_reentrancy_denied",
+    "profiles": ["reference"],
+    "kinds": ["STATUS_MISMATCH", "TX_STATUS_MISMATCH"],
+    "error_markers": ["ReentranceDenied"],
+    "reason": "documented_target_limitation",
+    "rationale": "pallet-contracts explicitly rejected re-entry with ReentranceDenied"
+  },
+  {
+    "id": "native_existential_deposit",
+    "profiles": ["reference"],
+    "kinds": ["STATUS_MISMATCH", "TX_STATUS_MISMATCH", "DEPLOY_MISMATCH"],
+    "error_markers": ["BelowSubsistenceThreshold", "ExistentialDeposit"],
+    "reason": "documented_target_limitation",
+    "rationale": "target diagnostics identify the native balance existential-deposit restriction"
+  },
+  {
+    "id": "unsupported_target_construct",
+    "profiles": ["reference"],
+    "kinds": ["COMPILE_ASYMMETRY"],
+    "error_markers": ["not supported on Polkadot", "not supported on polkadot", "not available on Polkadot", "not available on polkadot"],
+    "reason": "documented_target_limitation",
+    "rationale": "solc accepted the source and Solang explicitly identifies an unsupported Polkadot construct"
   }
 ]
