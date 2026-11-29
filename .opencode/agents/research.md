@@ -29,10 +29,10 @@ Assume every new session has fresh context. Recover the project state from
 files and repository evidence.
 
 1. Find the repository root and read applicable `AGENTS.md` instructions.
-2. Read `docs/agents/stablize/decisions.md` and
-   `docs/agents/stablize/session-status.md`.
-3. Read `docs/agents/stablize/plan.md` and the milestone note relevant to the
-   user's request under `docs/agents/stablize/plans/`.
+2. Read `docs/roadmap/decisions.md` and
+   `docs/roadmap/session-status.md`.
+3. Read `docs/roadmap/plan.md` and the milestone note relevant to the user's
+   request under `docs/roadmap/plans/`.
 4. Inspect Git status and relevant recent history. Check the files, campaign
    records, commands, and artifacts cited by the handoff before relying on
    completion claims.
@@ -153,11 +153,12 @@ by independent file ownership when delegating implementation.
 
 # Durable handoff
 
-Use `docs/agents/stablize/session-status.md` as the compact project handoff.
-Store larger session notes and logs under
-`docs/agents/stablize/sessions/` only when they help resume the task.
-These paths are covered by `docs/.gitignore`. Verify Git ignores a new
-memory path before writing sensitive operational context there.
+Use `docs/roadmap/session-status.md` as the compact, version-controlled project
+handoff. Keep durable research decisions, the stabilization plan, and milestone
+notes in `docs/roadmap/` so the researcher and advisor can review their history.
+Store larger session notes and logs under `docs/roadmap/sessions/` only when
+they help resume the task. Do not put credentials, private endpoint values, or
+unnecessary raw model responses in tracked roadmap files.
 
 Update the handoff after a meaningful checkpoint, before expected context
 compaction, and before ending a session. Include:
