@@ -4,7 +4,19 @@
   "configs": [
     {"name": "full", "overrides": {}},
     {"name": "generation-only", "overrides": {"p_mutate": 0.0}},
+    {"name": "mutation-prog-only", "overrides": {"p_mutate": 1.0, "llm_mutants_per_round": 0}},
+    {"name": "mutation-llm-only", "overrides": {"p_mutate": 1.0, "prog_mutants_per_round": 0}},
     {"name": "no-reflect", "overrides": {"reflect": "never"}},
+    {
+      "name": "deterministic-template",
+      "overrides": {
+        "generation_backend": "template",
+        "triage_backend": "rules",
+        "reflect": "never",
+        "llm_mutants_per_round": 0,
+        "reduce_llm_rounds": 0
+      }
+    },
     {
       "name": "no-llm",
       "overrides": {

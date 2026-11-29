@@ -1,7 +1,7 @@
 ---
 milestone: 6
 topic: evaluation-and-models
-status: pending
+status: code-support-complete
 depends_on:
   - 5-corpus-and-feedback
 expected_content:
@@ -53,3 +53,9 @@ the latest-version search.
 
 The evaluation answers whether the proposed solution improves meaningful
 upstream-report discovery and cost under a common budget.
+
+Code-support is complete: reviewed cluster metrics and run-level budget/stop
+accounting are wired into evaluation output, and baseline/pilot scaffolds are
+available under `agent/eval/`. Pilot and full-matrix exit evidence remain
+pending researcher confirmation of endpoint, cost ceiling, corpus, arms, and
+run budgets; no campaign has been launched.

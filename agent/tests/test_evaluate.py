@@ -46,6 +46,7 @@ def test_shipped_ablations_matrix_is_valid():
         "baseline-generation",
         "mutation-prog-only",
         "mutation-llm-only",
+        "deterministic-template",
         "hybrid",
         "hybrid-no-reflect",
         "hybrid-no-admission",
@@ -59,6 +60,10 @@ def test_issta_matrix_has_genuine_no_llm_and_dry_run_configs():
     no_llm = dataclasses.replace(AgentConfig(), **configs["no-llm"])
     assert not no_llm.requires_llm()
     assert configs["dry-run-only"]["execution_mode"] == "dry-run-only"
+    deterministic = dataclasses.replace(
+        AgentConfig(), **configs["deterministic-template"]
+    )
+    assert not deterministic.requires_llm()
 
 
 def test_load_eval_config_valid(tmp_path):
@@ -131,6 +136,12 @@ def test_run_matrix_overrides_dirs_and_seeds(tmp_path):
             rec = json.loads((out_root / config / str(repeat) / "run.json").read_text())
             assert rec["status"] == "ok"
             assert rec["rng_seed"] == run_seed(config, repeat)
+            assert rec["accounting"]["oracle_runs"] == rec["summary"]["oracle_runs"]
+            assert rec["accounting"]["llm_calls"] == rec["summary"]["llm_calls"]
+            assert rec["accounting"]["stop_reason"] == rec["summary"]["stop_reason"]
+            assert rec["accounting"]["oracle_budget_overrun"] == max(
+                0, rec["accounting"]["oracle_runs"] - 3
+            )
             records[(config, repeat)] = rec
     assert len({r["rng_seed"] for r in records.values()}) == 4
     # aggregation outputs exist and are well-formed
@@ -153,6 +164,10 @@ def test_extract_run_metrics(tmp_path):
     assert m["oracle_runs"] >= 1
     assert m["findings_per_100_oracle_runs"] > 0
     assert m["llm_calls_per_finding"] is not None
+    assert m["oracle_runs_budget"] == 3
+    assert m["oracle_budget_overrun"] == max(0, m["oracle_runs"] - 3)
+    assert m["llm_calls_budget"] == 1000
+    assert m["llm_budget_overrun"] == max(0, m["llm_calls"] - 1000)
     # time series is non-decreasing and ends at the run totals
     pts = m["series"]
     assert [p["findings"] for p in pts] == sorted(p["findings"] for p in pts)
@@ -160,6 +175,29 @@ def test_extract_run_metrics(tmp_path):
     assert pts[-1]["oracle_runs"] == m["oracle_runs"]
     # per-origin breakdown recorded
     assert m["origins"]["generated"]["probes"] >= 1
+
+
+def test_extract_run_includes_human_reviewed_clusters(tmp_path):
+    _, out_root, _ = run_toy_matrix(tmp_path)
+    run_dir = out_root / "gen" / "0"
+    findings = [
+        json.loads(line)
+        for line in (run_dir / "findings.jsonl").read_text().splitlines()
+        if line.strip()
+    ]
+    assert findings
+    finding = findings[0]
+    decision = {
+        "bug_id": "reviewed-cluster-1",
+        "finding_ids": [finding["id"]],
+        "status": "confirmed_solang_bug",
+    }
+    review_dir = run_dir / "review"
+    review_dir.mkdir()
+    (review_dir / "decisions.jsonl").write_text(json.dumps(decision) + "\n")
+    metrics = extract_run(run_dir)["metrics"]
+    assert metrics["reviewed_clusters"] == 1
+    assert metrics["reviewed_clusters_per_100_oracle_runs"] > 0
 
 
 class BoomExecutor:
@@ -187,6 +225,8 @@ def test_failed_run_is_recorded_not_dropped(tmp_path):
     rec = json.loads((out_root / "gen" / "0" / "run.json").read_text())
     assert rec["status"] == "failed"
     assert "RuntimeError: boom" in rec["error"]
+    assert rec["accounting"]["oracle_runs"] >= 1
+    assert rec["accounting"]["stop_reason"] is None
     agg = summary["configs"]["gen"]
     assert agg["n_ok"] == 0
     assert agg["n_failed"] == 2

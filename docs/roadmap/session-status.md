@@ -2,8 +2,8 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29 after Milestone 5 implementation, based on repository
-revision `fe659e8` plus the current uncommitted Milestone 5 changes.
+Updated at 2026-11-29T09:14:29Z against repository revision `50a3940`.
+Milestone 5 is committed. The working tree was clean before this handoff update.
 
 ## Current objective
 
@@ -60,6 +60,38 @@ complete in their plans (`fd09eea`, `c5f0317`, `fe659e8`). Milestone 5 (corpus
 and feedback) is implemented and its focused non-slow agent suite, formatter,
 and linter pass; exact evidence follows. Milestone 1 still needs its concise
 family-level baseline summary. No campaign launched and no upstream contacted.
+
+Next is Milestone 6 (`plans/6-evaluation-and-models.md`). Start by inspecting
+the existing evaluation harness, baseline configurations, budget accounting,
+and review metrics, then implement missing support and validate locally.
+The Milestone 5 test outcomes below are recorded implementation evidence;
+this checkpoint inspected the commit and relevant code but did not rerun tests
+or establish campaign-level efficiency gains.
+Before launching paid pilots, verify actual model endpoint identifiers and
+pricing and obtain the researcher's pilot budget and selected configurations.
+The proposed pilot has two or three repeats; full-matrix repeat count remains
+subject to affordability and researcher confirmation in `decisions.md`.
+
+Milestone 6 code-support is implemented locally: the evaluation runner now
+extracts human-confirmed cluster counts and candidate screening validation from
+the existing review analyzer, and records configured/actual oracle and LLM
+usage plus any overrun and stop reason (including failed runs). Baseline
+matrices now include generation-only, both mutation-only arms, full search,
+no-reflection, no-admission, and a deterministic template/rules no-LLM arm;
+the ISSTA matrix also retains its dry-run control. Pilot and per-model matrix
+scaffolds are in `agent/eval/pilot_template.json` and
+`agent/eval/model_run_template.json`.
+
+No pilot is authorized or launched. Before launch, the researcher must confirm
+the exact endpoint/model identifiers (including light-model routing), endpoint
+class, prices for uncached/cached input and output tokens, temperature and token
+limits, selected arms, frozen seed corpus, compatible compiler/node versions,
+common oracle budget, repeat count, and a total USD pilot ceiling. The pilot
+template's 50 oracle / 100 LLM call budget and two repeats are provisional
+scaffolding only. Round-level stopping may spend beyond either cap within the
+final round; the runner now exposes that overrun explicitly rather than hiding
+it. Repeated-run/model-matrix decisions remain subject to researcher and
+advisor confirmation in `decisions.md`.
 
 ### Milestone 5 implementation evidence (2026-11-29)
 

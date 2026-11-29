@@ -31,6 +31,7 @@ from .executor import OracleRunner
 from .llm import ChatClient
 from .loop import HuntLoop
 from .provenance import write_campaign_metadata
+from .review_analysis import analyze_run
 from .stop import StopPolicy
 from .usage import summarize_jsonl
 
@@ -182,7 +183,12 @@ def _run_one(
     write_campaign_metadata(
         run_dir,
         cfg,
-        extra={"config_name": entry.name, "repeat": repeat, "rng_seed": seed},
+        extra={
+            "config_name": entry.name,
+            "repeat": repeat,
+            "rng_seed": seed,
+            "eval_budget": dataclasses.asdict(matrix.budget),
+        },
     )
     policy = StopPolicy(
         oracle_runs_budget=matrix.budget.oracle_runs,
@@ -218,6 +224,17 @@ def _run_one(
     finally:
         loop.executor.close()
         record["elapsed_ms"] = (time.perf_counter() - t0) * 1000.0
+        actual_oracle = loop.executor.runs
+        actual_llm = loop.client.calls
+        record["accounting"] = {
+            "oracle_runs": actual_oracle,
+            "oracle_runs_budget": matrix.budget.oracle_runs,
+            "oracle_budget_overrun": max(0, actual_oracle - matrix.budget.oracle_runs),
+            "llm_calls": actual_llm,
+            "llm_calls_budget": matrix.budget.llm_calls,
+            "llm_budget_overrun": max(0, actual_llm - matrix.budget.llm_calls),
+            "stop_reason": (record["summary"] or {}).get("stop_reason"),
+        }
         (run_dir / "run.json").write_text(json.dumps(record, indent=2))
     if record["status"] == "ok":
         s = record["summary"]
@@ -281,6 +298,10 @@ def extract_run(run_dir: str | Path) -> dict[str, Any]:
     corpus = _read_jsonl(run_dir / "corpus.jsonl")
     usage = summarize_jsonl(run_dir / "llm_usage.jsonl")
     summary = record.get("summary") or {}
+    review = analyze_run(run_dir)
+    campaign_path = run_dir / "campaign.json"
+    campaign = json.loads(campaign_path.read_text()) if campaign_path.exists() else {}
+    budget = campaign.get("eval_budget", {})
 
     oracle_runs = summary.get("oracle_runs") or max(
         (p.get("oracle_runs_total") or 0 for p in probes), default=0
@@ -301,7 +322,6 @@ def extract_run(run_dir: str | Path) -> dict[str, Any]:
     series.append(
         {"oracle_runs": oracle_runs, "wall_s": wall_s, "findings": len(findings)}
     )
-
     origins: dict[str, dict[str, Any]] = {}
     for p in probes:
         o = p.get("origin") or "unknown"
@@ -328,9 +348,22 @@ def extract_run(run_dir: str | Path) -> dict[str, Any]:
         "rounds": summary.get("rounds"),
         "stop_reason": summary.get("stop_reason"),
         "oracle_runs": oracle_runs,
+        "oracle_runs_budget": budget.get("oracle_runs"),
+        "oracle_budget_overrun": max(0, oracle_runs - budget["oracle_runs"])
+        if isinstance(budget.get("oracle_runs"), int)
+        else None,
         "llm_calls": llm_calls,
+        "llm_calls_budget": budget.get("llm_calls"),
+        "llm_budget_overrun": max(0, llm_calls - budget["llm_calls"])
+        if isinstance(budget.get("llm_calls"), int)
+        else None,
         "wall_s": wall_s,
         "unique_findings": n_findings,
+        "reviewed_clusters": review["confirmed_bugs"],
+        "reviewed_clusters_per_100_oracle_runs": (
+            100.0 * review["confirmed_bugs"] / oracle_runs if oracle_runs else 0.0
+        ),
+        "review_validation": review["validation"],
         "findings_per_100_oracle_runs": (
             100.0 * n_findings / oracle_runs if oracle_runs else 0.0
         ),
@@ -404,6 +437,12 @@ def aggregate(out_root: str | Path) -> dict[str, Any]:
             "n_failed": len(failed),
             "stop_reasons": stop_reasons,
             "unique_findings": _median_min_max([m["unique_findings"] for m in metrics]),
+            "reviewed_clusters": _median_min_max(
+                [m["reviewed_clusters"] for m in metrics]
+            ),
+            "reviewed_clusters_per_100_oracle_runs": _median_min_max(
+                [m["reviewed_clusters_per_100_oracle_runs"] for m in metrics]
+            ),
             "findings_per_100_oracle_runs": _median_min_max(
                 [m["findings_per_100_oracle_runs"] for m in metrics]
             ),
@@ -442,9 +481,15 @@ def _write_runs_csv(path: Path, runs: list[dict[str, Any]]) -> None:
         "stop_reason",
         "rounds",
         "oracle_runs",
+        "oracle_runs_budget",
+        "oracle_budget_overrun",
         "llm_calls",
+        "llm_calls_budget",
+        "llm_budget_overrun",
         "wall_s",
         "unique_findings",
+        "reviewed_clusters",
+        "reviewed_clusters_per_100_oracle_runs",
         "findings_per_100_oracle_runs",
         "llm_calls_per_finding",
         "mutant_discard_rate",
@@ -464,9 +509,17 @@ def _write_runs_csv(path: Path, runs: list[dict[str, Any]]) -> None:
                     "stop_reason": m.get("stop_reason"),
                     "rounds": m.get("rounds"),
                     "oracle_runs": m.get("oracle_runs"),
+                    "oracle_runs_budget": m.get("oracle_runs_budget"),
+                    "oracle_budget_overrun": m.get("oracle_budget_overrun"),
                     "llm_calls": m.get("llm_calls"),
+                    "llm_calls_budget": m.get("llm_calls_budget"),
+                    "llm_budget_overrun": m.get("llm_budget_overrun"),
                     "wall_s": m.get("wall_s"),
                     "unique_findings": m.get("unique_findings"),
+                    "reviewed_clusters": m.get("reviewed_clusters"),
+                    "reviewed_clusters_per_100_oracle_runs": m.get(
+                        "reviewed_clusters_per_100_oracle_runs"
+                    ),
                     "findings_per_100_oracle_runs": m.get(
                         "findings_per_100_oracle_runs"
                     ),

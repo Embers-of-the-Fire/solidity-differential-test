@@ -280,14 +280,19 @@ Matrix file schema:
 
 `agent/eval/issta_ablations.json` adds the full, generation-only, no-reflect,
 genuine no-LLM (template generation + rules triage + deterministic reduction),
-and dry-run-only configurations. The no-LLM configuration uses no LLM in any
-discovery or reduction stage; all configurations share offline adjudication.
+the two mutation-only arms, and dry-run-only configurations. The
+`deterministic-template` arm uses no LLM in discovery or reduction. The
+`pilot_template.json` and `model_run_template.json` files are scaffolds, not
+approved campaign settings; see `docs/roadmap/session-status.md` for settings
+that must be confirmed before launch.
 
 `overrides` are `AgentConfig` fields; budgets and `findings_dir` are owned by
 the harness. Each run gets a fresh findings dir and a deterministic rng seed
 (hash of config name + repeat); a crashed run is recorded as `failed` in
-`run.json`, never silently dropped. Output: `summary.json` + `runs.csv`,
-`origins.csv`, `saturation.csv` — per-run metrics
+`run.json`, never silently dropped. It records configured and actual oracle/LLM
+counts, stop reason, and any final-round budget overrun. Reviewed cluster counts
+and screening validation metrics are extracted from human review records when
+present. Output: `summary.json` + `runs.csv`, `origins.csv`, `saturation.csv` — per-run metrics
 (`findings_per_100_oracle_runs`, `llm_calls_per_finding`,
 `mutant_discard_rate`, `corpus_admission_rate`, saturation series) aggregated
 as median/min/max across repeats.
