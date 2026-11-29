@@ -2,7 +2,7 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T06:48:48Z against repository revision `e3ba624`.
+Updated at 2026-11-29T06:50:00Z against repository revision `e3ba624`.
 The roadmap move and agent-prompt update are committed. The working tree has
 untracked manual-control specs/reports/node artifacts and this handoff update.
 
@@ -56,24 +56,13 @@ current state.
 
 ## Active milestone and next action
 
-Milestone 1, baseline and review, remains marked pending in
-`plans/1-baseline-and-review.md`. The next research task is to review campaign
-`findings/20261110-main-full-r1/`, assign review status/root-cause clusters to
-the candidates, and check legacy witness replay against recorded verdicts and
-signatures. The campaign’s existing probe and finding counts are prior-review
-observations and must be rechecked before being reported as current.
-
-An independent read-only evidence audit of the screened campaign findings has
-been delegated to a subagent in the current session. It is asked to assess the
-packing/arithmetic noise pattern and the self-call witness, then recommend a
-targeted next step. No new campaign, paid model calls, or replay has been
-authorized or launched.
-
-The audit recommends a fresh deterministic 6–8-run control matrix before code
-changes or upstream filing: self-call/cross-contract/cycle/try-catch/value
-controls, plus repeated same-signature event emissions to confirm or reject
-the suspected event-payload clobber cluster. This recommendation is not yet
-executed.
+Milestone 1 remains pending only for a concise family-level baseline summary
+using the completed independent audit and manual controls; the researcher has
+directed against exhaustive re-review of repetitive historical findings.
+Next code work follows Milestone 2 (reference profile) and then Milestone 3
+(typed oracle observations and representation-artifact regressions), subject
+to checking existing implementation before adding machinery. No new campaign
+or paid model run is active.
 
 The researcher ran one self-call control, `findings/manual-controls-20261129T061047Z/self-call.json`,
 using solc 0.8.33, solang 0.3.5, anvil 1.7.1-dev, and
