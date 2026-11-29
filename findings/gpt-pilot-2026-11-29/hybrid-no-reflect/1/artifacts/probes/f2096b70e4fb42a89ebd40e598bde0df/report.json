@@ -1,0 +1,318 @@
+{
+  "name": "env-vars-block-timestamp",
+  "contract": "EnvVars",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-b63kw99p",
+  "timing": {
+    "started_at": "2026-11-29T12:01:15.685+00:00",
+    "started_epoch": 1795953675.685118,
+    "total_ms": 2129.8061170018627,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.12878299862496,
+        "stop_ms": 1.0932049990515225
+      },
+      "polkadot": {
+        "start_ms": 619.7764139978972,
+        "stop_ms": 31.32986600030563
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 218,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 3.979338001954602
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 37861,
+        "metadata": true
+      },
+      "elapsed_ms": 192.67357699936838
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "9c8fe209b3ae606abf5843882346b39a50087d63bb498b31840c4c41850d7225",
+      "error": null,
+      "elapsed_ms": 5.921405998378759
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5E4wideMkF9g5HNm6yhtaYe8tgJX6s2RfJPhhBZze1BPB4aF",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 769.3759129979298
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "query",
+      "function": "readBlockEnvironment",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.1616889971483033,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.162259002943756,
+        "polkadot": {
+          "dry_run_ms": 1.2464959982025903,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.2471959998947568
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            1,
+            1795953676
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000006b0c140c",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            1,
+            1795953677
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x01000000000000000000000000000000000000000000000000000000000000000d140c6b00000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": [
+              1,
+              1795953677
+            ]
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "number",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "timestamp",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                1,
+                1795953676
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "number",
+                  "type": "uint256"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "timestamp",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                1,
+                1795953677
+              ],
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "different",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 0,
+          "detail": "dry-run return values differ",
+          "evm": [
+            1,
+            1795953676
+          ],
+          "polkadot": [
+            1,
+            1795953677
+          ],
+          "point": 0,
+          "signature": "RETURN_MISMATCH|0|readBlockEnvironment|typed(uint256,uint256)/typed\u2260typed"
+        }
+      ]
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 0,
+      "detail": "dry-run return values differ",
+      "evm": [
+        1,
+        1795953676
+      ],
+      "polkadot": [
+        1,
+        1795953677
+      ],
+      "point": 0,
+      "signature": "RETURN_MISMATCH|0|readBlockEnvironment|typed(uint256,uint256)/typed\u2260typed",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 0,
+    "signature": "RETURN_MISMATCH|0|readBlockEnvironment|typed(uint256,uint256)/typed\u2260typed"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "high",
+    "rationale": "The sole divergence is a typed return mismatch at step 0. The function directly returns block.number and block.timestamp. Both dry runs succeeded and returned block number 1, but Anvil returned timestamp 1795953676 and Polkadot returned 1795953677. This one-second difference matches the supplied environment-value rule for independently running chains.",
+    "blame": "Independent chain block timestamps, not compiler code generation or return decoding.",
+    "summary": "One expected environment-dependent return mismatch; no strict compiler defect identified.",
+    "assessments": [
+      {
+        "signature": "RETURN_MISMATCH|0|readBlockEnvironment|typed(uint256,uint256)/typed\u2260typed",
+        "reason": "documented_target_limitation",
+        "code": "environment_value",
+        "note": "Step 0 RETURN_MISMATCH in readBlockEnvironment: the EVM ABI and SCALE decoders both produced typed uint256 pairs, [1, 1795953676] and [1, 1795953677], respectively. Only block.timestamp differs. The query did not establish a shared timestamp across the two chains."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 1,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

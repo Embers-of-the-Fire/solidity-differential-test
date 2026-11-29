@@ -1,0 +1,111 @@
+{
+  "name": "signed-shifts-division-and-casts",
+  "contract": "IntegerProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-67our0wx",
+  "timing": {
+    "started_at": "2026-11-29T11:47:50.618+00:00",
+    "started_epoch": 1795952870.6181884,
+    "total_ms": 205.4602479984169,
+    "nodes": {}
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": false,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": [
+        "TypeError: Explicit type conversion not allowed from \"int16\" to \"uint8\".\n  --> input.sol:15:20:\n   |\n15 |         narrowed = uint8(int16(-257));\n   |                    ^^^^^^^^^^^^^^^^^^\n\n",
+        "TypeError: Explicit type conversion not allowed from \"uint8\" to \"int64\".\n  --> input.sol:16:19:\n   |\n16 |         widened = int64(narrowed);\n   |                   ^^^^^^^^^^^^^^^\n\n"
+      ],
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": null,
+      "elapsed_ms": 3.2281220010190737
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 40225,
+        "metadata": true
+      },
+      "elapsed_ms": 202.2042060016247
+    }
+  },
+  "deploy": {},
+  "steps": [],
+  "divergences": [
+    {
+      "kind": "COMPILE_ASYMMETRY",
+      "step": null,
+      "detail": "one compiler rejected the source while the other accepted it",
+      "evm": {
+        "solc_ok": false,
+        "errors": [
+          "TypeError: Explicit type conversion not allowed from \"int16\" to \"uint8\".\n  --> input.sol:15:20:\n   |\n15 |         narrowed = uint8(int16(-257));\n   |                    ^^^^^^^^^^^^^^^^^^\n\n",
+          "TypeError: Explicit type conversion not allowed from \"uint8\" to \"int64\".\n  --> input.sol:16:19:\n   |\n16 |         widened = int64(narrowed);\n   |                   ^^^^^^^^^^^^^^^\n\n"
+        ]
+      },
+      "polkadot": {
+        "solang_ok": true,
+        "errors": null
+      },
+      "point": "compile",
+      "signature": "COMPILE_ASYMMETRY|compile||solc-rejects",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": "compile",
+    "signature": "COMPILE_ASYMMETRY|compile||solc-rejects"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "high",
+    "rationale": "Under standard Solidity 0.8.x rules, a single explicit integer conversion cannot change both signedness and bit width. Solc 0.8.33 rejected both such casts at lines 15 and 16, while Solang v0.3.5 accepted the same source and emitted a 40,225-byte Wasm artifact. This is a compile-time type-checking divergence, not a target runtime limitation or an oracle artifact.",
+    "blame": "Solang v0.3.5 explicit integer cast validation",
+    "summary": "The sole divergence is a strict compiler defect candidate: Solang accepted two casts that standard Solidity rejects. No deployment or getter queries ran, so the report establishes no runtime divergence.",
+    "assessments": [
+      {
+        "signature": "COMPILE_ASYMMETRY|compile||solc-rejects",
+        "reason": "compiler_semantic_defect",
+        "code": "explicit_integer_cast_sign_and_width",
+        "note": "COMPILE_ASYMMETRY|compile||solc-rejects: solc reported TypeError for int16 \u2192 uint8 in uint8(int16(-257)) at line 15 and for uint8 \u2192 int64 in int64(narrowed) at line 16. Solang reported ok: true with no errors. The probe remains valid for checking compile-time rejection even though it could not exercise runtime integer behavior."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 1,
+      "strict_compiler_defects": 1,
+      "unclassified": 0
+    }
+  }
+}

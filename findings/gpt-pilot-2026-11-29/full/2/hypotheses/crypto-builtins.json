@@ -1,0 +1,34 @@
+{
+  "seed_id": "crypto-builtins",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solang v0.3.5 on Polkadot uses SCALE for abi.encode(uint8,string,bytes), producing different Keccak preimages and digests from solc's standard Solidity ABI encoding under the reference profile. The supplied triage assigns reason documented_target_limitation and stable target-reason code polkadot_abi_encode_scale.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "mixed-packed-keccak-sha-boundaries",
+          "verdict": "DIVERGENCE",
+          "note": "All four inputs produced different encodedDigest values in both committed events and successful snapshot getters. For (97,\"b\",0x63), EVM returned 0x2bd91e048e5631a4c66d1273f1f3c8c87bd1eb5be6d928934dd9fc7eb8053e96 and Polkadot returned 0x82ce92daf4b8fb33d6987cbe49cd57bacdff2649ae05f161e5e3700a4ecf621d. Packed lengths and both packed hashes agreed throughout. Classification follows the supplied triage, with direct preimage inspection pending."
+        }
+      ],
+      "next_probe": "Use profile reference and a single external pure query with arguments (97,\"b\",\"0x63\"). Construct bytes memory encoded = abi.encode(tag,text,tail) and return encoded.length, encoded[0], encoded[1], and keccak256(encoded). Predict EVM length 224 and leading bytes 0x00,0x00, versus Polkadot length 5 and leading bytes 0x61,0x04 for SCALE preimage 0x6104620463. Compare the digests with independent Keccak calculations over those explicit encodings."
+    },
+    {
+      "id": "h2",
+      "statement": "For abi.encodePacked(uint8,string,bytes) with ASCII strings and byte tails, solc/EVM and Solang/Polkadot agree on packed lengths, Keccak-256, and SHA-256 for the exercised 3-, 56-, and 64-byte inputs, including empty-string boundary redistribution. Agreement is predicted to extend to adjacent SHA-256 padding boundaries and the Keccak-256 rate boundary.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "mixed-packed-keccak-sha-boundaries",
+          "verdict": "DIVERGENCE",
+          "note": "Both targets agreed on packed length, Keccak-256, and SHA-256 in every event and snapshot. Inputs (97,\"b\",0x63) and (97,\"\",0x6263) both produced the known hashes of 0x616263. The 56- and 64-byte cases also agreed, exercising SHA-256 padding behavior with tags 0 and 255. The overall divergence concerned encodedDigest."
+        }
+      ],
+      "next_probe": "Use profile reference and an external pure query returning packed.length, keccak256(packed), and sha256(packed), where packed = abi.encodePacked(tag,text,tail). Set tag to 0 and text to the empty string, and supply tails containing repetitions of 0xa5 with lengths 54, 56, 62, 64, 134, 135, and 136 bytes, giving packed lengths 55, 57, 63, 65, 135, 136, and 137. Compare typed results across targets."
+    }
+  ],
+  "updated_ts": 1795953153.3234997
+}

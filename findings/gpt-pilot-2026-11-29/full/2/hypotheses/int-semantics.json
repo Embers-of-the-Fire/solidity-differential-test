@@ -1,0 +1,20 @@
+{
+  "seed_id": "int-semantics",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solang v0.3.5 accepts explicit integer conversions that simultaneously change signedness and bit width, including int16 to uint8 narrowing and uint8 to int64 widening, while solc 0.8.33 rejects both under standard Solidity rules. The candidate reason is compiler_semantic_defect with target-reason code explicit_integer_cast_sign_and_width.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "signed-shifts-division-and-casts",
+          "verdict": "DIVERGENCE",
+          "note": "Solc 0.8.33 issued explicit-conversion TypeErrors for uint8(int16(-257)) and int64(narrowed), where narrowed is uint8. Solang v0.3.5 accepted the complete source and emitted 40,225 bytes of Wasm. Triage assigned compiler_semantic_defect and explicit_integer_cast_sign_and_width. Execution ended at compilation."
+        }
+      ],
+      "next_probe": "Use profile reference and compile two minimal contracts independently, each with one external pure function taking a runtime argument. The first returns uint8(x) for an int16 x parameter. The second returns int64(x) for a uint8 x parameter. Predict solc rejection and Solang acceptance for each contract, isolating narrowing and widening validation."
+    }
+  ],
+  "updated_ts": 1795952886.6786895
+}

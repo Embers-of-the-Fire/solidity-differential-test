@@ -1,0 +1,64 @@
+{
+  "name": "indexed-dynamic-event-order",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\ncontract IndexedEventProbe {\n    uint256 public count;\n\n    event Text(string indexed text, uint256 sequence);\n    event Payload(bytes indexed data, uint256 indexed sequence);\n    event Combined(address indexed who, string indexed text, bytes indexed data, uint256 sequence);\n\n    function emitBatch(string memory text, bytes memory data, address who) public {\n        uint256 sequence = count;\n        emit Text(text, sequence);\n        emit Payload(data, sequence);\n        emit Combined(who, text, data, sequence);\n        emit Payload(data, sequence);\n        count += 4;\n    }\n}\n",
+  "contract": "IndexedEventProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "emitBatch",
+      "args": [
+        "",
+        "0x",
+        "$alice"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count"
+    },
+    {
+      "action": "call",
+      "function": "emitBatch",
+      "args": [
+        "abc",
+        "0x616263",
+        "$bob"
+      ],
+      "sender": "bob",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count"
+    },
+    {
+      "action": "call",
+      "function": "emitBatch",
+      "args": [
+        "0123456789abcdef0123456789abcdefX",
+        "0x303132333435363738396162636465663031323334353637383961626364656658",
+        "$charlie"
+      ],
+      "sender": "charlie",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

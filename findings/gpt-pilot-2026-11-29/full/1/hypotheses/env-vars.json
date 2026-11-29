@@ -1,0 +1,25 @@
+{
+  "seed_id": "env-vars",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solc 0.8.33 accepts Solidity source using blockhash(uint256), while Solang v0.3.5 targeting Polkadot rejects it at compile time with an \"unknown function or type 'blockhash'\" diagnostic. Classify this as an undocumented compatibility gap with target reason unsupported_target_construct until target documentation establishes that the rejection is an intended limitation.",
+      "status": "confirmed",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "previous-blockhash-storage",
+          "verdict": "DIVERGENCE",
+          "note": "Solc compiled the contract successfully. Solang v0.3.5 rejected blockhash(sampledBlock) at input.sol:11:23 with \"unknown function or type 'blockhash'\". No runtime execution occurred."
+        },
+        {
+          "probe": "previous-blockhash-storage-p1",
+          "verdict": "DIVERGENCE",
+          "note": "In the reference profile, solc 0.8.33 compiled the source, while Solang v0.3.5 targeting Polkadot rejected blockhash(sampledBlock) at input.sol:11:23 with \"unknown function or type 'blockhash'\". No deployment or runtime execution occurred. Classification: undocumented_compatibility_gap; target_reason: unsupported_target_construct."
+        }
+      ],
+      "next_probe": "Compile a minimal reference-profile contract containing only a view function that returns blockhash(0), then compare Solc and Solang acceptance and preserve the complete Solang diagnostic."
+    }
+  ],
+  "updated_ts": 1795952646.326148
+}

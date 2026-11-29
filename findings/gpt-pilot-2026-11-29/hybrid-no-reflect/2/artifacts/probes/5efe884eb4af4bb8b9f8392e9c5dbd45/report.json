@@ -1,0 +1,2453 @@
+{
+  "name": "signed-shift-division-cast",
+  "contract": "SignedIntegerProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-y_ry069y",
+  "timing": {
+    "started_at": "2026-11-29T12:10:23.601+00:00",
+    "started_epoch": 1795954223.6017494,
+    "total_ms": 1773.1269399992016,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.16568399991957,
+        "stop_ms": 3.1468479974137153
+      },
+      "polkadot": {
+        "start_ms": 627.7781169992522,
+        "stop_ms": 31.296593999286415
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 1599,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 5.0869269980466925
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 41944,
+        "metadata": true
+      },
+      "elapsed_ms": 201.9228880017181
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "22c7aeb7b9c2169273ab6c364153f7f2907c7ee0e03cdcb6478e38d42e95e2d3",
+      "error": null,
+      "elapsed_ms": 6.365327000821708
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 218.6189749991172
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "call",
+      "function": "compute",
+      "args": [
+        -7,
+        1,
+        2
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 3.004295998835005,
+          "tx_ms": 6.534059000841808,
+          "snapshot_ms": 1.6522050027560908
+        },
+        "evm_total_ms": 11.19572999959928,
+        "polkadot": {
+          "dry_run_ms": 1.7179659989778884,
+          "tx_ms": 44.550555998284835,
+          "snapshot_ms": 1.298818999202922
+        },
+        "polkadot_total_ms": 47.56935100158444
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "3d01b92ffc740bd61f0625b0d61d2eff06a53afe08ceef3821a0506d0b82fc6a",
+          "block_hash": "2c7e27f56df3bb45d7b022d536c1ce45831ba05df4879e2baf3e86620efa6139",
+          "gas_used": 50328,
+          "events": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -4
+                },
+                {
+                  "name": "quotient",
+                  "value": -3
+                },
+                {
+                  "name": "remainder",
+                  "value": -1
+                },
+                {
+                  "name": "narrowed",
+                  "value": 249
+                },
+                {
+                  "name": "widened",
+                  "value": 249
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x54943976c37eb387f51c5b2dcfbf7d0f3ea5a77773aec3d2dafc7aa188e401c5"
+              ],
+              "data": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000f900000000000000000000000000000000000000000000000000000000000000f9"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 2,
+            "hash": "0x2c7e27f56df3bb45d7b022d536c1ce45831ba05df4879e2baf3e86620efa6139",
+            "timestamp": 1795954225
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000f9f9fffffffdfffc"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0xc0f0ca6e74000000000000000000000000000000000000013800000000000000c2945c3f551702000000010000000408d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d5182d65cd200000000000000000000000000010000000802db5a64cadebbeb50bcb35a46f83999158b638b0bafbe204127e7a0ecb1e47bb7c092fd775f0000000000000000000000d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d00000100000000036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00000100000004006918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00ca9a3b0000000000000000000000000000010000000402d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d6918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00ca9a3b0000000000000000000000000000010000000800d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d6918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd0000010000000808d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d6918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd80c4d26c1700000000000000000000000000010000000407d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d4bd6a68bd100000000000000000000000000010000000600d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d06ac2fd1000000000000000000000000000000000000000000000000000000000000010000000000038c072fd1d9610000000208036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cfcfffdfffffff9f90000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c9020806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd000208088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978ddc0f0ca6e74000000000000000000000000",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x7db61d76b93b9fb8f010bc5ffcaafec512a16dd23e36772805302a1b771caaf7",
+          "block_hash": "0x7118c831d8622354f3f331010c6152bbb3171d396004b2d7a73378834f0a2d35",
+          "gas_used": 1982113713,
+          "events": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -4
+                },
+                {
+                  "name": "quotient",
+                  "value": -3
+                },
+                {
+                  "name": "remainder",
+                  "value": -1
+                },
+                {
+                  "name": "narrowed",
+                  "value": 249
+                },
+                {
+                  "name": "widened",
+                  "value": 249
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+                  "data": "0xfcfffdfffffff9f900000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+                "data": "0xfcfffdfffffff9f900000000000000"
+              },
+              "topics": [
+                "0xa9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c9"
+              ],
+              "data_hex": "0xfcfffdfffffff9f900000000000000"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -4
+                },
+                {
+                  "name": "quotient",
+                  "value": -3
+                },
+                {
+                  "name": "remainder",
+                  "value": -1
+                },
+                {
+                  "name": "narrowed",
+                  "value": 249
+                },
+                {
+                  "name": "widened",
+                  "value": 249
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 2,
+            "hash": "0x7118c831d8622354f3f331010c6152bbb3171d396004b2d7a73378834f0a2d35",
+            "timestamp": 1795954225178
+          },
+          "contract": {
+            "address": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0x992577ccf90162c899a954da4a8d164e0300000000000000000000000000000000000000000000000000000000000000": "0xf9",
+            "0x9d7224862f5243be3cf3be5853f2c8100200000000000000000000000000000000000000000000000000000000000000": "0xffff",
+            "0xbc148335f9356adcdeeaf0b481e31dea0100000000000000000000000000000000000000000000000000000000000000": "0xfdff",
+            "0xc111a3cab6019205a0da5978dd527b8f0400000000000000000000000000000000000000000000000000000000000000": "0xf900000000000000",
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0xfcff"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Computed",
+                  "args": [
+                    {
+                      "name": "shifted",
+                      "value": -4
+                    },
+                    {
+                      "name": "quotient",
+                      "value": -3
+                    },
+                    {
+                      "name": "remainder",
+                      "value": -1
+                    },
+                    {
+                      "name": "narrowed",
+                      "value": 249
+                    },
+                    {
+                      "name": "widened",
+                      "value": 249
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Computed",
+                  "args": [
+                    {
+                      "name": "shifted",
+                      "value": -4
+                    },
+                    {
+                      "name": "quotient",
+                      "value": -3
+                    },
+                    {
+                      "name": "remainder",
+                      "value": -1
+                    },
+                    {
+                      "name": "narrowed",
+                      "value": 249
+                    },
+                    {
+                      "name": "widened",
+                      "value": 249
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "dry_run_dispatch_artifact"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "18012709659621588988"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 5,
+              "values": [
+                "-1",
+                "-3",
+                "-4",
+                "-7",
+                "249"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 1,
+      "action": "query",
+      "function": "results",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.234054001746699,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.2379740003088955,
+        "polkadot": {
+          "dry_run_ms": 1.4437610007007606,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.4442909996432718
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            -4,
+            -3,
+            -1,
+            249,
+            249
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0xfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffcfffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffdffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff00000000000000000000000000000000000000000000000000000000000000f900000000000000000000000000000000000000000000000000000000000000f9",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            -4,
+            -3,
+            -1,
+            249,
+            249
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0xfcfffdfffffff9f900000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": [
+              -4,
+              -3,
+              -1,
+              249,
+              249
+            ]
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int64",
+                  "name": "",
+                  "type": "int64"
+                }
+              ],
+              "value": [
+                -4,
+                -3,
+                -1,
+                249,
+                249
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int64",
+                  "name": "",
+                  "type": "int64"
+                }
+              ],
+              "value": [
+                -4,
+                -3,
+                -1,
+                249,
+                249
+              ],
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 2,
+      "action": "call",
+      "function": "compute",
+      "args": [
+        -129,
+        8,
+        -2
+      ],
+      "sender": "bob",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.6091450015665032,
+          "tx_ms": 4.847153002629057,
+          "snapshot_ms": 1.445802001398988
+        },
+        "evm_total_ms": 7.903679997980362,
+        "polkadot": {
+          "dry_run_ms": 1.2681699990935158,
+          "tx_ms": 44.44405299727805,
+          "snapshot_ms": 1.1776979990827385
+        },
+        "polkadot_total_ms": 46.89158099790802
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "9833c6ffc2c973c7087139e51566d71063baaf8ed52d16fd09eaecdbc9a6f9fb",
+          "block_hash": "8ac84bcb05b0193b7c9820c7895f9badf09b963a86f56b0e726c609db32532ea",
+          "gas_used": 33600,
+          "events": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -1
+                },
+                {
+                  "name": "quotient",
+                  "value": 64
+                },
+                {
+                  "name": "remainder",
+                  "value": -1
+                },
+                {
+                  "name": "narrowed",
+                  "value": 127
+                },
+                {
+                  "name": "widened",
+                  "value": 127
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x54943976c37eb387f51c5b2dcfbf7d0f3ea5a77773aec3d2dafc7aa188e401c5"
+              ],
+              "data": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000040ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000007f000000000000000000000000000000000000000000000000000000000000007f"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 3,
+            "hash": "0x8ac84bcb05b0193b7c9820c7895f9badf09b963a86f56b0e726c609db32532ea",
+            "timestamp": 1795954225
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000007f7fffff0040ffff"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x0000000000000000000000000000000000000000000000012800000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a484caf79b0d1000000000000000000000000000100000008036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cfcfffdfffffff9f90000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c900010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00000100000008088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978ddc0f0ca6e74000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48068f553ad1000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a484620247600000000000000000000000000000000000000000000000000000000000001000000000003b1a72476b24b09000000000208036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cffff4000ffff7f7f0000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c90208060190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe226918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0xa9e00eed7e5a25b500fcfbe52a288e8db3a3dbdbfa44bd448766b7cd3462a944",
+          "block_hash": "0xcc6181ed232932d1f266cb6803c384943654c17c84aff538ef99b6f4818cf062",
+          "gas_used": 1982114298,
+          "events": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -1
+                },
+                {
+                  "name": "quotient",
+                  "value": 64
+                },
+                {
+                  "name": "remainder",
+                  "value": -1
+                },
+                {
+                  "name": "narrowed",
+                  "value": 127
+                },
+                {
+                  "name": "widened",
+                  "value": 127
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+                  "data": "0xffff4000ffff7f7f00000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+                "data": "0xffff4000ffff7f7f00000000000000"
+              },
+              "topics": [
+                "0xa9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c9"
+              ],
+              "data_hex": "0xffff4000ffff7f7f00000000000000"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -1
+                },
+                {
+                  "name": "quotient",
+                  "value": 64
+                },
+                {
+                  "name": "remainder",
+                  "value": -1
+                },
+                {
+                  "name": "narrowed",
+                  "value": 127
+                },
+                {
+                  "name": "widened",
+                  "value": 127
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 3,
+            "hash": "0xcc6181ed232932d1f266cb6803c384943654c17c84aff538ef99b6f4818cf062",
+            "timestamp": 1795954225237
+          },
+          "contract": {
+            "address": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0x992577ccf90162c899a954da4a8d164e0300000000000000000000000000000000000000000000000000000000000000": "0x7f",
+            "0x9d7224862f5243be3cf3be5853f2c8100200000000000000000000000000000000000000000000000000000000000000": "0xffff",
+            "0xbc148335f9356adcdeeaf0b481e31dea0100000000000000000000000000000000000000000000000000000000000000": "0x4000",
+            "0xc111a3cab6019205a0da5978dd527b8f0400000000000000000000000000000000000000000000000000000000000000": "0x7f00000000000000",
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0xffff"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Computed",
+                  "args": [
+                    {
+                      "name": "shifted",
+                      "value": -1
+                    },
+                    {
+                      "name": "quotient",
+                      "value": 64
+                    },
+                    {
+                      "name": "remainder",
+                      "value": -1
+                    },
+                    {
+                      "name": "narrowed",
+                      "value": 127
+                    },
+                    {
+                      "name": "widened",
+                      "value": 127
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Computed",
+                  "args": [
+                    {
+                      "name": "shifted",
+                      "value": -1
+                    },
+                    {
+                      "name": "quotient",
+                      "value": 64
+                    },
+                    {
+                      "name": "remainder",
+                      "value": -1
+                    },
+                    {
+                      "name": "narrowed",
+                      "value": 127
+                    },
+                    {
+                      "name": "widened",
+                      "value": 127
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "dry_run_dispatch_artifact"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "9187343235545104383"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 5,
+              "values": [
+                "-1",
+                "-1",
+                "127",
+                "127",
+                "64"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 3,
+      "action": "query",
+      "function": "results",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.035451001574984,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.0388510019984096,
+        "polkadot": {
+          "dry_run_ms": 1.0791659988171887,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.0798570001497865
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            -1,
+            64,
+            -1,
+            127,
+            127
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000040ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000007f000000000000000000000000000000000000000000000000000000000000007f",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            -1,
+            64,
+            -1,
+            127,
+            127
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0xffff4000ffff7f7f00000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": [
+              -1,
+              64,
+              -1,
+              127,
+              127
+            ]
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int64",
+                  "name": "",
+                  "type": "int64"
+                }
+              ],
+              "value": [
+                -1,
+                64,
+                -1,
+                127,
+                127
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int64",
+                  "name": "",
+                  "type": "int64"
+                }
+              ],
+              "value": [
+                -1,
+                64,
+                -1,
+                127,
+                127
+              ],
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 4,
+      "action": "call",
+      "function": "compute",
+      "args": [
+        -32768,
+        16,
+        -1
+      ],
+      "sender": "charlie",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.7036950011970475,
+          "tx_ms": 2.6179699998465367,
+          "snapshot_ms": 1.535982999484986
+        },
+        "evm_total_ms": 5.859337998117553,
+        "polkadot": {
+          "dry_run_ms": 1.16101799721946,
+          "tx_ms": 44.97125199850416,
+          "snapshot_ms": 1.268618998437887
+        },
+        "polkadot_total_ms": 47.40255900105694
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": "Panic(0x11)",
+          "return_data_raw": "0x4e487b710000000000000000000000000000000000000000000000000000000000000011",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "revert",
+          "tx_hash": null,
+          "block_hash": null,
+          "gas_used": null,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": "('Panic error 0x11: Arithmetic operation results in underflow or overflow.', '0x4e487b710000000000000000000000000000000000000000000000000000000000000011')"
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 3,
+            "hash": "0x8ac84bcb05b0193b7c9820c7895f9badf09b963a86f56b0e726c609db32532ea",
+            "timestamp": 1795954225
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000007f7fffff0040ffff"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x0000000000000000000000000000000000000000000000012400000000000000c2945c3f55170200000001000000040890b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22cc6979afd1000000000000000000000000000100000008036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cffff4000ffff7f7f0000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c9000100000008060190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe226918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd000001000000040790b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22d7cf5539d10000000000000000000000000001000000060090b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22f599237600000000000000000000000000000000000000000000000000000000000001000000000003faa92476ee4b09000000000208036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cffff0080000000000000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c902080601306721211d5404bd9da88e0204360a1a9ab8b87c66c1bc2fcdd37f3c2222cc206918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x60077f3f88c187cef2112a4884b5629b8e57fc7ed4f87f57607b401c90686bb7",
+          "block_hash": "0x904b3def22db499b58027ebf661e5e57dcae8c377ae01e4670d47aa2f60ff02e",
+          "gas_used": 1982114298,
+          "events": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -1
+                },
+                {
+                  "name": "quotient",
+                  "value": -32768
+                },
+                {
+                  "name": "remainder",
+                  "value": 0
+                },
+                {
+                  "name": "narrowed",
+                  "value": 0
+                },
+                {
+                  "name": "widened",
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+                  "data": "0xffff00800000000000000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+                "data": "0xffff00800000000000000000000000"
+              },
+              "topics": [
+                "0xa9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c9"
+              ],
+              "data_hex": "0xffff00800000000000000000000000"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -1
+                },
+                {
+                  "name": "quotient",
+                  "value": -32768
+                },
+                {
+                  "name": "remainder",
+                  "value": 0
+                },
+                {
+                  "name": "narrowed",
+                  "value": 0
+                },
+                {
+                  "name": "widened",
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 4,
+            "hash": "0x904b3def22db499b58027ebf661e5e57dcae8c377ae01e4670d47aa2f60ff02e",
+            "timestamp": 1795954225293
+          },
+          "contract": {
+            "address": "5ESWDb79qKso5EPiSHXjH9CZTGB72FY6yQQg3cJnTVgTsFhb",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0x992577ccf90162c899a954da4a8d164e0300000000000000000000000000000000000000000000000000000000000000": "0x00",
+            "0x9d7224862f5243be3cf3be5853f2c8100200000000000000000000000000000000000000000000000000000000000000": "0x0000",
+            "0xbc148335f9356adcdeeaf0b481e31dea0100000000000000000000000000000000000000000000000000000000000000": "0x0080",
+            "0xc111a3cab6019205a0da5978dd527b8f0400000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000",
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0xffff"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Computed",
+                  "args": [
+                    {
+                      "name": "shifted",
+                      "value": -1
+                    },
+                    {
+                      "name": "quotient",
+                      "value": -32768
+                    },
+                    {
+                      "name": "remainder",
+                      "value": 0
+                    },
+                    {
+                      "name": "narrowed",
+                      "value": 0
+                    },
+                    {
+                      "name": "widened",
+                      "value": 0
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "events",
+            "outcome": "different",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "9187343235545104383"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 2,
+              "values": [
+                "-1",
+                "-32768"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "STATUS_MISMATCH",
+          "step": 4,
+          "detail": "dry-run status differs",
+          "evm": {
+            "status": "revert",
+            "error": null
+          },
+          "polkadot": {
+            "status": "error",
+            "error": "0x0000000000000000000000000000000000000000000000012400000000000000c2945c3f55170200000001000000040890b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22cc6979afd1000000000000000000000000000100000008036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cffff4000ffff7f7f0000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c9000100000008060190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe226918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd000001000000040790b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22d7cf5539d10000000000000000000000000001000000060090b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22f599237600000000000000000000000000000000000000000000000000000000000001000000000003faa92476ee4b09000000000208036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cffff0080000000000000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c902080601306721211d5404bd9da88e0204360a1a9ab8b87c66c1bc2fcdd37f3c2222cc206918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00"
+          },
+          "point": 4,
+          "signature": "STATUS_MISMATCH|4|compute|revert\u2260error"
+        },
+        {
+          "kind": "TX_STATUS_MISMATCH",
+          "step": 4,
+          "detail": "committed transaction status differs",
+          "evm": "revert",
+          "polkadot": "success",
+          "point": 4,
+          "signature": "TX_STATUS_MISMATCH|4|compute|revert\u2260success"
+        },
+        {
+          "kind": "EVENT_MISMATCH",
+          "step": 4,
+          "detail": "emitted events differ",
+          "evm": [],
+          "polkadot": [
+            {
+              "name": "Computed",
+              "args": [
+                {
+                  "name": "shifted",
+                  "value": -1
+                },
+                {
+                  "name": "quotient",
+                  "value": -32768
+                },
+                {
+                  "name": "remainder",
+                  "value": 0
+                },
+                {
+                  "name": "narrowed",
+                  "value": 0
+                },
+                {
+                  "name": "widened",
+                  "value": 0
+                }
+              ]
+            }
+          ],
+          "point": 4,
+          "signature": "EVENT_MISMATCH|4|compute|count"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "action": "query",
+      "function": "results",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.6927549986576196,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.694565999059705,
+        "polkadot": {
+          "dry_run_ms": 0.9337040028185584,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 0.9341940021840855
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            -1,
+            64,
+            -1,
+            127,
+            127
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff0000000000000000000000000000000000000000000000000000000000000040ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff000000000000000000000000000000000000000000000000000000000000007f000000000000000000000000000000000000000000000000000000000000007f",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            -1,
+            -32768,
+            0,
+            0,
+            0
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0xffff00800000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": [
+              -1,
+              -32768,
+              0,
+              0,
+              0
+            ]
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int64",
+                  "name": "",
+                  "type": "int64"
+                }
+              ],
+              "value": [
+                -1,
+                64,
+                -1,
+                127,
+                127
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "int16",
+                  "name": "",
+                  "type": "int16"
+                },
+                {
+                  "internalType": "uint8",
+                  "name": "",
+                  "type": "uint8"
+                },
+                {
+                  "internalType": "int64",
+                  "name": "",
+                  "type": "int64"
+                }
+              ],
+              "value": [
+                -1,
+                -32768,
+                0,
+                0,
+                0
+              ],
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "shifted",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "quotient",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int16",
+                      "name": "remainder",
+                      "type": "int16"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint8",
+                      "name": "narrowed",
+                      "type": "uint8"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "int64",
+                      "name": "widened",
+                      "type": "int64"
+                    }
+                  ],
+                  "name": "Computed",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "different",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 5,
+          "detail": "dry-run return values differ",
+          "evm": [
+            -1,
+            64,
+            -1,
+            127,
+            127
+          ],
+          "polkadot": [
+            -1,
+            -32768,
+            0,
+            0,
+            0
+          ],
+          "point": 5,
+          "signature": "RETURN_MISMATCH|5|results|typed(int16,int16,int16,uint8,int64)/typed\u2260typed"
+        }
+      ]
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "STATUS_MISMATCH",
+      "step": 4,
+      "detail": "dry-run status differs",
+      "evm": {
+        "status": "revert",
+        "error": null
+      },
+      "polkadot": {
+        "status": "error",
+        "error": "0x0000000000000000000000000000000000000000000000012400000000000000c2945c3f55170200000001000000040890b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22cc6979afd1000000000000000000000000000100000008036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cffff4000ffff7f7f0000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c9000100000008060190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe226918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd000001000000040790b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22d7cf5539d10000000000000000000000000001000000060090b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22f599237600000000000000000000000000000000000000000000000000000000000001000000000003faa92476ee4b09000000000208036918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd3cffff0080000000000000000000000004a9dc61fb05f1aebc2a28738f8ddf88cb061e9a45b19080085f15c6e91ac164c902080601306721211d5404bd9da88e0204360a1a9ab8b87c66c1bc2fcdd37f3c2222cc206918af349b768cd63b43ba55055b90b7af95fa64500138a3348abd7e035978dd00"
+      },
+      "point": 4,
+      "signature": "STATUS_MISMATCH|4|compute|revert\u2260error",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "TX_STATUS_MISMATCH",
+      "step": 4,
+      "detail": "committed transaction status differs",
+      "evm": "revert",
+      "polkadot": "success",
+      "point": 4,
+      "signature": "TX_STATUS_MISMATCH|4|compute|revert\u2260success",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "EVENT_MISMATCH",
+      "step": 4,
+      "detail": "emitted events differ",
+      "evm": [],
+      "polkadot": [
+        {
+          "name": "Computed",
+          "args": [
+            {
+              "name": "shifted",
+              "value": -1
+            },
+            {
+              "name": "quotient",
+              "value": -32768
+            },
+            {
+              "name": "remainder",
+              "value": 0
+            },
+            {
+              "name": "narrowed",
+              "value": 0
+            },
+            {
+              "name": "widened",
+              "value": 0
+            }
+          ]
+        }
+      ],
+      "point": 4,
+      "signature": "EVENT_MISMATCH|4|compute|count",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 5,
+      "detail": "dry-run return values differ",
+      "evm": [
+        -1,
+        64,
+        -1,
+        127,
+        127
+      ],
+      "polkadot": [
+        -1,
+        -32768,
+        0,
+        0,
+        0
+      ],
+      "point": 5,
+      "signature": "RETURN_MISMATCH|5|results|typed(int16,int16,int16,uint8,int64)/typed\u2260typed",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 4,
+    "signature": "STATUS_MISMATCH|4|compute|revert\u2260error"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 4
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "high",
+    "rationale": "The reference profile requires checked Solidity arithmetic. At step 4, int16(-32768) / int16(-1) produces 32768, which exceeds the int16 range and must panic with code 0x11. solc/EVM reports that panic. Solang/Polkadot succeeds, emits a quotient of -32768, and persists the resulting state, as confirmed by the typed results() query at step 5. A separate Polkadot dry-run reporting artifact also appears in the report.",
+    "blame": "Solang v0.3.5 Polkadot signed-division overflow handling, with a separate oracle dry-run status interpretation issue",
+    "summary": "Four divergences comprise one dry-run reporting artifact and three manifestations of a signed-division overflow defect candidate. Steps 0\u20133 agree on typed events and getter results. Step 4 exposes the overflow, and step 5 confirms persistent logical-state divergence.",
+    "assessments": [
+      {
+        "signature": "STATUS_MISMATCH|4|compute|revert\u2260error",
+        "kind": "STATUS_MISMATCH",
+        "step": 4,
+        "category": "oracle_artifact",
+        "confidence": "high",
+        "reason": "oracle_artifact",
+        "code": "dry_run_dispatch_artifact",
+        "note": "The reported dry-run labels are EVM revert and Polkadot error. Polkadot also reports error with a long serialized payload at steps 0 and 2, where successful transactions and matching typed events and subsequent getters establish successful execution. Those earlier status comparisons explicitly use dry_run_dispatch_artifact. At step 4, Polkadot again commits successfully and emits Computed. This supports an oracle status interpretation artifact for the error label. The EVM Panic(0x11) and target execution difference are independently supported by the following divergences.",
+        "blame": "Oracle Polkadot dry-run response interpretation"
+      },
+      {
+        "signature": "TX_STATUS_MISMATCH|4|compute|revert\u2260success",
+        "kind": "TX_STATUS_MISMATCH",
+        "step": 4,
+        "category": "bug_candidate",
+        "confidence": "high",
+        "reason": "compiler_semantic_defect",
+        "code": "signed_division_min_overflow",
+        "note": "compute(-32768,16,-1) executes checked int16 division outside an unchecked block. The mathematical quotient 32768 exceeds int16.max. EVM dry-run data contains panic selector 0x4e487b71 and code 0x11, and the transaction path reports revert. Polkadot reports transaction success and emits quotient -32768. The step 5 getter confirms that target execution persisted its results. The report supports missing or ineffective signed-division overflow checking in the Solang/Polkadot path. EVM provides no committed transaction hash for this reverted attempt, so its rejection is evidenced by the dry-run panic and transaction submission error.",
+        "blame": "Solang v0.3.5 Polkadot signed-division overflow handling"
+      },
+      {
+        "signature": "EVENT_MISMATCH|4|compute|count",
+        "kind": "EVENT_MISMATCH",
+        "step": 4,
+        "category": "bug_candidate",
+        "confidence": "high",
+        "reason": "compiler_semantic_defect",
+        "code": "signed_division_min_overflow",
+        "note": "EVM records no events after the overflow rejection. Polkadot emits Computed(-1,-32768,0,0,0). Its raw SCALE event data 0xffff00800000000000000000000000 agrees with the typed values, including the int16 quotient encoded as 0x0080. Both independent_decode_changed flags are false. The event follows target execution past the division that must panic, linking this divergence to the same overflow defect candidate.",
+        "blame": "Solang v0.3.5 Polkadot signed-division overflow handling"
+      },
+      {
+        "signature": "RETURN_MISMATCH|5|results|typed(int16,int16,int16,uint8,int64)/typed\u2260typed",
+        "kind": "RETURN_MISMATCH",
+        "step": 5,
+        "category": "bug_candidate",
+        "confidence": "high",
+        "reason": "compiler_semantic_defect",
+        "code": "signed_division_min_overflow",
+        "note": "Both results() queries succeed with typed decoding. EVM returns [-1,64,-1,127,127], matching the state established at step 3. Polkadot returns [-1,-32768,0,0,0], matching its step 4 Computed event. These getter observations establish persistent logical-state divergence caused by target execution of the overflowing division. Raw storage counts remain diagnostic because EVM packs the fields into one slot while Polkadot uses separate cells.",
+        "blame": "Solang v0.3.5 Polkadot signed-division overflow handling"
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 3,
+      "strict_compiler_defects": 3,
+      "unclassified": 0
+    }
+  }
+}

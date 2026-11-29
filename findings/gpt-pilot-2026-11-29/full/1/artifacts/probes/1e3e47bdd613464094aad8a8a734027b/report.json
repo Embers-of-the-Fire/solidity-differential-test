@@ -1,0 +1,1778 @@
+{
+  "name": "indexed-event-ordering",
+  "contract": "IndexedEventOrdering",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-ok0uwbjx",
+  "timing": {
+    "started_at": "2026-11-29T11:32:54.091+00:00",
+    "started_epoch": 1795951974.0919623,
+    "total_ms": 1676.0788329993375,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.21579700155417,
+        "stop_ms": 1.0886329982895404
+      },
+      "polkadot": {
+        "start_ms": 602.0679860012024,
+        "stop_ms": 31.255312002031133
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 1481,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 5.129646997374948
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 48320,
+        "metadata": true
+      },
+      "elapsed_ms": 257.0995390015014
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "53a7dc63abd8abcecff3601e61c655c5f335f4c0f0087346ca5435f0eca38f48",
+      "error": null,
+      "elapsed_ms": 6.042675999196945
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 209.06224899954395
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "call",
+      "function": "emitAll",
+      "args": [
+        "alpha",
+        "0x01020304",
+        7
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.248406999569852,
+          "tx_ms": 5.455313999846112,
+          "snapshot_ms": 1.493051000579726
+        },
+        "evm_total_ms": 9.198432002449408,
+        "polkadot": {
+          "dry_run_ms": 1.892919997771969,
+          "tx_ms": 45.86483599996427,
+          "snapshot_ms": 1.9789209982263856
+        },
+        "polkadot_total_ms": 49.73987700213911
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0ba55db0981693bd6afee95a947195265508765e595cdae6d1a8fd94f7204a8c",
+          "block_hash": "33f703358c93d726e9473caa389585defa7629e488a0e5b007975501cbf32ba8",
+          "gas_used": 56163,
+          "events": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "label",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "text",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "data",
+                  "value": "0xa6885b3731702da62e8e4a8f584ac46a7f6822f4e2ba50fba902f67b1588d23b"
+                }
+              ]
+            },
+            {
+              "name": "Plain",
+              "args": [
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "text",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x6c919e83b9a78eb87b14aac1b50074b9f2f5491179d4ca27bcb54fbb4534b7dc",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xc9248f6ca696265e96fde497d18bab3bfc285721cb02f9de92c10ffbbaee9f88",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+                "0x0000000000000000000000000000000000000000000000000000000000000007"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xc0b5abe8e0d7eaefc9aad7c1dd5c3b722b81b3b6e8fd49c55441db31587197e9",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+                "0x0000000000000000000000000000000000000000000000000000000000000007",
+                "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x554471eca1018f9d9fdeaf6045182973892ec6c8f02bd30e3625128ef566f89b",
+                "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846",
+                "0xa6885b3731702da62e8e4a8f584ac46a7f6822f4e2ba50fba902f67b1588d23b"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xe021f15f1390e1834edab012bd655b3f1e2da43cc7f5dfea42448566fc0c9aae"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000000000000000000000700000000000000000000000000000000000000000000000000000000000000400000000000000000000000000000000000000000000000000000000000000005616c706861000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xc9248f6ca696265e96fde497d18bab3bfc285721cb02f9de92c10ffbbaee9f88",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+                "0x0000000000000000000000000000000000000000000000000000000000000007"
+              ],
+              "data": "0x"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 2,
+            "hash": "0x33f703358c93d726e9473caa389585defa7629e488a0e5b007975501cbf32ba8",
+            "timestamp": 1795951975
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000001"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x0050005217000000000000000000000000000000000000014c00000000000000c2945c3f551702000000010000000408d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d71fe4c71d20000000000000000000000000001000000080235f27fba9235682fe3d892e6740ba34ce46ee4f4610a168815cbd367aad34c19c0c42fe4660000000000000000000000d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d0000010000000003e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f0000010000000400e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f00ca9a3b0000000000000000000000000000010000000402d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27de6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f00ca9a3b0000000000000000000000000000010000000800d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27de6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f0000010000000808d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27de6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f80c4d26c1700000000000000000000000000010000000407d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d4bd6a68bd100000000000000000000000000010000000600d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d2628a6e500000000000000000000000000000000000000000000000000000000000001000000000003c46aa5e5d961000000020803e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f808eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a33818eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48020803e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f01018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4807000000000000000000000000000000000000000000000000000000000000000c08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000020803e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f19018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48070000000000000000000000000000000000000000000000000000000000000014616c706861108d12c478a7f80acc77d33ec87af2a9afb14cb5d3d5685f2b5a46b329656595fa8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48070000000000000000000000000000000000000000000000000000000000000014616c7068610000000000000000000000000000000000000000000000000000020803e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f2c14616c70686110010203040c631c63d711acbf65fafefc983b291db78a57df7a003ffcc38db1bc89eaf1f99614616c70686100000000000000000000000000000000000000000000000000001001020304000000000000000000000000000000000000000000000000000000020803e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f98070000000000000000000000000000000000000000000000000000000000000014616c70686104891b6a90b333f1cb9e3ab4a24bdfd8a45d2675316b967c14dd562f8daacba77a020803e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f01018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4807000000000000000000000000000000000000000000000000000000000000000c08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000020806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f000208088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48e6577e4557ebcbdf8c4b9daada289dfd6494395c8aa5e32ca9866316a031725f0050005217000000000000000000000000",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0xa713ef277bd862aa6de0c3eddecfcfdb9697a0f00cf69c1efd70189a5dfceb52",
+          "block_hash": "0xbd0b71ea142c71453a36cd155c3a816920bff40214de480b6b8358c64e7db33c",
+          "gas_used": 3073050535,
+          "events": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "label",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "text",
+                  "value": "alpha"
+                },
+                {
+                  "name": "data",
+                  "value": "\u0001\u0002\u0003\u0004"
+                }
+              ]
+            },
+            {
+              "name": "Plain",
+              "args": [
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "text",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+              },
+              "topics": [
+                "0x1aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a3381",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+              },
+              "topics": [
+                "0x08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                "0x0700000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48070000000000000000000000000000000000000000000000000000000000000014616c706861"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48070000000000000000000000000000000000000000000000000000000000000014616c706861"
+              },
+              "topics": [
+                "0x8d12c478a7f80acc77d33ec87af2a9afb14cb5d3d5685f2b5a46b329656595fa",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                "0x0700000000000000000000000000000000000000000000000000000000000000",
+                "0x14616c7068610000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48070000000000000000000000000000000000000000000000000000000000000014616c706861"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                  "data": "\u0014alpha\u0010\u0001\u0002\u0003\u0004"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                "data": "\u0014alpha\u0010\u0001\u0002\u0003\u0004"
+              },
+              "topics": [
+                "0x631c63d711acbf65fafefc983b291db78a57df7a003ffcc38db1bc89eaf1f996",
+                "0x14616c7068610000000000000000000000000000000000000000000000000000",
+                "0x1001020304000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x14616c7068611001020304"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                  "data": "\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0014alpha"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                "data": "\u0007\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0014alpha"
+              },
+              "topics": [
+                "0x891b6a90b333f1cb9e3ab4a24bdfd8a45d2675316b967c14dd562f8daacba77a"
+              ],
+              "data_hex": "0x070000000000000000000000000000000000000000000000000000000000000014616c706861"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+              },
+              "topics": [
+                "0x08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                "0x0700000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "label",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "text",
+                  "value": "alpha"
+                },
+                {
+                  "name": "data",
+                  "value": "0x01020304"
+                }
+              ]
+            },
+            {
+              "name": "Plain",
+              "args": [
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "text",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 2,
+            "hash": "0xbd0b71ea142c71453a36cd155c3a816920bff40214de480b6b8358c64e7db33c",
+            "timestamp": 1795951975686
+          },
+          "contract": {
+            "address": "5HGirvZPQVVQ71eQ8YVWhzDLCLyZpvx2aU2237SStyU2Jwjk",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0100000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "number",
+                      "value": 7
+                    }
+                  ]
+                },
+                {
+                  "name": "Three",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "number",
+                      "value": 7
+                    },
+                    {
+                      "name": "label",
+                      "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                    }
+                  ]
+                },
+                {
+                  "name": "Dynamic",
+                  "args": [
+                    {
+                      "name": "text",
+                      "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                    },
+                    {
+                      "name": "data",
+                      "value": "0xa6885b3731702da62e8e4a8f584ac46a7f6822f4e2ba50fba902f67b1588d23b"
+                    }
+                  ]
+                },
+                {
+                  "name": "Plain",
+                  "args": [
+                    {
+                      "name": "number",
+                      "value": 7
+                    },
+                    {
+                      "name": "text",
+                      "value": "alpha"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "number",
+                      "value": 7
+                    }
+                  ]
+                }
+              ],
+              "reason": "indexed_topic_representation",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Plain",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "number",
+                      "value": 7
+                    }
+                  ]
+                },
+                {
+                  "name": "Three",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "number",
+                      "value": 7
+                    },
+                    {
+                      "name": "label",
+                      "value": "alpha"
+                    }
+                  ]
+                },
+                {
+                  "name": "Dynamic",
+                  "args": [
+                    {
+                      "name": "text",
+                      "value": "alpha"
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x01020304"
+                    }
+                  ]
+                },
+                {
+                  "name": "Plain",
+                  "args": [
+                    {
+                      "name": "number",
+                      "value": 7
+                    },
+                    {
+                      "name": "text",
+                      "value": "alpha"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "number",
+                      "value": 7
+                    }
+                  ]
+                }
+              ],
+              "reason": "indexed_topic_representation",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Plain",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": true
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "dry_run_dispatch_artifact"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "different",
+            "reason": "independent_event_payload_decode"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "1"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 1,
+              "values": [
+                "1"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "EVENT_MISMATCH",
+          "step": 0,
+          "detail": "emitted events differ",
+          "evm": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "label",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "text",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "data",
+                  "value": "0xa6885b3731702da62e8e4a8f584ac46a7f6822f4e2ba50fba902f67b1588d23b"
+                }
+              ]
+            },
+            {
+              "name": "Plain",
+              "args": [
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "text",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            }
+          ],
+          "polkadot": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "label",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "text",
+                  "value": "alpha"
+                },
+                {
+                  "name": "data",
+                  "value": "0x01020304"
+                }
+              ]
+            },
+            {
+              "name": "Plain",
+              "args": [
+                {
+                  "name": "number",
+                  "value": 7
+                },
+                {
+                  "name": "text",
+                  "value": "alpha"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "number",
+                  "value": 7
+                }
+              ]
+            }
+          ],
+          "point": 0,
+          "signature": "EVENT_MISMATCH|0|emitAll|args"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "action": "query",
+      "function": "getCount",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.7346060012641829,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.7383259983034804,
+        "polkadot": {
+          "dry_run_ms": 1.1297540004306938,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.1303139981464483
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1,
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000000000000000000000000000000000000000000001",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1,
+          "revert_reason": null,
+          "return_data_raw": "0x0100000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 1
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 1,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Plain",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 1,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "string",
+                      "name": "text",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Plain",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "number",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "EVENT_MISMATCH",
+      "step": 0,
+      "detail": "emitted events differ",
+      "evm": [
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "number",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "name": "Three",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "number",
+              "value": 7
+            },
+            {
+              "name": "label",
+              "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+            }
+          ]
+        },
+        {
+          "name": "Dynamic",
+          "args": [
+            {
+              "name": "text",
+              "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+            },
+            {
+              "name": "data",
+              "value": "0xa6885b3731702da62e8e4a8f584ac46a7f6822f4e2ba50fba902f67b1588d23b"
+            }
+          ]
+        },
+        {
+          "name": "Plain",
+          "args": [
+            {
+              "name": "number",
+              "value": 7
+            },
+            {
+              "name": "text",
+              "value": "alpha"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "number",
+              "value": 7
+            }
+          ]
+        }
+      ],
+      "polkadot": [
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "number",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "name": "Three",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "number",
+              "value": 7
+            },
+            {
+              "name": "label",
+              "value": "alpha"
+            }
+          ]
+        },
+        {
+          "name": "Dynamic",
+          "args": [
+            {
+              "name": "text",
+              "value": "alpha"
+            },
+            {
+              "name": "data",
+              "value": "0x01020304"
+            }
+          ]
+        },
+        {
+          "name": "Plain",
+          "args": [
+            {
+              "name": "number",
+              "value": 7
+            },
+            {
+              "name": "text",
+              "value": "alpha"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "number",
+              "value": 7
+            }
+          ]
+        }
+      ],
+      "point": 0,
+      "signature": "EVENT_MISMATCH|0|emitAll|args",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 0,
+    "signature": "EVENT_MISMATCH|0|emitAll|args"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "confidence": "high",
+    "rationale": "deterministic evidence recorded for each resolved divergence",
+    "blame": "neither",
+    "summary": "emitted events differ",
+    "rule_based": true,
+    "category": "oracle_artifact",
+    "assessments": [
+      {
+        "signature": "EVENT_MISMATCH|0|emitAll|args",
+        "reason": "oracle_artifact",
+        "code": "event_topic_representation",
+        "note": "EVM indexed bytes/string hashes match the target payload and all other event arguments agree"
+      }
+    ],
+    "candidate_metrics": {
+      "broad_candidates": 0,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

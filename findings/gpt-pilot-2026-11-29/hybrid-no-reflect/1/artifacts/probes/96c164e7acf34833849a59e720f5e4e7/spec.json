@@ -1,0 +1,73 @@
+{
+  "name": "keccak-packed-dynamic-boundaries",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract CryptoProbe {\n    bytes32 private packedHash;\n    bytes32 private encodedHash;\n    uint256 private packedLength;\n    uint256 private updates;\n\n    function record(uint8 tag, string memory text, bytes memory tail) public {\n        bytes memory packed = abi.encodePacked(tag, text, tail);\n        packedHash = keccak256(packed);\n        encodedHash = keccak256(abi.encode(tag, text, tail));\n        packedLength = packed.length;\n        updates += 1;\n    }\n\n    function read() public view returns (bytes32, bytes32, uint256, uint256) {\n        return (packedHash, encodedHash, packedLength, updates);\n    }\n}\n",
+  "contract": "CryptoProbe",
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        171,
+        "a",
+        "0x6263"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        171,
+        "ab",
+        "0x63"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        0,
+        "",
+        "0x"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read",
+      "args": []
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

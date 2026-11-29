@@ -1,0 +1,23 @@
+{
+  "name": "env-vars-block-timestamp",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\ncontract EnvVars {\n    function readBlockEnvironment() external view returns (uint256 number, uint256 timestamp) {\n        return (block.number, block.timestamp);\n    }\n}",
+  "contract": "EnvVars",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "query",
+      "function": "readBlockEnvironment"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

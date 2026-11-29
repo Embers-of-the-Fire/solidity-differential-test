@@ -1,0 +1,55 @@
+{
+  "name": "template-events-ordered-duplicate",
+  "solidity": "// SPDX-License-Identifier: MIT\npragma solidity >=0.8.0;\n\ncontract EventsProbe {\n    event Recorded(address indexed sender, uint256 indexed value, string note);\n    event Marker(uint256 indexed sequence);\n\n    uint256 private count;\n\n    function publish(uint256 value, string memory note) public {\n        count += 1;\n        emit Recorded(msg.sender, value, note);\n        emit Marker(count);\n        emit Marker(value);\n    }\n\n    function total() public view returns (uint256) {\n        return count;\n    }\n}\n",
+  "contract": "EventsProbe",
+  "constructor": {
+    "args": []
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "steps": [
+    {
+      "action": "call",
+      "function": "publish",
+      "args": [
+        256,
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "sender": "bob",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "total",
+      "args": [],
+      "sender": "deployer",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "publish",
+      "args": [
+        15,
+        ""
+      ],
+      "sender": "charlie",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "total",
+      "args": [],
+      "sender": "deployer",
+      "value": 0
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  }
+}

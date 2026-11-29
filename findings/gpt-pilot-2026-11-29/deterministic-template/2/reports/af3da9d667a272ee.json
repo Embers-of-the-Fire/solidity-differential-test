@@ -1,0 +1,167 @@
+{
+  "name": "template-int-semantics-division",
+  "contract": "IntProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "legacy",
+  "workdir": "/tmp/oracle-run-xa6nvoqo",
+  "timing": {
+    "started_at": "2026-11-29T12:15:56.635+00:00",
+    "started_epoch": 1795954556.6354551,
+    "total_ms": 2230.559648000053,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.64988799972343,
+        "stop_ms": 1.0945829999400303
+      },
+      "polkadot": {
+        "start_ms": 639.5575759997882,
+        "stop_ms": 31.276079000235768
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 528,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 3.9822239996283315
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 37972,
+        "metadata": true
+      },
+      "elapsed_ms": 194.6061060007196
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "b0beb2101b64d544320bcb56ab1323205a297c1aa1a9db1a7113ce70c9d41983",
+      "error": null,
+      "elapsed_ms": 6.315970997093245
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5CPFTrGD9NstQ5jooMSVAiCorfCYZnTYiMpAahA1uYhoNXiM",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 847.2478290022991
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "query",
+      "function": "preview",
+      "args": [
+        -1
+      ],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.2734060003131162,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.273906000482384,
+        "polkadot": {
+          "dry_run_ms": 1.4882260002195835,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.4887960023770574
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 0,
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": -1,
+          "revert_reason": null,
+          "return_data_raw": "0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": -1
+          }
+        }
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 0,
+          "detail": "dry-run return values differ",
+          "evm": 0,
+          "polkadot": -1,
+          "point": 0,
+          "signature": "RETURN_MISMATCH|0|preview|int\u2260int"
+        }
+      ]
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 0,
+      "detail": "dry-run return values differ",
+      "evm": 0,
+      "polkadot": -1,
+      "point": 0,
+      "signature": "RETURN_MISMATCH|0|preview|int\u2260int",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 0,
+    "signature": "RETURN_MISMATCH|0|preview|int\u2260int"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  }
+}

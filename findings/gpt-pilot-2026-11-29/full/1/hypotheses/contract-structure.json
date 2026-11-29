@@ -1,0 +1,20 @@
+{
+  "seed_id": "contract-structure",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "For the inherited public virtual overloads in this probe, the Solang/Polkadot call path appears to select Derived.dispatch(uint8) when dispatch(uint256,bool) is requested by name and argument count. Its return and committed state match the one-argument override. Attribution remains unresolved between execution_or_harness_error and compiler_semantic_defect, with target-reason code inherited_overload_dispatch_attribution_unresolved.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "inherited-overload-virtual-dispatch",
+          "verdict": "DIVERGENCE",
+          "note": "Both toolchains compile and deploy. The initial dispatch(7) returns 18 and the following getter returns 11 on both chains. From that shared state, dispatch(7,true) returns 27 on EVM and 19 on Polkadot. The subsequent getter returns 13 and 12 respectively. Polkadot's return 19 and increment by 1 exactly match Derived.dispatch(uint8). Submitted selectors, calldata, and metadata mappings are absent, leaving attribution unresolved under inherited_overload_dispatch_attribution_unresolved."
+        }
+      ],
+      "next_probe": "With profile=\"reference\", reuse the source and deploy Derived fresh. Call setValue(10), then dispatch(7,true), then query inheritedValue(). Capture the selected Polkadot metadata message, selector, argument schema, and actual submitted bytes for both dry-run and transaction. Correct two-argument execution predicts return 26 and getter 12. Selection of the one-argument override predicts return 18 and getter 11. If name-based selection chooses the one-argument message, replay using the two-argument metadata entry and its selector directly to test execution_or_harness_error. If the correctly encoded two-argument message still produces the one-argument behavior, retain compiler_semantic_defect as the candidate attribution."
+    }
+  ],
+  "updated_ts": 1795952706.8429594
+}

@@ -1,0 +1,85 @@
+{
+  "name": "revert-error-panic-rollback",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract RevertReasonProbe {\n    uint256 public count = 7;\n\n    function fail(uint8 mode, uint256 operand) public {\n        count = 99;\n        if (mode == 0) {\n            require(operand != 0, \"probe requirement failed\");\n        } else if (mode == 1) {\n            assert(operand != 0);\n        } else if (mode == 2) {\n            uint8 narrow = uint8(operand);\n            count = narrow + 1;\n        } else {\n            count = 17 / operand;\n        }\n    }\n}\n",
+  "contract": "RevertReasonProbe",
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "fail",
+      "args": [
+        0,
+        0
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "fail",
+      "args": [
+        1,
+        0
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "fail",
+      "args": [
+        2,
+        255
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "fail",
+      "args": [
+        3,
+        0
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count",
+      "args": []
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

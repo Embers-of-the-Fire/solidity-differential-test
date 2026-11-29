@@ -1,0 +1,2834 @@
+{
+  "name": "dynamic-array-utf8-byte-boundaries",
+  "contract": "DynamicBoundaryProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-jreuovr5",
+  "timing": {
+    "started_at": "2026-11-29T11:09:37.960+00:00",
+    "started_epoch": 1795950577.9606624,
+    "total_ms": 3237.340709001728,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.6816739991773,
+        "stop_ms": 3.1504520011367276
+      },
+      "polkadot": {
+        "start_ms": 504.8391919990536,
+        "stop_ms": 31.311786999140168
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 3338,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 7.65429799866979
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 46993,
+        "metadata": true
+      },
+      "elapsed_ms": 232.87367800003267
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "a19eebf3ea685f0e53b4fd7b3ce12a342f7fba130884eb48851fd961ea1abb04",
+      "error": null,
+      "elapsed_ms": 8.634737001557369
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 160.90499500205624
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "call",
+      "function": "store",
+      "args": [
+        [
+          "1234567890123456789012345678901",
+          "12345678901234567890123456789012",
+          "123456789012345678901234567890123"
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.8771559991582762,
+          "tx_ms": 5.809370999486418,
+          "snapshot_ms": 1.538581000204431
+        },
+        "evm_total_ms": 10.227558002952719,
+        "polkadot": {
+          "dry_run_ms": 1.6580099982093088,
+          "tx_ms": 48.29607200008468,
+          "snapshot_ms": 1.6245410006376915
+        },
+        "polkadot_total_ms": 51.58274300265475
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "989cab0dcfb3994b5beb1be70f9432e7e4d71bceb5d146263ff9d445c5e3cada",
+          "block_hash": "a2bc62ce448173b8f309c4b96c3c5675728eed37f06f5fd6b29d3fb8788d4d00",
+          "gas_used": 234065,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 3
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 96
+                },
+                {
+                  "name": "data",
+                  "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x63cbc606770a6e55ca358e759d59971f24786cdb8a8e3d228d1e32647ff7a8f1"
+              ],
+              "data": "0x000000000000000000000000000000000000000000000000000000000000000300000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000001f000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e00"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 2,
+            "hash": "0xa2bc62ce448173b8f309c4b96c3c5675728eed37f06f5fd6b29d3fb8788d4d00",
+            "timestamp": 1795950579
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000003",
+            "0x0000000000000000000000000000000000000000000000000000000000000001": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e3e",
+            "0x0000000000000000000000000000000000000000000000000000000000000002": "0x0000000000000000000000000000000000000000000000000000000000000060",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x313233343536373839303132333435363738393031323334353637383930313e",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e564": "0x0000000000000000000000000000000000000000000000000000000000000041",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e565": "0x0000000000000000000000000000000000000000000000000000000000000043",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f13": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f14": "0x3300000000000000000000000000000000000000000000000000000000000000",
+            "0x6c13d8c1c5df666ea9ca2a428504a3776c8ca01021c3a1524ca7d765f600979a": "0x3132333435363738393031323334353637383930313233343536373839303132"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0xc094b5eb8b000000000000000000000000000000000000013800000000000000c2945c3f551702000000010000000408d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d05bd0a6dd20000000000000000000000000001000000080269b94d83c40cf045e8a34d889a883f411e493341bca1a99e084c88bf4d5531a500b4b558650000000000000000000000d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d00000100000000033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000004003a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00ca9a3b0000000000000000000000000000010000000402d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d3a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00ca9a3b0000000000000000000000000000010000000800d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d3a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c0000010000000808d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d3a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c80c4d26c1700000000000000000000000000010000000407d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d4bd6a68bd100000000000000000000000000010000000600d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27dbae663e100000000000000000000000000000000000000000000000000000000000001000000000003872e63e1d9610000000208033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8101030000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000007c000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f020806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c000208088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39cc094b5eb8b000000000000000000000000",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0xa31e9601188db72cb00071c41945c0a5f1810b8efdbdce4618c8fb9b2e419340",
+          "block_hash": "0xaa040a4bd15ceec4d1472fc652f63b0cc3c08bfe1a1c0397c779c8c9d9009b62",
+          "gas_used": 3539355378,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 3
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 96
+                },
+                {
+                  "name": "data",
+                  "value": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                  "data": "\u0003\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000`\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000|\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                "data": "\u0003\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000`\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000|\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e"
+              },
+              "topics": [
+                "0xce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f"
+              ],
+              "data_hex": "0x030000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000007c000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 3
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 96
+                },
+                {
+                  "name": "data",
+                  "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 2,
+            "hash": "0xaa040a4bd15ceec4d1472fc652f63b0cc3c08bfe1a1c0397c779c8c9d9009b62",
+            "timestamp": 1795950579391
+          },
+          "contract": {
+            "address": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0x08dc652d46b0cff3317026b72e138b7f290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x31323334353637383930313233343536373839303132333435363738393031",
+            "0x202caa77251793bb3f97d63cbca1bacc2a0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x8844673b47fbebbd24ed310ece20fae32b0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x313233343536373839303132333435363738393031323334353637383930313233",
+            "0x9d7224862f5243be3cf3be5853f2c8100200000000000000000000000000000000000000000000000000000000000000": "0x6000000000000000000000000000000000000000000000000000000000000000",
+            "0xbc148335f9356adcdeeaf0b481e31dea0100000000000000000000000000000000000000000000000000000000000000": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e",
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0300000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 3
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 96
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 3
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 96
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": true
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "dry_run_dispatch_artifact"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "independent_event_payload_decode"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 9,
+              "values": [
+                "1780731860627700044960722568376592200742329637303199754547598369979440702",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559806",
+                "23067955277746585807039532169699544142643629757608081117235690564076443795456",
+                "3",
+                "65",
+                "67",
+                "96"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 6,
+              "values": [
+                "22702550761799267355187145649125784605216755694630776232256222584591002841649",
+                "3",
+                "53206320320083115796502214552783413060461247639578808291150702859268522240",
+                "5928099101864925233957307381092209085121985973642299542244593006988160614478385",
+                "86908332635947936520937639616427602624961814622853568299663208045469708849",
+                "96"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 1,
+      "action": "query",
+      "function": "read",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.938827001140453,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.9405370003369171,
+        "polkadot": {
+          "dry_run_ms": 728.2310900009179,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 728.2321800012141
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            [
+              "1234567890123456789012345678901",
+              "12345678901234567890123456789012",
+              "123456789012345678901234567890123"
+            ],
+            "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e",
+            96
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000001c000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000003000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e0000000000000000000000000000000000000000000000000000000000000001f313233343536373839303132333435363738393031323334353637383930310000000000000000000000000000000000000000000000000000000000000000203132333435363738393031323334353637383930313233343536373839303132000000000000000000000000000000000000000000000000000000000000002131323334353637383930313233343536373839303132333435363738393031323300000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001f000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e00",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x030802000000012000000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a489cdf79b0d1000000000000000000000000000100000008033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8101030000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000007c000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f00010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000008088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39cc094b5eb8b000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48639084ddd0000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48394ff5d200000000000000000000000000000000000000000000000000000000000001000000000003f246f6d24e241100000000",
+          "decoded_observation": null
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                [
+                  "1234567890123456789012345678901",
+                  "12345678901234567890123456789012",
+                  "123456789012345678901234567890123"
+                ],
+                "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e",
+                96
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "STATUS_MISMATCH",
+          "step": 1,
+          "detail": "dry-run status differs",
+          "evm": {
+            "status": "success",
+            "error": null
+          },
+          "polkadot": {
+            "status": "error",
+            "error": "0x030802000000012000000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a489cdf79b0d1000000000000000000000000000100000008033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8101030000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000007c000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f00010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000008088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39cc094b5eb8b000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48639084ddd0000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48394ff5d200000000000000000000000000000000000000000000000000000000000001000000000003f246f6d24e241100000000"
+          },
+          "point": 1,
+          "signature": "STATUS_MISMATCH|1|read|success\u2260error"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "action": "call",
+      "function": "store",
+      "args": [
+        [
+          "",
+          "\u00e9\ud83d\ude42\u6f22\u5b57",
+          "left\u0000right",
+          "12345678901234567890123456789012"
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.206573997682426,
+          "tx_ms": 5.700991998310201,
+          "snapshot_ms": 1.4864019976812415
+        },
+        "evm_total_ms": 9.395708002557512,
+        "polkadot": {
+          "dry_run_ms": 1.6775000003690366,
+          "tx_ms": 44.21227199782152,
+          "snapshot_ms": 1.2136160003137775
+        },
+        "polkadot_total_ms": 47.10555799829308
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "d99243925331ad8ade621fa42210ea730e03df0aae126fb9128afa4ae67ef046",
+          "block_hash": "835d31bedd8a728ac1f1b93610ab4358a313f1837a2d7ceccb85981671d6c0b4",
+          "gas_used": 130705,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 4
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 54
+                },
+                {
+                  "name": "data",
+                  "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x63cbc606770a6e55ca358e759d59971f24786cdb8a8e3d228d1e32647ff7a8f1"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000003600000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000020000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 3,
+            "hash": "0x835d31bedd8a728ac1f1b93610ab4358a313f1837a2d7ceccb85981671d6c0b4",
+            "timestamp": 1795950580
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000004",
+            "0x0000000000000000000000000000000000000000000000000000000000000001": "0x0000000000000000000000000000000000000000000000000000000000000041",
+            "0x0000000000000000000000000000000000000000000000000000000000000002": "0x0000000000000000000000000000000000000000000000000000000000000036",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x313233343536373839303132333435363738393031323334353637383930313e",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e564": "0xc3a9f09f9982e6bca2e5ad970000000000000000000000000000000000000018",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e565": "0x6c65667400726967687400000000000000000000000000000000000000000014",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f13": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f14": "0x3300000000000000000000000000000000000000000000000000000000000000",
+            "0x6c13d8c1c5df666ea9ca2a428504a3776c8ca01021c3a1524ca7d765f600979a": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e566": "0x0000000000000000000000000000000000000000000000000000000000000041",
+            "0x68ebfc8da80bd809b12832608f406ef96007b3a567d97edcfc62f0f6f6a6d8fa": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0xf095c697ca5b0978c6c66ef455706cefcef8fdc796177b2df3b71eb1986b9343",
+          "block_hash": "0x7aed1955fb4506878666644ed2a668a7be33f175d294973c149665c1f21f680c",
+          "gas_used": 4671541262,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 4
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 54
+                },
+                {
+                  "name": "data",
+                  "value": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                  "data": "0x0400000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000080000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                "data": "0x0400000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000080000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+              },
+              "topics": [
+                "0xce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f"
+              ],
+              "data_hex": "0x0400000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000080000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 4
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 54
+                },
+                {
+                  "name": "data",
+                  "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 3,
+            "hash": "0x7aed1955fb4506878666644ed2a668a7be33f175d294973c149665c1f21f680c",
+            "timestamp": 1795950580183
+          },
+          "contract": {
+            "address": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0x202caa77251793bb3f97d63cbca1bacc2a0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0xc3a9f09f9982e6bca2e5ad97",
+            "0x497c4226387943924525821828c268422c0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x8844673b47fbebbd24ed310ece20fae32b0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x6c656674007269676874",
+            "0x9d7224862f5243be3cf3be5853f2c8100200000000000000000000000000000000000000000000000000000000000000": "0x3600000000000000000000000000000000000000000000000000000000000000",
+            "0xbc148335f9356adcdeeaf0b481e31dea0100000000000000000000000000000000000000000000000000000000000000": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0400000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 4
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 54
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 4
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 54
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": true
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "independent_event_payload_decode"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 12,
+              "values": [
+                "-27290825887710322623570762986878375702168066924185675840500263022647912169448",
+                "1780731860627700044960722568376592200742329637303199754547598369979440671",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559806",
+                "23067955277746585807039532169699544142643629757608081117235690564076443795456",
+                "4",
+                "49028946306063639046068420358267532203910437180405332748201817622256564568084",
+                "54",
+                "65",
+                "65"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 6,
+              "values": [
+                "-32285697440539073759077684797",
+                "14074904626401341155369551180448584754667373453244490859944217516317499064576",
+                "22702550761799267355187145649125784605216755694630776232256222584591002841649",
+                "4",
+                "54",
+                "549720425008949377787244"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "STATUS_MISMATCH",
+          "step": 2,
+          "detail": "dry-run status differs",
+          "evm": {
+            "status": "success",
+            "error": null
+          },
+          "polkadot": {
+            "status": "revert",
+            "error": null
+          },
+          "point": 2,
+          "signature": "STATUS_MISMATCH|2|store|success\u2260revert"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "action": "query",
+      "function": "read",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.0294860005378723,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.031476000411203,
+        "polkadot": {
+          "dry_run_ms": 726.4982029992098,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 726.4992230011558
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            [
+              "",
+              "\u00e9\ud83d\ude42\u6f22\u5b57",
+              "left\u0000right",
+              "12345678901234567890123456789012"
+            ],
+            "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            54
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000001e000000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000004000000000000000000000000000000000000000000000000000000000000008000000000000000000000000000000000000000000000000000000000000000a000000000000000000000000000000000000000000000000000000000000000e000000000000000000000000000000000000000000000000000000000000001200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000cc3a9f09f9982e6bca2e5ad970000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000a6c65667400726967687400000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000002031323334353637383930313233343536373839303132333435363738393031320000000000000000000000000000000000000000000000000000000000000020000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x030802000000012000000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d5ab7aafd1000000000000000000000000000100000008033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c85010400000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000080000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f00010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000008093a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483f0d380c00000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48e4300b99d0000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48f17a6f16010000000000000000000000000000000000000000000000000000000000010000000000070e10721601162c1600000000",
+          "decoded_observation": null
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                [
+                  "",
+                  "\u00e9\ud83d\ude42\u6f22\u5b57",
+                  "left\u0000right",
+                  "12345678901234567890123456789012"
+                ],
+                "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+                54
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "STATUS_MISMATCH",
+          "step": 3,
+          "detail": "dry-run status differs",
+          "evm": {
+            "status": "success",
+            "error": null
+          },
+          "polkadot": {
+            "status": "error",
+            "error": "0x030802000000012000000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d5ab7aafd1000000000000000000000000000100000008033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c85010400000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000080000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f00010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000008093a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483f0d380c00000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48e4300b99d0000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48f17a6f16010000000000000000000000000000000000000000000000000000000000010000000000070e10721601162c1600000000"
+          },
+          "point": 3,
+          "signature": "STATUS_MISMATCH|3|read|success\u2260error"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "action": "call",
+      "function": "store",
+      "args": [
+        [
+          ""
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.1625940025842283,
+          "tx_ms": 5.200957999477396,
+          "snapshot_ms": 1.455943001928972
+        },
+        "evm_total_ms": 8.821584997349419,
+        "polkadot": {
+          "dry_run_ms": 1.5125909994821995,
+          "tx_ms": 43.88825600108248,
+          "snapshot_ms": 1.2345060022198595
+        },
+        "polkadot_total_ms": 46.63806299868156
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "9a2e0671646f878ac87fb6653771fb6c5bb0f759cba827e2ed2d6dfd14d7e435",
+          "block_hash": "cfdd52225012fa237a5e40b7e6e83b5d5bd04735a8b2632258a657ee615a97dc",
+          "gas_used": 74228,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 1
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 0
+                },
+                {
+                  "name": "data",
+                  "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x63cbc606770a6e55ca358e759d59971f24786cdb8a8e3d228d1e32647ff7a8f1"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000021000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 4,
+            "hash": "0xcfdd52225012fa237a5e40b7e6e83b5d5bd04735a8b2632258a657ee615a97dc",
+            "timestamp": 1795950580
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000000000000000000000000000000000000000001": "0x0000000000000000000000000000000000000000000000000000000000000043",
+            "0x0000000000000000000000000000000000000000000000000000000000000002": "0x0000000000000000000000000000000000000000000000000000000000000036",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x313233343536373839303132333435363738393031323334353637383930313e",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e564": "0xc3a9f09f9982e6bca2e5ad970000000000000000000000000000000000000018",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e565": "0x6c65667400726967687400000000000000000000000000000000000000000014",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f13": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f14": "0x3300000000000000000000000000000000000000000000000000000000000000",
+            "0x6c13d8c1c5df666ea9ca2a428504a3776c8ca01021c3a1524ca7d765f600979a": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e566": "0x0000000000000000000000000000000000000000000000000000000000000041",
+            "0x68ebfc8da80bd809b12832608f406ef96007b3a567d97edcfc62f0f6f6a6d8fa": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf7": "0x2000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x404b4c0000000000000000000000000000000000000000012c00000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d5ab7aafd1000000000000000000000000000100000008033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c85010400000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000080000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f00010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000008093a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483f0d380c00000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48e4300b99d0000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48f17a6f16010000000000000000000000000000000000000000000000000000000000010000000000070e10721601162c16000000000208033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c89010100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000084000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2004ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f020806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c000208088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c404b4c0000000000000000000000000000",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x55024270f09e8c98302dd1b52c9534c3bc954cea3e0926e3ce0ce286ae576cf6",
+          "block_hash": "0x97176755a3284f78431a057d7facbec9bbdc92d768e42f5f804660b902fa25e0",
+          "gas_used": 2942652087,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 1
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 0
+                },
+                {
+                  "name": "data",
+                  "value": "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f "
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                  "data": "0x0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000084000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                "data": "0x0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000084000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+              },
+              "topics": [
+                "0xce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f"
+              ],
+              "data_hex": "0x0100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000084000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 1
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 0
+                },
+                {
+                  "name": "data",
+                  "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 4,
+            "hash": "0x97176755a3284f78431a057d7facbec9bbdc92d768e42f5f804660b902fa25e0",
+            "timestamp": 1795950580967
+          },
+          "contract": {
+            "address": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0x202caa77251793bb3f97d63cbca1bacc2a0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0xc3a9f09f9982e6bca2e5ad97",
+            "0x497c4226387943924525821828c268422c0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x8844673b47fbebbd24ed310ece20fae32b0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x6c656674007269676874",
+            "0x9d7224862f5243be3cf3be5853f2c8100200000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000000",
+            "0xbc148335f9356adcdeeaf0b481e31dea0100000000000000000000000000000000000000000000000000000000000000": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0100000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 1
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 0
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 1
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 0
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": true
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "dry_run_dispatch_artifact"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "independent_event_payload_decode"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 13,
+              "values": [
+                "-27290825887710322623570762986878375702168066924185675840500263022647912169448",
+                "1",
+                "14474011154664524427946373126085988481658748083205070504932198000989141204992",
+                "1780731860627700044960722568376592200742329637303199754547598369979440671",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559806",
+                "23067955277746585807039532169699544142643629757608081117235690564076443795456",
+                "49028946306063639046068420358267532203910437180405332748201817622256564568084",
+                "54",
+                "65",
+                "67"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 5,
+              "values": [
+                "-32285697440539073759077684797",
+                "1",
+                "22702550761799267355187145649125784605216755694630776232256222584591002841649",
+                "3719421760220519594709641071458461636059306882753742540122586905769537647542528",
+                "549720425008949377787244"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 5,
+      "action": "query",
+      "function": "read",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.9543260023056064,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.9560959990485571,
+        "polkadot": {
+          "dry_run_ms": 89.5155829966825,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 89.5167130001937
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            [
+              ""
+            ],
+            "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+            0
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000000000006000000000000000000000000000000000000000000000000000000000000000c000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000001000000000000000000000000000000000000000000000000000000000000002000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000021000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f2000000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            [
+              ""
+            ],
+            "\u0000\u0001\u0002\u0003\u0004\u0005\u0006\u0007\b\t\n\u000b\f\r\u000e\u000f\u0010\u0011\u0012\u0013\u0014\u0015\u0016\u0017\u0018\u0019\u001a\u001b\u001c\u001d\u001e\u001f ",
+            0
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x040084000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f200000000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": [
+              [
+                ""
+              ],
+              "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+              0
+            ]
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                [
+                  ""
+                ],
+                "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+                0
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                [
+                  ""
+                ],
+                "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20",
+                0
+              ],
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_representation_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 6,
+      "action": "call",
+      "function": "store",
+      "args": [
+        [],
+        "0x"
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.5679200007289182,
+          "tx_ms": 5.483733999426477,
+          "snapshot_ms": 1.5395019981951918
+        },
+        "evm_total_ms": 9.59443600004306,
+        "polkadot": {
+          "dry_run_ms": 1.6494500014232472,
+          "tx_ms": 43.8952069998777,
+          "snapshot_ms": 1.196175999211846
+        },
+        "polkadot_total_ms": 46.74280299877864
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "bb7af0c7aa27ef137376ab495c160a1205dc0c988fd0a768bf126c7345f0b720",
+          "block_hash": "5c2e3c2289526c19d181becd34000b810880e9f30168cc494823b094cd3b4015",
+          "gas_used": 41660,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 0
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 0
+                },
+                {
+                  "name": "data",
+                  "value": "0x"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x63cbc606770a6e55ca358e759d59971f24786cdb8a8e3d228d1e32647ff7a8f1"
+              ],
+              "data": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 5,
+            "hash": "0x5c2e3c2289526c19d181becd34000b810880e9f30168cc494823b094cd3b4015",
+            "timestamp": 1795950581
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000001",
+            "0x0000000000000000000000000000000000000000000000000000000000000001": "0x0000000000000000000000000000000000000000000000000000000000000043",
+            "0x0000000000000000000000000000000000000000000000000000000000000002": "0x0000000000000000000000000000000000000000000000000000000000000036",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x313233343536373839303132333435363738393031323334353637383930313e",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e564": "0xc3a9f09f9982e6bca2e5ad970000000000000000000000000000000000000018",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e565": "0x6c65667400726967687400000000000000000000000000000000000000000014",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f13": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x63d75db57ae45c3799740c3cd8dcee96a498324843d79ae390adc81d74b52f14": "0x3300000000000000000000000000000000000000000000000000000000000000",
+            "0x6c13d8c1c5df666ea9ca2a428504a3776c8ca01021c3a1524ca7d765f600979a": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x290decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e566": "0x0000000000000000000000000000000000000000000000000000000000000041",
+            "0x68ebfc8da80bd809b12832608f406ef96007b3a567d97edcfc62f0f6f6a6d8fa": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf6": "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+            "0xb10e2d527612073b26eecdfd717e6a320cf44b4afac2b0732d9fcbe2b7fa0cf7": "0x2000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x4cbb70f8a66d51ab7c6fd6ca715f0cb4f318ca47f67093e33f671e22bb76dbbc",
+          "block_hash": "0xd27ac132124ba3e4994e9b15892e080f95a0acc946414e4b226ee40c8ee188a1",
+          "gas_used": 1806753732,
+          "events": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 0
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 0
+                },
+                {
+                  "name": "data",
+                  "value": ""
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                  "data": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+                "data": "\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000\u0000"
+              },
+              "topics": [
+                "0xce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f"
+              ],
+              "data_hex": "0x0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "Stored",
+              "args": [
+                {
+                  "name": "count",
+                  "value": 0
+                },
+                {
+                  "name": "totalTextBytes",
+                  "value": 0
+                },
+                {
+                  "name": "data",
+                  "value": "0x"
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 5,
+            "hash": "0xd27ac132124ba3e4994e9b15892e080f95a0acc946414e4b226ee40c8ee188a1",
+            "timestamp": 1795950581115
+          },
+          "contract": {
+            "address": "5DPG968wiTH9kM8cHhQsDdKEGKB9GYgN45iydic7zzUNW4h1",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0x202caa77251793bb3f97d63cbca1bacc2a0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0xc3a9f09f9982e6bca2e5ad97",
+            "0x497c4226387943924525821828c268422c0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x3132333435363738393031323334353637383930313233343536373839303132",
+            "0x8844673b47fbebbd24ed310ece20fae32b0decd9548b62a8d60345a988386fc84ba6bc95484008f6362f93160ef3e563": "0x6c656674007269676874",
+            "0x9d7224862f5243be3cf3be5853f2c8100200000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 0
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 0
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "Stored",
+                  "args": [
+                    {
+                      "name": "count",
+                      "value": 0
+                    },
+                    {
+                      "name": "totalTextBytes",
+                      "value": 0
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x"
+                    }
+                  ]
+                }
+              ],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": true
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "independent_event_payload_decode"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 13,
+              "values": [
+                "-27290825887710322623570762986878375702168066924185675840500263022647912169448",
+                "1",
+                "14474011154664524427946373126085988481658748083205070504932198000989141204992",
+                "1780731860627700044960722568376592200742329637303199754547598369979440671",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559794",
+                "22252025330403739761828227648604333229819926301751889444568374711659082559806",
+                "23067955277746585807039532169699544142643629757608081117235690564076443795456",
+                "49028946306063639046068420358267532203910437180405332748201817622256564568084",
+                "54",
+                "65",
+                "67"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 3,
+              "values": [
+                "-32285697440539073759077684797",
+                "22702550761799267355187145649125784605216755694630776232256222584591002841649",
+                "549720425008949377787244"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "STATUS_MISMATCH",
+          "step": 6,
+          "detail": "dry-run status differs",
+          "evm": {
+            "status": "success",
+            "error": null
+          },
+          "polkadot": {
+            "status": "revert",
+            "error": null
+          },
+          "point": 6,
+          "signature": "STATUS_MISMATCH|6|store|success\u2260revert"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "action": "query",
+      "function": "read",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.6498190018173773,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.6532089977990836,
+        "polkadot": {
+          "dry_run_ms": 1.4586719989893027,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.4593720006814692
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            [],
+            "0x",
+            0
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x00000000000000000000000000000000000000000000000000000000000000600000000000000000000000000000000000000000000000000000000000000080000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            [],
+            "",
+            0
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x00000000000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": [
+              [],
+              "0x",
+              0
+            ]
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                [],
+                "0x",
+                0
+              ],
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "string[]",
+                  "name": "",
+                  "type": "string[]"
+                },
+                {
+                  "internalType": "bytes",
+                  "name": "",
+                  "type": "bytes"
+                },
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": [
+                [],
+                "0x",
+                0
+              ],
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "count",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "uint256",
+                      "name": "totalTextBytes",
+                      "type": "uint256"
+                    },
+                    {
+                      "indexed": false,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Stored",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_representation_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "STATUS_MISMATCH",
+      "step": 1,
+      "detail": "dry-run status differs",
+      "evm": {
+        "status": "success",
+        "error": null
+      },
+      "polkadot": {
+        "status": "error",
+        "error": "0x030802000000012000000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a489cdf79b0d1000000000000000000000000000100000008033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8101030000000000000000000000000000000000000000000000000000000000000060000000000000000000000000000000000000000000000000000000000000007c000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f00010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000008088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39cc094b5eb8b000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48639084ddd0000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48394ff5d200000000000000000000000000000000000000000000000000000000000001000000000003f246f6d24e241100000000"
+      },
+      "point": 1,
+      "signature": "STATUS_MISMATCH|1|read|success\u2260error",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "STATUS_MISMATCH",
+      "step": 2,
+      "detail": "dry-run status differs",
+      "evm": {
+        "status": "success",
+        "error": null
+      },
+      "polkadot": {
+        "status": "revert",
+        "error": null
+      },
+      "point": 2,
+      "signature": "STATUS_MISMATCH|2|store|success\u2260revert",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "STATUS_MISMATCH",
+      "step": 3,
+      "detail": "dry-run status differs",
+      "evm": {
+        "status": "success",
+        "error": null
+      },
+      "polkadot": {
+        "status": "error",
+        "error": "0x030802000000012000000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48d5ab7aafd1000000000000000000000000000100000008033a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c85010400000000000000000000000000000000000000000000000000000000000000360000000000000000000000000000000000000000000000000000000000000080000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f04ce15a9fe2ae6e80bbcb8fda4e1b862e56cadbf6212a6f941b2d2232de592d63f00010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c00000100000008093a63534c38cb985dcea5c987f0ee06ec2f773855e4d17cb496397e65fc41f39c8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a483f0d380c00000000000000000000000000000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48e4300b99d0000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48f17a6f16010000000000000000000000000000000000000000000000000000000000010000000000070e10721601162c1600000000"
+      },
+      "point": 3,
+      "signature": "STATUS_MISMATCH|3|read|success\u2260error",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "STATUS_MISMATCH",
+      "step": 6,
+      "detail": "dry-run status differs",
+      "evm": {
+        "status": "success",
+        "error": null
+      },
+      "polkadot": {
+        "status": "revert",
+        "error": null
+      },
+      "point": 6,
+      "signature": "STATUS_MISMATCH|6|store|success\u2260revert",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 1,
+    "signature": "STATUS_MISMATCH|1|read|success\u2260error"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 4
+  },
+  "triage": {
+    "category": "error",
+    "confidence": "medium",
+    "rationale": "The four reported divergences concern Polkadot dry-run status. Every store transaction succeeds and emits an independently decoded Stored event matching EVM. The failed read observations contain opaque hexadecimal error blobs with preceding Stored event payloads and runtime event records, which supports a dry-run response handling problem. Steps 0 and 4 already receive the deterministic comparison reason dry_run_dispatch_artifact. The exact cause of the remaining dry-run failures requires decoding the runtime responses.",
+    "blame": "Polkadot dry-run execution or response-decoding integration",
+    "summary": "Four status divergences occur in report order at steps 1, 2, 3, and 6. All are assessed as probable oracle artifacts. Successful transactions and normalized events agree throughout, and the available logical getter results agree at steps 5 and 7. Logical readback remains unavailable on Polkadot at steps 1 and 3.",
+    "assessments": [
+      {
+        "signature": "STATUS_MISMATCH|1|read|success\u2260error",
+        "step": 1,
+        "category": "oracle_artifact",
+        "confidence": "medium",
+        "reason": "execution_or_harness_error",
+        "code": "polkadot_dry_run_response_handling",
+        "rationale": "EVM read returns the three 31-, 32-, and 33-byte strings, the 31-byte payload, and totalTextBytes 96. Polkadot supplies no return_data_raw or decoded return and records a long hexadecimal error beginning 0x030802. That blob contains the preceding Stored payload with count 3, totalTextBytes 96, compact bytes length 0x7c, and the event topic ce15a9fe. Step 0's Polkadot transaction succeeded, its independently decoded event matched EVM, and its dry-run error was already recognized as dry_run_dispatch_artifact.",
+        "blame": "Polkadot dry-run execution or response-decoding integration",
+        "summary": "Probable response-handling failure while querying the first stored array.",
+        "note": "The embedded event and runtime records support an integration-level explanation. The report provides no decoded dispatch error or successful Polkadot getter result for this state, so the classification remains provisional."
+      },
+      {
+        "signature": "STATUS_MISMATCH|2|store|success\u2260revert",
+        "step": 2,
+        "category": "oracle_artifact",
+        "confidence": "medium",
+        "reason": "execution_or_harness_error",
+        "code": "polkadot_dry_run_status_inconsistency",
+        "rationale": "Polkadot marks the dry run as revert with empty return data and no revert reason, then successfully executes the store transaction. Its independently decoded Stored event equals EVM with count 4, totalTextBytes 54, and the exact 32-byte payload. The total matches the input byte lengths 0 + 12 + 10 + 32, including the UTF-8 string and embedded NUL. The Polkadot storage snapshot also contains the expected UTF-8 and embedded-NUL byte sequences.",
+        "blame": "Polkadot dry-run execution or status interpretation",
+        "summary": "Probable dry-run status artifact during the UTF-8 and embedded-NUL update.",
+        "note": "Transaction execution and event decoding agree. The report omits the dry-run resource settings and decoded execution envelope needed to distinguish response misinterpretation from a simulation-specific execution failure."
+      },
+      {
+        "signature": "STATUS_MISMATCH|3|read|success\u2260error",
+        "step": 3,
+        "category": "oracle_artifact",
+        "confidence": "medium",
+        "reason": "execution_or_harness_error",
+        "code": "polkadot_dry_run_response_handling",
+        "rationale": "EVM read returns the expected four strings, 32-byte payload, and totalTextBytes 54. Polkadot again provides no return_data_raw or decoded return and records an error beginning 0x030802. Its blob includes the preceding Stored payload with count 4, totalTextBytes 54, compact bytes length 0x80, the exact payload, and the same event topic. This repeats the response pattern at step 1 after another successful transaction with equal independently decoded events.",
+        "blame": "Polkadot dry-run execution or response-decoding integration",
+        "summary": "Probable repeated response-handling failure while querying the updated array.",
+        "note": "The matching transaction event establishes the stored count, aggregate byte length, and payload observed during store. Complete Polkadot string-array readback remains unverified because this getter observation is unavailable."
+      },
+      {
+        "signature": "STATUS_MISMATCH|6|store|success\u2260revert",
+        "step": 6,
+        "category": "oracle_artifact",
+        "confidence": "medium",
+        "reason": "execution_or_harness_error",
+        "code": "polkadot_dry_run_status_inconsistency",
+        "rationale": "Polkadot reports a dry-run revert with all-zero return data and no revert reason, then successfully executes store([], 0x). Both independently decoded events contain count 0, totalTextBytes 0, and data 0x. The subsequent read at step 7 succeeds on both chains and yields the identical normalized logical result [[], 0x, 0].",
+        "blame": "Polkadot dry-run execution or status interpretation",
+        "summary": "Probable dry-run status artifact during clearing, with matching subsequent logical state.",
+        "note": "Step 7 verifies the intended final state through the getter. The exact cause of the dry-run revert remains unverified because the execution envelope and simulation settings are absent."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 0,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

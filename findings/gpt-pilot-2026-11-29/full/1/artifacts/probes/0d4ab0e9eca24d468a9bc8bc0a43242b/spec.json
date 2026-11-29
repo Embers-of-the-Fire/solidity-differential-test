@@ -1,0 +1,48 @@
+{
+  "name": "previous-blockhash-storage-p1",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\ncontract PreviousBlockhashProbe {\n    uint256 public count;\n    uint256 private sampledBlock;\n    bytes32 private sampledHash;\n\n    function capture() public {\n        uint256 currentBlock = block.number;\n        require(currentBlock > 0, \"no previous block\");\n        sampledBlock = currentBlock - 1;\n        sampledHash = blockhash(sampledBlock);\n        count += 1;\n    }\n\n    function snapshot() public view returns (uint256 captures, uint256 height, bytes32 digest) {\n        return (count, sampledBlock, sampledHash);\n    }\n}\n",
+  "contract": "PreviousBlockhashProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "hypothesis": "Solang targeting Polkadot rejects blockhash(uint256), producing a compile asymmetry against solc.",
+  "interpretation": {
+    "compile_asymmetry": {
+      "reason": "documented_target_limitation",
+      "target_reason": "unsupported_target_construct",
+      "evidence_required": "Solc compilation succeeds and Solang emits a diagnostic explicitly identifying blockhash as unsupported for the Polkadot target. Preserve the diagnostic. If target documentation does not establish the limitation, retain the case for review as undocumented_compatibility_gap."
+    },
+    "runtime_environment": {
+      "reason": "documented_target_limitation",
+      "target_reason": "environment_value",
+      "evidence_required": "If both compilers accept the source, interpret sampled heights and hashes against each chain's block history. Different block heights or hashes alone reflect independent chain environments. A zero hash requires checking whether the sampled previous block exists and whether the target documents a stubbed implementation."
+    }
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    }
+  ],
+  "execution": "on-chain",
+  "meta": {
+    "parent_id": "2a4e1df6f2ed0ec4",
+    "origin": "mutated_prog"
+  }
+}

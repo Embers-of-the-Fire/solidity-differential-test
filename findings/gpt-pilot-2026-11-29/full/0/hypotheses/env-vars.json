@@ -1,0 +1,20 @@
+{
+  "seed_id": "env-vars",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solang v0.3.5 targeting Polkadot rejects the Solidity blockhash(uint256) builtin during compilation, even when the block number is supplied as a plain function parameter; solc 0.8.33 accepts it.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "previous-blockhash-availability",
+          "verdict": "DIVERGENCE",
+          "note": "Solc 0.8.33 compiled the source. Solang v0.3.5 rejected `blockhash(block.number - 1)` at input.sol:9:32 with `unknown function or type 'blockhash'`. Triage: undocumented_compatibility_gap; target reason code: unsupported_target_construct. No deployment or runtime steps ran."
+        }
+      ],
+      "next_probe": "With profile=\"reference\" and the same compiler versions, compile `pragma solidity >=0.8.0; contract C { function hashAt(uint256 n) external view returns (bytes32) { return blockhash(n); } }` on both targets. Preserve diagnostics and check whether Solang still reports `unknown function or type 'blockhash'` without any use of `block.number`. No deployment is needed."
+    }
+  ],
+  "updated_ts": 1795950466.2469344
+}

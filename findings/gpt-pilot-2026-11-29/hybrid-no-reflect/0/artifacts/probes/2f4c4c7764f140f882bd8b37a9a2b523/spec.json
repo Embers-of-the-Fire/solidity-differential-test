@@ -1,0 +1,75 @@
+{
+  "name": "indexed-dynamic-event-order-boundaries",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract IndexedEventProbe {\n    uint256 public count;\n    uint256 public batches;\n\n    event Text(string indexed text, uint256 sequence);\n    event Data(bytes indexed data, uint256 indexed batch, uint256 sequence);\n    event Combined(string indexed text, bytes indexed data, uint256 indexed batch, uint256 sequence);\n\n    function emitBatch(string memory text, bytes memory data) public {\n        batches += 1;\n        uint256 sequence = count + 1;\n        emit Text(text, sequence);\n        emit Data(data, batches, sequence + 1);\n        emit Combined(text, data, batches, sequence + 2);\n        emit Text(text, sequence);\n        count += 4;\n    }\n\n    function state() public view returns (uint256, uint256) {\n        return (count, batches);\n    }\n}\n",
+  "contract": "IndexedEventProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "emitBatch",
+      "args": [
+        "",
+        "0x"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "state"
+    },
+    {
+      "action": "call",
+      "function": "emitBatch",
+      "args": [
+        "abc",
+        "0x610062"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "state"
+    },
+    {
+      "action": "call",
+      "function": "emitBatch",
+      "args": [
+        "0123456789abcdef0123456789abcdef",
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "state"
+    },
+    {
+      "action": "call",
+      "function": "emitBatch",
+      "args": [
+        "0123456789abcdef0123456789abcdefX",
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "state"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

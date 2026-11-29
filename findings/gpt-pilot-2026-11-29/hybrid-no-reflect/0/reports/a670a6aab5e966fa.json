@@ -1,0 +1,1014 @@
+{
+  "name": "revert-error-panic-rollback",
+  "contract": "RevertReasonProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-9yyflqq1",
+  "timing": {
+    "started_at": "2026-11-29T11:57:28.246+00:00",
+    "started_epoch": 1795953448.2460957,
+    "total_ms": 1703.5623819974717,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.52639800237375,
+        "stop_ms": 1.0886950003623497
+      },
+      "polkadot": {
+        "start_ms": 594.1647270010435,
+        "stop_ms": 31.307597000704845
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 958,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 5.7036769976548385
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 42310,
+        "metadata": true
+      },
+      "elapsed_ms": 193.796759001998
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "9b3af0eb6782592b98843e3080eba947c1af158ac12fee72ad5558159c0ec79d",
+      "error": null,
+      "elapsed_ms": 6.114009000157239
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5FktxUg922KJv2Zpop9BBmXERvkA13xYX7W2dMMuemPYyRN7",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 205.60207399830688
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "call",
+      "function": "fail",
+      "args": [
+        0,
+        0
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.289231000759173,
+          "tx_ms": 2.6110620019608177,
+          "snapshot_ms": 1.4804769998590928
+        },
+        "evm_total_ms": 6.382440002198564,
+        "polkadot": {
+          "dry_run_ms": 1.5036469994811341,
+          "tx_ms": 44.324898000922985,
+          "snapshot_ms": 1.2277759997232351
+        },
+        "polkadot_total_ms": 47.05907099923934
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": "probe requirement failed",
+          "return_data_raw": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001870726f626520726571756972656d656e74206661696c65640000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "revert",
+          "tx_hash": null,
+          "block_hash": null,
+          "gas_used": null,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": "('execution reverted: probe requirement failed', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001870726f626520726571756972656d656e74206661696c65640000000000000000')"
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 1,
+            "hash": "0x3e97e421afdf113242691958286951c79dec6f39455fd87a296c2d86f933ba84",
+            "timestamp": 1795953448
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000007"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": "probe requirement failed",
+          "return_data_raw": "0x08c379a06070726f626520726571756972656d656e74206661696c6564",
+          "debug_message": "runtime_error: probe requirement failed require condition failed in input.sol:9:35-61,\n",
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "revert",
+          "tx_hash": "0x53069f3689b84f7d6eb94cf74af187b311ac4c31be3a800f20f476d236a7eeb8",
+          "block_hash": "0x93d0068bdd6332b791091d04947a0b7711c5dee5223f41ee71e0e501fadb3c5f",
+          "gas_used": null,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": [],
+          "error": "{'type': 'Module', 'name': 'ContractReverted', 'docs': ['The contract ran to completion but decided to revert its storage changes.', 'Please note that this error is only returned from extrinsics. When called directly', 'or via RPC an `Ok` will be returned. In this case the caller needs to inspect the flags', 'to determine whether a reversion has taken place.']}"
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 2,
+            "hash": "0x93d0068bdd6332b791091d04947a0b7711c5dee5223f41ee71e0e501fadb3c5f",
+            "timestamp": 1795953449763
+          },
+          "contract": {
+            "address": "5FktxUg922KJv2Zpop9BBmXERvkA13xYX7W2dMMuemPYyRN7",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0700000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "7"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 1,
+              "values": [
+                "7"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 1,
+      "action": "query",
+      "function": "count",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.152619999833405,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.1536799977184273,
+        "polkadot": {
+          "dry_run_ms": 1.3213669990363996,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.3220169967098627
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 7,
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000000000000000000000000000000000000000000007",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 7,
+          "revert_reason": null,
+          "return_data_raw": "0x0700000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 7
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 7,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 7,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 2,
+      "action": "call",
+      "function": "fail",
+      "args": [
+        0,
+        0
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.7952779999177437,
+          "tx_ms": 2.461742002196843,
+          "snapshot_ms": 1.4513870009977836
+        },
+        "evm_total_ms": 5.7101169986708555,
+        "polkadot": {
+          "dry_run_ms": 0.9279639998567291,
+          "tx_ms": 43.80727500029025,
+          "snapshot_ms": 1.1402060008549597
+        },
+        "polkadot_total_ms": 45.877314998506336
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": "probe requirement failed",
+          "return_data_raw": "0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001870726f626520726571756972656d656e74206661696c65640000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "revert",
+          "tx_hash": null,
+          "block_hash": null,
+          "gas_used": null,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": "('execution reverted: probe requirement failed', '0x08c379a00000000000000000000000000000000000000000000000000000000000000020000000000000000000000000000000000000000000000000000000000000001870726f626520726571756972656d656e74206661696c65640000000000000000')"
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 1,
+            "hash": "0x3e97e421afdf113242691958286951c79dec6f39455fd87a296c2d86f933ba84",
+            "timestamp": 1795953448
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000007"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": "probe requirement failed",
+          "return_data_raw": "0x08c379a06070726f626520726571756972656d656e74206661696c6564",
+          "debug_message": "runtime_error: probe requirement failed require condition failed in input.sol:9:35-61,\n",
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "revert",
+          "tx_hash": "0x895723f8a1149465c24d4f0870599f911c726ef771e23bb5a8d01e760900fabc",
+          "block_hash": "0x11e979aba69cc6058dbc1afd22a99abcaf9034d46173a268d4112f8a9570e1b9",
+          "gas_used": null,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": [],
+          "error": "{'type': 'Module', 'name': 'ContractReverted', 'docs': ['The contract ran to completion but decided to revert its storage changes.', 'Please note that this error is only returned from extrinsics. When called directly', 'or via RPC an `Ok` will be returned. In this case the caller needs to inspect the flags', 'to determine whether a reversion has taken place.']}"
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 3,
+            "hash": "0x11e979aba69cc6058dbc1afd22a99abcaf9034d46173a268d4112f8a9570e1b9",
+            "timestamp": 1795953449819
+          },
+          "contract": {
+            "address": "5FktxUg922KJv2Zpop9BBmXERvkA13xYX7W2dMMuemPYyRN7",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0700000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "7"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 1,
+              "values": [
+                "7"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 3,
+      "action": "query",
+      "function": "count",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.6871079969860148,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.6880379989743233,
+        "polkadot": {
+          "dry_run_ms": 0.7898639996710699,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 0.7903639998403378
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 7,
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000000000000000000000000000000000000000000007",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 7,
+          "revert_reason": null,
+          "return_data_raw": "0x0700000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 7
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 7,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 7,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 4,
+      "action": "call",
+      "function": "fail",
+      "args": [
+        2,
+        255
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.5164870019361842,
+          "tx_ms": 2.4133709994202945,
+          "snapshot_ms": 1.4474370000243653
+        },
+        "evm_total_ms": 5.378865000238875,
+        "polkadot": {
+          "dry_run_ms": 1.0575449996395037,
+          "tx_ms": 44.277328001044225,
+          "snapshot_ms": 1.228624998475425
+        },
+        "polkadot_total_ms": 46.566248001909116
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "revert",
+          "return_value": null,
+          "revert_reason": "Panic(0x11)",
+          "return_data_raw": "0x4e487b710000000000000000000000000000000000000000000000000000000000000011",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "revert",
+          "tx_hash": null,
+          "block_hash": null,
+          "gas_used": null,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": "('Panic error 0x11: Arithmetic operation results in underflow or overflow.', '0x4e487b710000000000000000000000000000000000000000000000000000000000000011')"
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 1,
+            "hash": "0x3e97e421afdf113242691958286951c79dec6f39455fd87a296c2d86f933ba84",
+            "timestamp": 1795953448
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000007"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x75385aaae0c2eb163f88b742c6b6465b2640b0164aa017eb1a17e3d4fb0cb2de",
+          "block_hash": "0x80735c31e61b26bd3062d66dd98fd534a8e3ccff87e264ba065d84d490acea35",
+          "gas_used": 1013697024,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": [],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 4,
+            "hash": "0x80735c31e61b26bd3062d66dd98fd534a8e3ccff87e264ba065d84d490acea35",
+            "timestamp": 1795953449873
+          },
+          "contract": {
+            "address": "5FktxUg922KJv2Zpop9BBmXERvkA13xYX7W2dMMuemPYyRN7",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0001000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "different",
+            "reason": "status_difference"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "7"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 1,
+              "values": [
+                "256"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "STATUS_MISMATCH",
+          "step": 4,
+          "detail": "dry-run status differs",
+          "evm": {
+            "status": "revert",
+            "error": null
+          },
+          "polkadot": {
+            "status": "success",
+            "error": null
+          },
+          "point": 4,
+          "signature": "STATUS_MISMATCH|4|fail|revert\u2260success"
+        },
+        {
+          "kind": "TX_STATUS_MISMATCH",
+          "step": 4,
+          "detail": "committed transaction status differs",
+          "evm": "revert",
+          "polkadot": "success",
+          "point": 4,
+          "signature": "TX_STATUS_MISMATCH|4|fail|revert\u2260success"
+        }
+      ]
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "STATUS_MISMATCH",
+      "step": 4,
+      "detail": "dry-run status differs",
+      "evm": {
+        "status": "revert",
+        "error": null
+      },
+      "polkadot": {
+        "status": "success",
+        "error": null
+      },
+      "point": 4,
+      "signature": "STATUS_MISMATCH|4|fail|revert\u2260success",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "TX_STATUS_MISMATCH",
+      "step": 4,
+      "detail": "committed transaction status differs",
+      "evm": "revert",
+      "polkadot": "success",
+      "point": 4,
+      "signature": "TX_STATUS_MISMATCH|4|fail|revert\u2260success",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 4,
+    "signature": "STATUS_MISMATCH|4|fail|revert\u2260success"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 2
+  }
+}

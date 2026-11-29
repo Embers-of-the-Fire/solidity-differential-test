@@ -1,0 +1,3045 @@
+{
+  "name": "indexed-event-ordering",
+  "contract": "IndexedEventOrdering",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-qg10kb31",
+  "timing": {
+    "started_at": "2026-11-29T11:59:47.674+00:00",
+    "started_epoch": 1795953587.67439,
+    "total_ms": 2358.6492930007807,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.21578999844496,
+        "stop_ms": 3.1506839986832347
+      },
+      "polkadot": {
+        "start_ms": 617.9231569985859,
+        "stop_ms": 31.31278000000748
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 1711,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 5.309552998369327
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 50338,
+        "metadata": true
+      },
+      "elapsed_ms": 259.4848689986975
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "24281512b185d32f2f09ed9b36e66eda09ff990f242d41eb62f1d07ee7e55a91",
+      "error": null,
+      "elapsed_ms": 6.706830998155056
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 809.863802001928
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "call",
+      "function": "burst",
+      "args": [
+        "alpha",
+        "0xaabb",
+        7
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.512901999580208,
+          "tx_ms": 6.0316570015857,
+          "snapshot_ms": 1.7924169987963978
+        },
+        "evm_total_ms": 10.33867599835503,
+        "polkadot": {
+          "dry_run_ms": 1.9540180001058616,
+          "tx_ms": 45.32693299915991,
+          "snapshot_ms": 1.063633997546276
+        },
+        "polkadot_total_ms": 48.346585001127096
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "171e93d30e493c49747b124769e424c187cdbc39917f5b17817ab9d615570906",
+          "block_hash": "a79e00820509d039e4e498d10d3e59e0c6a545181a030fc612b673983d0e3a9c",
+          "gas_used": 36809,
+          "events": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                },
+                {
+                  "name": "label",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "data",
+                  "value": "0x65b043cdd93fde12ee6629de2d9ce786ba7d5b4c514afecea4d1b4b2c740087c"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x6c919e83b9a78eb87b14aac1b50074b9f2f5491179d4ca27bcb54fbb4534b7dc",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xc9248f6ca696265e96fde497d18bab3bfc285721cb02f9de92c10ffbbaee9f88",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+                "0x0000000000000000000000000000000000000000000000000000000000000007"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xb87a1e595c281054b15b1684978fc0bd484ca3f55e715917db819050bc103d83",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+                "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846",
+                "0x0000000000000000000000000000000000000000000000000000000000000007"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x666e41e9936f3cccb02a2d9acbe7cccc8c8503d014b1cc0e9caa448a23a01278",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+                "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846",
+                "0x65b043cdd93fde12ee6629de2d9ce786ba7d5b4c514afecea4d1b4b2c740087c"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x6c919e83b9a78eb87b14aac1b50074b9f2f5491179d4ca27bcb54fbb4534b7dc",
+                "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+              ],
+              "data": "0x"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 2,
+            "hash": "0xa79e00820509d039e4e498d10d3e59e0c6a545181a030fc612b673983d0e3a9c",
+            "timestamp": 1795953589
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x0000000000000000000000000000000000000000000000000000000000000008"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x0000000000000000000000000000000000000000000000015000000000000000c2945c3f551702000000010000000408d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d99f8c677d2000000000000000000000000000100000008026dc241633ad122eaf1af0c0454c0e37a0b920d9d6a573a32dbb9f4526ed3172640f3983d690000000000000000000000d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d0000010000000003b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d0000010000000400b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d00ca9a3b0000000000000000000000000000010000000402d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27db44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d00ca9a3b0000000000000000000000000000010000000803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d80d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a3381d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d00010000000803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9da0d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d10626f6f740801021028fc79aa0e144a3845223600b30de418440cf4af172e3adcfe7d1313e987cbc3d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27d10626f6f74000000000000000000000000000000000000000000000000000000080102000000000000000000000000000000000000000000000000000000000000010000000800d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27db44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d0000010000000808d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27db44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d80c4d26c1700000000000000000000000000010000000808d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27db44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d005000521700000000000000000000000000010000000407d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27dd7011951d100000000000000000000000000010000000600d43593c715fdd31c61141abd04a99fd6822c8558854ccde39a5684e7a56da27dc2f6ad26010000000000000000000000000000000000000000000000000000000000010000000000077e31ad26011e090200000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d808eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a33818eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d01018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4807000000000000000000000000000000000000000000000000000000000000000c08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d81018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc0048460700000000000000000000000000000000000000000000000000000000000000106d7ecd33edd41cc6b5fafe5153f611df775f635444e91baef830409a8682d1668eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc0048460700000000000000000000000000000000000000000000000000000000000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9da48eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4814616c70686108aabb1028fc79aa0e144a3845223600b30de418440cf4af172e3adcfe7d1313e987cbc38eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4814616c706861000000000000000000000000000000000000000000000000000008aabb0000000000000000000000000000000000000000000000000000000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d808eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a33818eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48020806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d00",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x5b39d73d282fe88ee3a43c8462e6e5e121caf769d43fa6ec3c382f90ba63db13",
+          "block_hash": "0xfa1a2210ae4555c4683b569f5024ffaeefeb4d8c932b8ab7a51683d6569edb55",
+          "gas_used": 2957275739,
+          "events": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "label",
+                  "value": "alpha"
+                },
+                {
+                  "name": "data",
+                  "value": "0xaabb"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+              },
+              "topics": [
+                "0x1aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a3381",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+              },
+              "topics": [
+                "0x08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                "0x0700000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a480700000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc0048460700000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc0048460700000000000000000000000000000000000000000000000000000000000000"
+              },
+              "topics": [
+                "0x6d7ecd33edd41cc6b5fafe5153f611df775f635444e91baef830409a8682d166",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846",
+                "0x0700000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc0048460700000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4814616c70686108aabb"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4814616c70686108aabb"
+              },
+              "topics": [
+                "0x28fc79aa0e144a3845223600b30de418440cf4af172e3adcfe7d1313e987cbc3",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+                "0x14616c7068610000000000000000000000000000000000000000000000000000",
+                "0x08aabb0000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4814616c70686108aabb"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+              },
+              "topics": [
+                "0x1aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a3381",
+                "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+              ],
+              "data_hex": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                },
+                {
+                  "name": "label",
+                  "value": "alpha"
+                },
+                {
+                  "name": "data",
+                  "value": "0xaabb"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 2,
+            "hash": "0xfa1a2210ae4555c4683b569f5024ffaeefeb4d8c932b8ab7a51683d6569edb55",
+            "timestamp": 1795953589889
+          },
+          "contract": {
+            "address": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0800000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 7
+                    }
+                  ]
+                },
+                {
+                  "name": "Three",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "labelHash",
+                      "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 7
+                    }
+                  ]
+                },
+                {
+                  "name": "Dynamic",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "label",
+                      "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x65b043cdd93fde12ee6629de2d9ce786ba7d5b4c514afecea4d1b4b2c740087c"
+                    }
+                  ]
+                },
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    }
+                  ]
+                }
+              ],
+              "reason": "indexed_topic_representation",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 7
+                    }
+                  ]
+                },
+                {
+                  "name": "Three",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "labelHash",
+                      "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 7
+                    }
+                  ]
+                },
+                {
+                  "name": "Dynamic",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    },
+                    {
+                      "name": "label",
+                      "value": "alpha"
+                    },
+                    {
+                      "name": "data",
+                      "value": "0xaabb"
+                    }
+                  ]
+                },
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$alice"
+                    }
+                  ]
+                }
+              ],
+              "reason": "indexed_topic_representation",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "dry_run_dispatch_artifact"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "different",
+            "reason": "indexed_topic_representation"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "8"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 1,
+              "values": [
+                "8"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "EVENT_MISMATCH",
+          "step": 0,
+          "detail": "emitted events differ",
+          "evm": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "label",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "data",
+                  "value": "0x65b043cdd93fde12ee6629de2d9ce786ba7d5b4c514afecea4d1b4b2c740087c"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                }
+              ]
+            }
+          ],
+          "polkadot": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+                },
+                {
+                  "name": "amount",
+                  "value": 7
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                },
+                {
+                  "name": "label",
+                  "value": "alpha"
+                },
+                {
+                  "name": "data",
+                  "value": "0xaabb"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$alice"
+                }
+              ]
+            }
+          ],
+          "point": 0,
+          "signature": "EVENT_MISMATCH|0|burst|args"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "action": "query",
+      "function": "count",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.8164579996664543,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.8196579985669814,
+        "polkadot": {
+          "dry_run_ms": 1.193545998830814,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.1940460026380606
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 8,
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000000000000000000000000000000000000000000008",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 8,
+          "revert_reason": null,
+          "return_data_raw": "0x0800000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 8
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 8,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 8,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 2,
+      "action": "call",
+      "function": "burst",
+      "args": [
+        "beta",
+        "0x00ff",
+        3
+      ],
+      "sender": "bob",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.6015470027923584,
+          "tx_ms": 4.99281199881807,
+          "snapshot_ms": 1.4266159996623173
+        },
+        "evm_total_ms": 8.022564998100279,
+        "polkadot": {
+          "dry_run_ms": 1.6147079986694735,
+          "tx_ms": 46.64103799950681,
+          "snapshot_ms": 1.0627449992171023
+        },
+        "polkadot_total_ms": 49.321230999339605
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "a1927cb0e10d8bf19ae857f4904800c19bb4876dc5d944c8a3fc84aa287134d3",
+          "block_hash": "d8ebf990d877d880073887a88dc998a872a3f2118219ba898ac3e3abc0fbac2e",
+          "gas_used": 36785,
+          "events": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+                },
+                {
+                  "name": "label",
+                  "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                },
+                {
+                  "name": "data",
+                  "value": "0x0050c0bb1a7f44340fff58dc7250ec88a127ad18267a1cadbb0839d5d67566d8"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "0x3c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x6c919e83b9a78eb87b14aac1b50074b9f2f5491179d4ca27bcb54fbb4534b7dc",
+                "0x0000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xc9248f6ca696265e96fde497d18bab3bfc285721cb02f9de92c10ffbbaee9f88",
+                "0x0000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+                "0x0000000000000000000000000000000000000000000000000000000000000003"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0xb87a1e595c281054b15b1684978fc0bd484ca3f55e715917db819050bc103d83",
+                "0x0000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+                "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476",
+                "0x0000000000000000000000000000000000000000000000000000000000000003"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x666e41e9936f3cccb02a2d9acbe7cccc8c8503d014b1cc0e9caa448a23a01278",
+                "0x0000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc",
+                "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476",
+                "0x0050c0bb1a7f44340fff58dc7250ec88a127ad18267a1cadbb0839d5d67566d8"
+              ],
+              "data": "0x"
+            },
+            {
+              "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+              "topics": [
+                "0x6c919e83b9a78eb87b14aac1b50074b9f2f5491179d4ca27bcb54fbb4534b7dc",
+                "0x0000000000000000000000003c44cdddb6a900fa2b585dd299e03d12fa4293bc"
+              ],
+              "data": "0x"
+            }
+          ],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 3,
+            "hash": "0xd8ebf990d877d880073887a88dc998a872a3f2118219ba898ac3e3abc0fbac2e",
+            "timestamp": 1795953589
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000000b"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "error",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": null,
+          "debug_message": null,
+          "error": "0x0000000000000000000000000000000000000000000000014400000000000000c2945c3f5517020000000100000004088eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48b5ab7ab0d100000000000000000000000000010000000803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d808eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a33818eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4800010000000803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d01018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4807000000000000000000000000000000000000000000000000000000000000000c08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48070000000000000000000000000000000000000000000000000000000000000000010000000803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d81018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc0048460700000000000000000000000000000000000000000000000000000000000000106d7ecd33edd41cc6b5fafe5153f611df775f635444e91baef830409a8682d1668eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a486dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846070000000000000000000000000000000000000000000000000000000000000000010000000803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9da48eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4814616c70686108aabb1028fc79aa0e144a3845223600b30de418440cf4af172e3adcfe7d1313e987cbc38eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4814616c706861000000000000000000000000000000000000000000000000000008aabb000000000000000000000000000000000000000000000000000000000000010000000803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d808eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a33818eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4800010000000806018eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d00000100000004078eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a4896063700d1000000000000000000000000000100000006008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a481fa543b0000000000000000000000000000000000000000000000000000000000000010000000000035b7244b096280700000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d8090b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a338190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d010190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe2203000000000000000000000000000000000000000000000000000000000000000c08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe220300000000000000000000000000000000000000000000000000000000000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d810190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe229cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b784760300000000000000000000000000000000000000000000000000000000000000106d7ecd33edd41cc6b5fafe5153f611df775f635444e91baef830409a8682d16690b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe229cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b784760300000000000000000000000000000000000000000000000000000000000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9da090b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe2210626574610800ff1028fc79aa0e144a3845223600b30de418440cf4af172e3adcfe7d1313e987cbc390b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe2210626574610000000000000000000000000000000000000000000000000000000800ff0000000000000000000000000000000000000000000000000000000000020803b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d8090b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22081aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a338190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe220208060190b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22b44dca4c29d87792862ed980090423c1f25c1aedfc23ceec4362a2bb8c984f9d00",
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x8fe212f11445e451ff799695d446699ed54386f286e116d9a43acf810d4e1a0c",
+          "block_hash": "0x23995aa50348accb04b2e3b0adc2c31995168ec02a29c4e67408bbe942754200",
+          "gas_used": 2957156726,
+          "events": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                },
+                {
+                  "name": "label",
+                  "value": "beta"
+                },
+                {
+                  "name": "data",
+                  "value": "0x00ff"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                }
+              ]
+            }
+          ],
+          "raw_events": [
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+              },
+              "topics": [
+                "0x1aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a3381",
+                "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+              ],
+              "data_hex": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe220300000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe220300000000000000000000000000000000000000000000000000000000000000"
+              },
+              "topics": [
+                "0x08ceb68b319d706c795a103e30c6b6439677520a0c201572f22d3f443801e4cd",
+                "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22",
+                "0x0300000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe220300000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe229cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b784760300000000000000000000000000000000000000000000000000000000000000"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe229cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b784760300000000000000000000000000000000000000000000000000000000000000"
+              },
+              "topics": [
+                "0x6d7ecd33edd41cc6b5fafe5153f611df775f635444e91baef830409a8682d166",
+                "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22",
+                "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476",
+                "0x0300000000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe229cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b784760300000000000000000000000000000000000000000000000000000000000000"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe2210626574610800ff"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe2210626574610800ff"
+              },
+              "topics": [
+                "0x28fc79aa0e144a3845223600b30de418440cf4af172e3adcfe7d1313e987cbc3",
+                "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22",
+                "0x1062657461000000000000000000000000000000000000000000000000000000",
+                "0x0800ff0000000000000000000000000000000000000000000000000000000000"
+              ],
+              "data_hex": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe2210626574610800ff"
+            },
+            {
+              "phase": "ApplyExtrinsic",
+              "extrinsic_idx": 1,
+              "event": {
+                "event_index": "0803",
+                "module_id": "Contracts",
+                "event_id": "ContractEmitted",
+                "attributes": {
+                  "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                  "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+                }
+              },
+              "event_index": 8,
+              "module_id": "Contracts",
+              "event_id": "ContractEmitted",
+              "attributes": {
+                "contract": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+                "data": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+              },
+              "topics": [
+                "0x1aaae41c33435cfd5315ddf37475aa219eb2d3df7a7f4d5040bc3617c78a3381",
+                "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+              ],
+              "data_hex": "0x90b5ab205c6974c9ea841be688864633dc9ca8a357843eeacf2314649965fe22"
+            }
+          ],
+          "decoded_observations": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                },
+                {
+                  "name": "label",
+                  "value": "beta"
+                },
+                {
+                  "name": "data",
+                  "value": "0x00ff"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "5FLSigC9HGRKVhB9FiEo4Y3koPsNmBmLJbpXg2mp1hXcS59Y"
+                }
+              ]
+            }
+          ],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 3,
+            "hash": "0x23995aa50348accb04b2e3b0adc2c31995168ec02a29c4e67408bbe942754200",
+            "timestamp": 1795953589949
+          },
+          "contract": {
+            "address": "5G97asxg1owwLAHqzqeyPwXVNzC67rvbBAm9B9yu4quVmf2z",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0b00000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 3
+                    }
+                  ]
+                },
+                {
+                  "name": "Three",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    },
+                    {
+                      "name": "labelHash",
+                      "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 3
+                    }
+                  ]
+                },
+                {
+                  "name": "Dynamic",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    },
+                    {
+                      "name": "label",
+                      "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x0050c0bb1a7f44340fff58dc7250ec88a127ad18267a1cadbb0839d5d67566d8"
+                    }
+                  ]
+                },
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    }
+                  ]
+                }
+              ],
+              "reason": "indexed_topic_representation",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "unavailable",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    }
+                  ]
+                },
+                {
+                  "name": "Two",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 3
+                    }
+                  ]
+                },
+                {
+                  "name": "Three",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    },
+                    {
+                      "name": "labelHash",
+                      "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                    },
+                    {
+                      "name": "amount",
+                      "value": 3
+                    }
+                  ]
+                },
+                {
+                  "name": "Dynamic",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    },
+                    {
+                      "name": "label",
+                      "value": "beta"
+                    },
+                    {
+                      "name": "data",
+                      "value": "0x00ff"
+                    }
+                  ]
+                },
+                {
+                  "name": "One",
+                  "args": [
+                    {
+                      "name": "who",
+                      "value": "$bob"
+                    }
+                  ]
+                }
+              ],
+              "reason": "indexed_topic_representation",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "dry_run_dispatch_artifact"
+          },
+          {
+            "signal": "return",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "different",
+            "reason": "indexed_topic_representation"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": {
+              "nonzero_entries": 1,
+              "values": [
+                "11"
+              ]
+            },
+            "polkadot": {
+              "nonzero_entries": 1,
+              "values": [
+                "11"
+              ]
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "EVENT_MISMATCH",
+          "step": 2,
+          "detail": "emitted events differ",
+          "evm": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                },
+                {
+                  "name": "label",
+                  "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                },
+                {
+                  "name": "data",
+                  "value": "0x0050c0bb1a7f44340fff58dc7250ec88a127ad18267a1cadbb0839d5d67566d8"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                }
+              ]
+            }
+          ],
+          "polkadot": [
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                }
+              ]
+            },
+            {
+              "name": "Two",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Three",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                },
+                {
+                  "name": "labelHash",
+                  "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+                },
+                {
+                  "name": "amount",
+                  "value": 3
+                }
+              ]
+            },
+            {
+              "name": "Dynamic",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                },
+                {
+                  "name": "label",
+                  "value": "beta"
+                },
+                {
+                  "name": "data",
+                  "value": "0x00ff"
+                }
+              ]
+            },
+            {
+              "name": "One",
+              "args": [
+                {
+                  "name": "who",
+                  "value": "$bob"
+                }
+              ]
+            }
+          ],
+          "point": 2,
+          "signature": "EVENT_MISMATCH|2|burst|args"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "action": "query",
+      "function": "count",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.989609001611825,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.9926489985664375,
+        "polkadot": {
+          "dry_run_ms": 1.115035000111675,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.1155749998579267
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 11,
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000000000000b",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 11,
+          "revert_reason": null,
+          "return_data_raw": "0x0b00000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 11
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 11,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 11,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "string",
+                      "name": "label",
+                      "type": "string"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes",
+                      "name": "data",
+                      "type": "bytes"
+                    }
+                  ],
+                  "name": "Dynamic",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    }
+                  ],
+                  "name": "One",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "bytes32",
+                      "name": "labelHash",
+                      "type": "bytes32"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Three",
+                  "type": "event"
+                },
+                {
+                  "anonymous": false,
+                  "inputs": [
+                    {
+                      "indexed": true,
+                      "internalType": "address",
+                      "name": "who",
+                      "type": "address"
+                    },
+                    {
+                      "indexed": true,
+                      "internalType": "uint256",
+                      "name": "amount",
+                      "type": "uint256"
+                    }
+                  ],
+                  "name": "Two",
+                  "type": "event"
+                }
+              ],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "count",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "EVENT_MISMATCH",
+      "step": 0,
+      "detail": "emitted events differ",
+      "evm": [
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "amount",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "name": "Three",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "labelHash",
+              "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+            },
+            {
+              "name": "amount",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "name": "Dynamic",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "label",
+              "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+            },
+            {
+              "name": "data",
+              "value": "0x65b043cdd93fde12ee6629de2d9ce786ba7d5b4c514afecea4d1b4b2c740087c"
+            }
+          ]
+        },
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            }
+          ]
+        }
+      ],
+      "polkadot": [
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "amount",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "name": "Three",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "labelHash",
+              "value": "0x6dfc21ac0c8c2db036305d8bc6f887630d35e156f37d5a7e2275bc05bc004846"
+            },
+            {
+              "name": "amount",
+              "value": 7
+            }
+          ]
+        },
+        {
+          "name": "Dynamic",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            },
+            {
+              "name": "label",
+              "value": "alpha"
+            },
+            {
+              "name": "data",
+              "value": "0xaabb"
+            }
+          ]
+        },
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$alice"
+            }
+          ]
+        }
+      ],
+      "point": 0,
+      "signature": "EVENT_MISMATCH|0|burst|args",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "EVENT_MISMATCH",
+      "step": 2,
+      "detail": "emitted events differ",
+      "evm": [
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            },
+            {
+              "name": "amount",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Three",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            },
+            {
+              "name": "labelHash",
+              "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+            },
+            {
+              "name": "amount",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Dynamic",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            },
+            {
+              "name": "label",
+              "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+            },
+            {
+              "name": "data",
+              "value": "0x0050c0bb1a7f44340fff58dc7250ec88a127ad18267a1cadbb0839d5d67566d8"
+            }
+          ]
+        },
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            }
+          ]
+        }
+      ],
+      "polkadot": [
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            }
+          ]
+        },
+        {
+          "name": "Two",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            },
+            {
+              "name": "amount",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Three",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            },
+            {
+              "name": "labelHash",
+              "value": "0x9cfe0dc181c89029f2b16763070c20922901f0c18e094710477b8fecf8b78476"
+            },
+            {
+              "name": "amount",
+              "value": 3
+            }
+          ]
+        },
+        {
+          "name": "Dynamic",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            },
+            {
+              "name": "label",
+              "value": "beta"
+            },
+            {
+              "name": "data",
+              "value": "0x00ff"
+            }
+          ]
+        },
+        {
+          "name": "One",
+          "args": [
+            {
+              "name": "who",
+              "value": "$bob"
+            }
+          ]
+        }
+      ],
+      "point": 2,
+      "signature": "EVENT_MISMATCH|2|burst|args",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 0,
+    "signature": "EVENT_MISMATCH|0|burst|args"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 2
+  },
+  "triage": {
+    "confidence": "high",
+    "rationale": "deterministic evidence recorded for each resolved divergence",
+    "blame": "neither",
+    "summary": "emitted events differ; emitted events differ",
+    "rule_based": true,
+    "category": "oracle_artifact",
+    "assessments": [
+      {
+        "signature": "EVENT_MISMATCH|0|burst|args",
+        "reason": "oracle_artifact",
+        "code": "event_topic_representation",
+        "note": "EVM indexed bytes/string hashes match the target payload and all other event arguments agree"
+      },
+      {
+        "signature": "EVENT_MISMATCH|2|burst|args",
+        "reason": "oracle_artifact",
+        "code": "event_topic_representation",
+        "note": "EVM indexed bytes/string hashes match the target payload and all other event arguments agree"
+      }
+    ],
+    "candidate_metrics": {
+      "broad_candidates": 0,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

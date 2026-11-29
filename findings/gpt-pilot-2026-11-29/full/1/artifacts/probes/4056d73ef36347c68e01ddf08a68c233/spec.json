@@ -1,0 +1,44 @@
+{
+  "name": "previous-blockhash-storage-packed-heights",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\ncontract PreviousBlockhashProbe {\n    uint128 public count;\n    uint128 private sampledBlock;\n    bytes32 private sampledHash;\n\n    function capture() public {\n        uint256 currentBlock = block.number;\n        require(currentBlock > 0, \"no previous block\");\n        sampledBlock = uint128(currentBlock - 1);\n        sampledHash = blockhash(sampledBlock);\n        count += 1;\n    }\n\n    function snapshot() public view returns (uint256 captures, uint256 height, bytes32 digest) {\n        return (count, sampledBlock, sampledHash);\n    }\n}\n",
+  "contract": "PreviousBlockhashProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "hypothesis": "Packing count and sampledBlock into one EVM slot, and passing the narrower stored height to blockhash via implicit widening, should leave the suspected Polkadot builtin rejection observable.",
+  "interpretation": {
+    "compile_asymmetry": {
+      "reason": "undocumented_compatibility_gap",
+      "target_reason": "unsupported_target_construct",
+      "evidence_required": "Confirm solc succeeds and preserve the complete Solang diagnostic and compiler versions. Distinguish rejection of blockhash from an argument conversion error; use documented_target_limitation only if target documentation confirms the identified limitation."
+    },
+    "runtime_environment": {
+      "reason": "documented_target_limitation",
+      "target_reason": "environment_value",
+      "evidence_required": "If both compile, compare logical values through count and snapshot, not raw storage slots. Compare the sampled height to each chain's capture height minus one, reduced modulo 2**128 by the explicit cast. Check the digest against that chain's block history and applicable lookup rules before classifying a mismatch."
+    }
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    }
+  ],
+  "execution": "on-chain",
+  "meta": {
+    "parent_id": "2a4e1df6f2ed0ec4",
+    "origin": "mutated_llm"
+  }
+}

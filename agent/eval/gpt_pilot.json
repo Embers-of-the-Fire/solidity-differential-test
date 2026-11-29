@@ -1,0 +1,23 @@
+{
+  "_comment": "GPT pilot configuration; budgets are per run and may be exceeded within the final round.",
+  "budget": {
+    "oracle_runs": 50,
+    "llm_calls": 100,
+    "saturation_window": 10
+  },
+  "repeats": 3,
+  "configs": [
+    {"name": "full", "overrides": {}},
+    {"name": "hybrid-no-reflect", "overrides": {"reflect": "never"}},
+    {
+      "name": "deterministic-template",
+      "overrides": {
+        "generation_backend": "template",
+        "triage_backend": "rules",
+        "reflect": "never",
+        "llm_mutants_per_round": 0,
+        "reduce_llm_rounds": 0
+      }
+    }
+  ]
+}

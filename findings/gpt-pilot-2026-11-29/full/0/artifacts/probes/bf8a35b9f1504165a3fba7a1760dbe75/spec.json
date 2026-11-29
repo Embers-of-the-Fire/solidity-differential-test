@@ -1,0 +1,76 @@
+{
+  "name": "mixed-packed-keccak-boundaries",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract MixedPackedKeccak {\n    bytes32 public packedHash;\n    bytes32 public encodedHash;\n\n    event Hashes(bytes32 packedHash, bytes32 encodedHash);\n\n    function store(uint8 number, string memory text, bytes memory data) public {\n        packedHash = keccak256(abi.encodePacked(number, text, data));\n        encodedHash = keccak256(abi.encode(number, text, data));\n        emit Hashes(packedHash, encodedHash);\n    }\n\n    function getHashes() public view returns (bytes32, bytes32) {\n        return (packedHash, encodedHash);\n    }\n}",
+  "contract": "MixedPackedKeccak",
+  "constructor": {
+    "args": []
+  },
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "store",
+      "args": [
+        7,
+        "ab",
+        "0x6364"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "getHashes",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "store",
+      "args": [
+        7,
+        "abc",
+        "0x64"
+      ],
+      "sender": "bob",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "getHashes",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "store",
+      "args": [
+        255,
+        "",
+        "0x000102ff"
+      ],
+      "sender": "charlie",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "getHashes",
+      "args": []
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

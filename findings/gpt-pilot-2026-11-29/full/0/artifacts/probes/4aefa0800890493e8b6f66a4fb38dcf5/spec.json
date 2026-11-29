@@ -1,0 +1,46 @@
+{
+  "name": "overload-library-arity-dispatch",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\nlibrary Scale {\n    function apply(uint256 value) internal pure returns (uint256) {\n        return value + 1;\n    }\n\n    function apply(uint256 value, uint256 extra) internal pure returns (uint256) {\n        return value + extra;\n    }\n}\n\ncontract OverloadLibraryProbe {\n    using Scale for uint256;\n\n    uint256 public count;\n    event Applied(uint256 kind, uint256 value);\n\n    function f(uint256 value) public returns (uint256) {\n        count += value.apply();\n        emit Applied(1, count);\n        return count;\n    }\n\n    function f(uint256 value, uint256 extra) public returns (uint256) {\n        count += value.apply(extra);\n        emit Applied(2, count);\n        return count;\n    }\n}",
+  "contract": "OverloadLibraryProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "f",
+      "args": [
+        7
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count"
+    },
+    {
+      "action": "call",
+      "function": "f",
+      "args": [
+        7,
+        9
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

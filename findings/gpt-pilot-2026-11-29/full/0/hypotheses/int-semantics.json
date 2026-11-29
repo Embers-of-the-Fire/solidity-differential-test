@@ -1,0 +1,20 @@
+{
+  "seed_id": "int-semantics",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solang on Polkadot appears to truncate a uint256 shift count to eight bits when shifting int8 or uint8 operands, causing counts of 256 plus a small offset to behave like the offset. This is a compiler_semantic_defect candidate with target-reason code wide_shift_count_truncation.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "narrow-signed-shifts-wide-count",
+          "verdict": "DIVERGENCE",
+          "note": "At count 256, snapshot returned [-1, 0, 0, 255] on EVM and [-113, 143, -113, 143] on Polkadot for x=-113. For x=113 it returned [0, 0, 0, 0] and [113, 113, 113, 113], respectively. Both targets agreed at counts 1 and 8. The count-256 results match a shift by zero, though the implementation cause remains unverified."
+        }
+      ],
+      "next_probe": "Use profile reference and the same contract. Call run(-113, 257) and query snapshot. The hypothesis predicts Solang returns [-57, 71, 30, 199], as for count 1, while solc returns [-1, 0, 0, 255]."
+    }
+  ],
+  "updated_ts": 1795951566.2070708
+}

@@ -1,0 +1,109 @@
+{
+  "name": "blockhash-previous-block",
+  "contract": "PreviousBlockHash",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-br_os32a",
+  "timing": {
+    "started_at": "2026-11-29T12:08:26.692+00:00",
+    "started_epoch": 1795954106.6924217,
+    "total_ms": 11.717563000274822,
+    "nodes": {}
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 558,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 4.269084001862211
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": false,
+      "version": "solang version v0.3.5",
+      "errors": [
+        "\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n  \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-nkns_a19/input.sol:9:24\n  \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m9\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         recordedHash = \u001b[0m\u001b[31mblockhash\u001b[0m(block.number - 1);\n  \u001b[0m\u001b[34m\u2502\u001b[0m                        \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m\n\n\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-nkns_a19/input.sol:13:31\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m13\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         return (block.number, \u001b[0m\u001b[31mblockhash\u001b[0m(block.number - 1));\n   \u001b[0m\u001b[34m\u2502\u001b[0m                               \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m"
+      ],
+      "warnings": null,
+      "artifacts": null,
+      "elapsed_ms": 7.425519001117209
+    }
+  },
+  "deploy": {},
+  "steps": [],
+  "divergences": [
+    {
+      "kind": "COMPILE_ASYMMETRY",
+      "step": null,
+      "detail": "one compiler rejected the source while the other accepted it",
+      "evm": {
+        "solc_ok": true,
+        "errors": null
+      },
+      "polkadot": {
+        "solang_ok": false,
+        "errors": [
+          "\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n  \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-nkns_a19/input.sol:9:24\n  \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m9\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         recordedHash = \u001b[0m\u001b[31mblockhash\u001b[0m(block.number - 1);\n  \u001b[0m\u001b[34m\u2502\u001b[0m                        \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m\n\n\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-nkns_a19/input.sol:13:31\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m13\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         return (block.number, \u001b[0m\u001b[31mblockhash\u001b[0m(block.number - 1));\n   \u001b[0m\u001b[34m\u2502\u001b[0m                               \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m"
+        ]
+      },
+      "point": "compile",
+      "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": "compile",
+    "signature": "COMPILE_ASYMMETRY|compile||solang-rejects"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "high",
+    "rationale": "solc 0.8.33 accepted the source and emitted 558 bytes of bytecode, while Solang v0.3.5 rejected both calls to the standard Solidity builtin `blockhash` at lines 9 and 13 with `unknown function or type 'blockhash'`. This establishes a compatibility gap in the tested target, but the diagnostic does not explicitly identify a documented Polkadot limitation. The environment-value rule applies to return mismatches, not compile failures.",
+    "blame": "Solang v0.3.5 for the Polkadot target: `blockhash` is not recognized during compilation. The report does not establish whether this is intentional or a compiler defect.",
+    "summary": "The sole divergence is a compile-time compatibility gap. It is a broad reportable candidate, not a strict compiler-defect candidate. No deployment or runtime steps occurred.",
+    "assessments": [
+      {
+        "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+        "reason": "undocumented_compatibility_gap",
+        "code": "unsupported_target_construct",
+        "note": "COMPILE_ASYMMETRY|compile||solang-rejects: solc accepted the source; Solang rejected `blockhash` in both `record()` and `previousHash()`. Neither diagnostic matches the explicit Polkadot unsupported-feature markers, and there is no deterministic assessment to retain."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 1,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "name": "template-env-vars-block-context",
+  "solidity": "// SPDX-License-Identifier: MIT\npragma solidity >=0.8.0;\n\ncontract EnvProbe {\n    uint256 private saved;\n    address private caller;\n\n    function observe() public view returns (uint256) {\n        return block.number;\n    }\n\n    function capture() public returns (uint256) {\n        saved = block.number;\n        caller = msg.sender;\n        return saved;\n    }\n\n    function snapshot() public view returns (uint256, address) {\n        return (saved, caller);\n    }\n}\n",
+  "contract": "EnvProbe",
+  "constructor": {
+    "args": []
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "steps": [
+    {
+      "action": "query",
+      "function": "observe",
+      "args": [],
+      "sender": "deployer",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "bob",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": [],
+      "sender": "deployer",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "observe",
+      "args": [],
+      "sender": "deployer",
+      "value": 0
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  }
+}

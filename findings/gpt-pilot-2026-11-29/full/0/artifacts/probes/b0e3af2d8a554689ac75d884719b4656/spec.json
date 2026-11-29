@@ -1,0 +1,81 @@
+{
+  "name": "signed-narrowing-shift-boundaries",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract IntegerProbe {\n    int8 private narrowed;\n    int64 private signedWide;\n    uint64 private unsignedWide;\n    int8 private arithmeticShift;\n    uint8 private logicalShift;\n    int16 private quotient;\n    int16 private remainder;\n\n    event ShiftResult(int16 input, uint8 distance, int8 arithmeticResult, uint8 logicalResult);\n\n    function apply(int16 input, uint8 distance) public {\n        int8 small = int8(input);\n        narrowed = small;\n        signedWide = int64(small);\n        unsignedWide = uint64(uint8(small));\n        arithmeticShift = small >> distance;\n        logicalShift = uint8(small) >> distance;\n        quotient = input / int16(2);\n        remainder = input % int16(2);\n        emit ShiftResult(input, distance, arithmeticShift, logicalShift);\n    }\n\n    function observe() public view returns (int8, int64, uint64, int8, uint8, int16, int16) {\n        return (narrowed, signedWide, unsignedWide, arithmeticShift, logicalShift, quotient, remainder);\n    }\n}\n",
+  "contract": "IntegerProbe",
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        -7,
+        1
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "observe"
+    },
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        248,
+        7
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "observe"
+    },
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        -129,
+        8
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "observe"
+    },
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        -32768,
+        255
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "observe"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

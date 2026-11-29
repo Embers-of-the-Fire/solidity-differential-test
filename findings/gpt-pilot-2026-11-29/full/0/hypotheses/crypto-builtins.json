@@ -1,0 +1,82 @@
+{
+  "seed_id": "crypto-builtins",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solang v0.3.5 on Polkadot produces different abi.encode(uint8,string,bytes) preimages than solc 0.8.33 on EVM for the tested inputs, while keccak256 agrees when given identical preimage bytes.",
+      "status": "confirmed",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "mixed-packed-keccak-boundaries",
+          "verdict": "DIVERGENCE",
+          "note": "undocumented_compatibility_gap (abi_encode_target_encoding): Packed hashes matched for all three inputs, including the two dynamic-field splits that yield the same packed preimage. Non-packed hashes differed in all three raw event payloads and subsequent getter returns. For (7, \"ab\", 0x6364), the non-packed digest was 0xdc86f91b962970eebff5d0c037d85a604c9f8edc69b9aef1463a7dec5f075c1a on EVM and 0xae87ed7527948c684b5318c30e7e5eea635a6d7e1a2bfbff80841851d270d27b on Polkadot. The encoding preimages were not captured."
+        },
+        {
+          "probe": "mixed-packed-keccak-boundaries-p0",
+          "verdict": "DIVERGENCE",
+          "note": "Solang v0.3.5 and solc 0.8.33 both compile, deploy, and execute all inputs successfully. For three boundary cases, keccak256(abi.encodePacked(number, text, data)) matches exactly across EVM and Polkadot, while keccak256(abi.encode(number, text, data)) differs every time. The differing encodedHash values appear consistently in raw event payloads and logical getter returns, supporting an undocumented_compatibility_gap localized to abi_encoding. The probe did not capture the underlying abi.encode preimages or independently hash a shared preimage, so strict compiler-defect attribution remains unresolved."
+        }
+      ],
+      "next_probe": "Use profile \"reference\". Query a public pure function that returns abi.encode(n, s, b) as bytes with (7, \"ab\", 0x6364). Compare the decoded byte contents, not the outer return framing. Independently hash each returned preimage to check whether it reproduces that target's observed digest, then query a separate pure keccak256(bytes) wrapper on both targets with the exact EVM preimage as the shared input."
+    },
+    {
+      "id": "h2",
+      "statement": "For short abi.encode(uint8,string,bytes) inputs, Solang v0.3.5 on Polkadot emits a SCALE tuple payload: one byte for the uint8, then a SCALE compact byte length and payload for each dynamic field. Solc 0.8.33 on EVM instead emits standard ABI words, offsets, and padded tails.",
+      "status": "confirmed",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "mixed-packed-keccak-boundaries-p1",
+          "verdict": "DIVERGENCE",
+          "note": "undocumented_compatibility_gap (abi_encode_target_encoding): Holding the dynamic fields fixed at (\"abc\",0x64) and changing uint8 from 7 to 4 changed both targets' digests without removing the cross-target mismatch. For uint8=4, raw event and getter bytes corroborated the same packed digest on both targets and non-packed digests of 0x6207ab78ee2fedf4edff0be707550b9dfc70e2a771df9cb0a1c7decd3432a7ee on EVM versus 0x0ad97af69016423321ba1e61e3e8ecfb4a9ddc9f324af6276c8e1f385ba5861d on Polkadot. No intrinsic preimages were captured, so SCALE is a prediction, not an observed cause."
+        },
+        {
+          "probe": "mixed-packed-keccak-boundaries-preimage-inspection",
+          "verdict": "DIVERGENCE",
+          "note": "Direct getPreimages results confirm the predicted encoding difference. For (7, \"ab\", 0x6364), Polkadot returns abi.encode bytes 0x07086162086364, while EVM returns the standard 224-byte ABI encoding. For (7, \"abc\", 0x64), Polkadot returns 0x070c6162630464, while EVM returns the standard ABI encoding with offsets, lengths, and padding. Both toolchains return the same abi.encodePacked bytes, 0x0761626364, for these inputs. This is an undocumented_compatibility_gap with code abi_encode_target_encoding."
+        }
+      ],
+      "next_probe": "Use profile \"reference\". Query a public pure encode(uint8,string,bytes) function that returns abi.encode(n,s,b) for (4,\"abc\",0x64). Compare decoded byte contents, not outer return framing. Check whether Polkadot returns 0x040c6162630464 and EVM returns the standard 224-byte ABI encoding. Independently Keccak-256 hash each returned payload and compare it with the corresponding step-3 digest."
+    },
+    {
+      "id": "h3",
+      "statement": "Solang v0.3.5 and solc 0.8.33 agree on keccak256(abi.encodePacked(uint8,string,bytes)) for the tested short inputs, the dynamic-field splits with string lengths 29, 30, and 31, and (255,\"\",0x000102ff). Direct keccak256(bytes) calls also agree for 0x0761626364 and 0xff000102ff and reproduce the corresponding packed hashes. Direct packed-preimage equality has been observed for (7,\"ab\",0x6364) and (7,\"abc\",0x64), while the remaining tested cases have digest-level evidence.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "mixed-packed-keccak-boundaries-preimage-inspection",
+          "verdict": "PASS",
+          "note": "getPreimages returned identical packed bytes, 0x0761626364, on both EVM and Polkadot for both (7, \"ab\", 0x6364) and (7, \"abc\", 0x64). The ordinary abi.encode bytes diverged, isolating the observed compatibility gap to non-packed encoding for these cases. Reason code abi_encode_target_encoding."
+        },
+        {
+          "probe": "mixed-packed-keccak-boundaries-dynamic-word-edge",
+          "verdict": "PASS",
+          "note": "For (7,\"1234567890123456789012345678901\",0x3233), (7,\"12345678901234567890123456789012\",0x33), and (7,\"123456789012345678901234567890123\",0x), packedHash was 0x57dd5870e06fe08a85d2e22846b9334ab1910a52e46eb784747c0086c781c3d0 on both EVM and Polkadot. The three dynamic-field length and split-boundary changes therefore preserved packed encoding agreement, while encodedHash diverged in every case due to abi.encode target encoding."
+        },
+        {
+          "probe": "mixed-packed-keccak-boundaries-shared-preimage",
+          "verdict": "PASS",
+          "note": "Steps 6 and 7 return identical raw and decoded bytes32 values across targets. hashBytes(0x0761626364) returns 0x88d54e59c3da7ae8bceefb97929d596ea15f74825a0b63894565c7328c76972c, reproducing packedHash for both short dynamic-field splits. hashBytes(0xff000102ff) returns 0x9d67ce5d9dacd68a1cb5294c834a403e565739b47b32609534ef78f5c6fa8737, reproducing packedHash for (255,\"\",0x000102ff) in events and getters. All three encodedHash values still diverge, consistent with undocumented_compatibility_gap and the established notebook code abi_encode_target_encoding. This probe supplies shared-input hash controls and leaves direct packed-byte inspection for the new boundary case pending."
+        }
+      ],
+      "next_probe": "Use profile \"reference\". Query a public pure function returning abi.encodePacked(uint8,string,bytes) for (255,\"\",0x000102ff) and compare decoded byte contents across targets against 0xff000102ff. The previous next_probe contained an extra ff byte in its expected payload. In the same probe, return packed bytes for the previously tested string lengths 29, 30, and 31 with data lengths 2, 1, and 0 to resolve the remaining direct-preimage equality prediction."
+    },
+    {
+      "id": "h4",
+      "statement": "For uint16 inputs, Solang v0.3.5 on Polkadot and solc 0.8.33 on EVM produce different keccak256(abi.encodePacked(uint16,string,bytes)) results, including values 256 and 255. This extends the observed compatibility gap beyond the uint8 cases where packed encoding agreed, with the exact Polkadot packed preimage still unmeasured.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "mixed-packed-keccak-boundaries-uint16-edge",
+          "verdict": "DIVERGENCE",
+          "note": "For store(256,\"ab\",0x6364), EVM emitted packedHash 0x6fa06f03b071a056b35f0d6c4cc1c5fb8c2e7986569aff403365af7a53768c26 while Polkadot emitted 0x458a17285406b480c08d711ca6de5d3eb3b5660ff76f0073621f3e6bbf42f6c2. For store(255,\"\",0x000102ff), EVM emitted 0x24a8b0ec018e49fc4aa688ce3a564399954d2f7ca2108900f943742acb8e4fd8 while Polkadot emitted 0xc685dcc6b34b2ff35deb586961a686d90dd10d06fc35047d39e6ce536551246f. Each event value was reproduced by the corresponding logical getHashes result, and all executions succeeded. The divergence is provisionally an undocumented_compatibility_gap with code abi_encode_packed_integer_width."
+        }
+      ],
+      "next_probe": "Use profile \"reference\". Query a public pure function returning abi.encodePacked(uint16,string,bytes) for (256,\"ab\",0x6364) and (255,\"\",0x000102ff). Compare decoded bytes directly, then hash each returned preimage independently. Record reason code abi_encode_packed_integer_width."
+    }
+  ],
+  "updated_ts": 1795951524.973088
+}

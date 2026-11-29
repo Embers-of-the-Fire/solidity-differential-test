@@ -1,0 +1,48 @@
+{
+  "name": "previous-blockhash-availability",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract PreviousBlockhashAvailability {\n    bool private captured;\n    bool private available;\n\n    function capture() external {\n        require(block.number > 0, \"no previous block\");\n        bytes32 previousHash = blockhash(block.number - 1);\n        available = previousHash != bytes32(0);\n        captured = true;\n    }\n\n    function read() external view returns (bool, bool) {\n        return (captured, available);\n    }\n}\n",
+  "contract": "PreviousBlockhashAvailability",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read",
+      "args": []
+    }
+  ],
+  "interpretation": {
+    "hypothesis": "Solang targeting Polkadot rejects blockhash or supplies a zero value for the immediately preceding block.",
+    "reference_expectation": "On standard EVM execution at a positive block height, capture succeeds and read returns [true, true].",
+    "evidence_required": "Preserve compiler diagnostics if compilation fails. Otherwise preserve capture status and the logical values returned by read.",
+    "compile_asymmetry": {
+      "reason_label": "undocumented_compatibility_gap",
+      "target_reason_code": "unsupported_target_construct",
+      "condition": "Solc accepts the source and Solang diagnostics identify blockhash as unsupported. Target documentation establishing this restriction changes the reason label to documented_target_limitation."
+    },
+    "runtime_difference": {
+      "reason_label": "undocumented_compatibility_gap",
+      "target_reason_code": "environment_value",
+      "condition": "Both implementations successfully execute capture, while read returns [true, true] on EVM and [true, false] on Polkadot.",
+      "review": "Preserve the result for review of target blockhash availability and documented semantics before assigning compiler_semantic_defect."
+    },
+    "environment_exclusion": "The probe exposes only hash availability. Actual block hashes differ between chains. A no previous block revert requires checking execution height and remains unresolved until that environment condition is established."
+  },
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

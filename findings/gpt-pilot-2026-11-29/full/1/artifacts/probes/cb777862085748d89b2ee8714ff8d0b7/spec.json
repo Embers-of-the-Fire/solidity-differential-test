@@ -1,0 +1,49 @@
+{
+  "name": "previous-blockhash-storage-future-height",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\ncontract PreviousBlockhashProbe {\n    uint256 public count;\n    uint256 private sampledBlock;\n    bytes32 private sampledHash;\n\n    function capture() public {\n        uint256 currentBlock = block.number;\n        require(currentBlock > 0, \"no previous block\");\n        sampledBlock = currentBlock + 1;\n        sampledHash = blockhash(sampledBlock);\n        count += 1;\n    }\n\n    function snapshot() public view returns (uint256 captures, uint256 height, bytes32 digest) {\n        return (count, sampledBlock, sampledHash);\n    }\n}\n",
+  "contract": "PreviousBlockhashProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "hypothesis": "Solang targeting Polkadot still rejects blockhash when the sampled height is one block in the future. If both targets compile, the EVM digest is zero regardless of chain history at the later snapshot query.",
+  "interpretation": {
+    "compile_asymmetry": {
+      "reason": "undocumented_compatibility_gap",
+      "target_reason": "unsupported_target_construct",
+      "evidence_required": "Confirm solc succeeds and preserve the complete Solang diagnostic and compiler versions. Attribute the asymmetry to blockhash only if the diagnostic identifies it; use documented_target_limitation only if target documentation confirms the limitation."
+    },
+    "runtime_environment": {
+      "reason": "documented_target_limitation",
+      "target_reason": "environment_value",
+      "evidence_required": "If both compile, use the initial snapshot as the zero-state baseline and verify a successful capture stores one capture and its own execution height plus one. The EVM digest must be zero because the requested block was future at capture time, even if it exists at query time. Matching zero digests do not establish that the target implements historical lookup; preserve unexplained target behavior for review."
+    }
+  },
+  "steps": [
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    }
+  ],
+  "execution": "on-chain",
+  "meta": {
+    "parent_id": "2a4e1df6f2ed0ec4",
+    "origin": "mutated_llm"
+  }
+}

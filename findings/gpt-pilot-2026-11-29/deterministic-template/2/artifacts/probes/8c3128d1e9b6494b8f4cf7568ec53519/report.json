@@ -1,0 +1,485 @@
+{
+  "name": "template-env-vars-block-context",
+  "contract": "EnvProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "legacy",
+  "workdir": "/tmp/oracle-run-eud_5l_y",
+  "timing": {
+    "started_at": "2026-11-29T12:15:19.256+00:00",
+    "started_epoch": 1795954519.256226,
+    "total_ms": 1679.996448001475,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.42997300301795,
+        "stop_ms": 3.1471860020246822
+      },
+      "polkadot": {
+        "start_ms": 641.3990660003037,
+        "stop_ms": 31.28108999953838
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 522,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 4.184219000308076
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 39967,
+        "metadata": true
+      },
+      "elapsed_ms": 198.91634899977362
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "9fe632f16548da81f695163bab464b323ce60be16acd5cdd6cc803ce67be2be1",
+      "error": null,
+      "elapsed_ms": 7.08230099917273
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5FyUEquwuEnz13qZRZCVMzLudYUALQqtAU36k6gz5cCqpbvJ",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 227.02073100299458
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "query",
+      "function": "observe",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.8429929989215452,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.8437430009944364,
+        "polkadot": {
+          "dry_run_ms": 1.272925001103431,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.2738050027110148
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1795954519,
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000006b0c1757",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1795954520,
+          "revert_reason": null,
+          "return_data_raw": "0x58170c6b00000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 1795954520
+          }
+        }
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 0,
+          "detail": "dry-run return values differ",
+          "evm": 1795954519,
+          "polkadot": 1795954520,
+          "point": 0,
+          "signature": "RETURN_MISMATCH|0|observe|int\u2260int"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.0178129998384975,
+          "tx_ms": 5.109169000206748,
+          "snapshot_ms": 1.5022369989310391
+        },
+        "evm_total_ms": 8.631098997284425,
+        "polkadot": {
+          "dry_run_ms": 0.9453009988646954,
+          "tx_ms": 43.71608299697982,
+          "snapshot_ms": 1.1325830018904526
+        },
+        "polkadot_total_ms": 45.79626700069639
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1795954519,
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000006b0c1757",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "059f9cb55a3bae4d669f5a5c4268cbc36c06f7087e4c55c431015c660ac679f2",
+          "block_hash": "9b64c746d94f2b5accd1ff8ce83059fb39d76beb977ee8c3aed596c92929e06b",
+          "gas_used": 65794,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 2,
+            "hash": "0x9b64c746d94f2b5accd1ff8ce83059fb39d76beb977ee8c3aed596c92929e06b",
+            "timestamp": 1795954520
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000006b0c1758",
+            "0x0000000000000000000000000000000000000000000000000000000000000001": "0x00000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1795954520,
+          "revert_reason": null,
+          "return_data_raw": "0x58170c6b00000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 1795954520
+          }
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x776774cff67df148f5274af28c3cef43ea7d1cdb1cf98bad00214c440dc230b9",
+          "block_hash": "0x4793ada9d634bcdd4e60a2a7361e4e7d5463f40aed05accbf84128f52212ed92",
+          "gas_used": 1073939232,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": [],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 2,
+            "hash": "0x4793ada9d634bcdd4e60a2a7361e4e7d5463f40aed05accbf84128f52212ed92",
+            "timestamp": 1795954520852
+          },
+          "contract": {
+            "address": "5FyUEquwuEnz13qZRZCVMzLudYUALQqtAU36k6gz5cCqpbvJ",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xbc148335f9356adcdeeaf0b481e31dea0100000000000000000000000000000000000000000000000000000000000000": "0x8eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x58170c6b00000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 1,
+          "detail": "dry-run return values differ",
+          "evm": 1795954519,
+          "polkadot": 1795954520,
+          "point": 1,
+          "signature": "RETURN_MISMATCH|1|capture|int\u2260int"
+        },
+        {
+          "kind": "STORAGE_MISMATCH",
+          "step": 1,
+          "detail": "contract storage differs (mode=count)",
+          "evm": {
+            "nonzero_entries": 2,
+            "values": [
+              "1795954520",
+              "642829559307850963015472508762062935916233390536"
+            ]
+          },
+          "polkadot": {
+            "nonzero_entries": 2,
+            "values": [
+              "1795954520",
+              "32755485107096887593508828502283399972595822571454870173030530435142669086606"
+            ]
+          },
+          "point": 1,
+          "signature": "STORAGE_MISMATCH|1|capture|multiset(count)"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "action": "query",
+      "function": "snapshot",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.159494997613365,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.1608449969789945,
+        "polkadot": {
+          "dry_run_ms": 1.2154040014138445,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.215923999552615
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            1795954520,
+            "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000006b0c175800000000000000000000000070997970c51812dc3a010c7d01b50e0d17dc79c8",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": [
+            1795954520,
+            "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+          ],
+          "revert_reason": null,
+          "return_data_raw": "0x58170c6b000000000000000000000000000000000000000000000000000000008eaf04151687736326c9fea17e25fc5287613693c912909cb226aa4794f26a48",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": [
+              1795954520,
+              "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+            ]
+          }
+        }
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 2,
+          "detail": "dry-run return values differ",
+          "evm": [
+            1795954520,
+            "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+          ],
+          "polkadot": [
+            1795954520,
+            "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+          ],
+          "point": 2,
+          "signature": "RETURN_MISMATCH|2|snapshot|tuple[2]\u2260tuple[2]"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "action": "query",
+      "function": "observe",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.7302499982179143,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.7308999995293561,
+        "polkadot": {
+          "dry_run_ms": 0.7345090016315226,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 0.7351189997280017
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1795954520,
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000006b0c1758",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 1795954520,
+          "revert_reason": null,
+          "return_data_raw": "0x58170c6b00000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 1795954520
+          }
+        }
+      },
+      "divergences": []
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 0,
+      "detail": "dry-run return values differ",
+      "evm": 1795954519,
+      "polkadot": 1795954520,
+      "point": 0,
+      "signature": "RETURN_MISMATCH|0|observe|int\u2260int",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 1,
+      "detail": "dry-run return values differ",
+      "evm": 1795954519,
+      "polkadot": 1795954520,
+      "point": 1,
+      "signature": "RETURN_MISMATCH|1|capture|int\u2260int",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "STORAGE_MISMATCH",
+      "step": 1,
+      "detail": "contract storage differs (mode=count)",
+      "evm": {
+        "nonzero_entries": 2,
+        "values": [
+          "1795954520",
+          "642829559307850963015472508762062935916233390536"
+        ]
+      },
+      "polkadot": {
+        "nonzero_entries": 2,
+        "values": [
+          "1795954520",
+          "32755485107096887593508828502283399972595822571454870173030530435142669086606"
+        ]
+      },
+      "point": 1,
+      "signature": "STORAGE_MISMATCH|1|capture|multiset(count)",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 2,
+      "detail": "dry-run return values differ",
+      "evm": [
+        1795954520,
+        "0x70997970c51812dc3a010c7d01b50e0d17dc79c8"
+      ],
+      "polkadot": [
+        1795954520,
+        "5FHneW46xGXgs5mUiveU4sbTyGBzmstUspZC92UhjJM694ty"
+      ],
+      "point": 2,
+      "signature": "RETURN_MISMATCH|2|snapshot|tuple[2]\u2260tuple[2]",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 0,
+    "signature": "RETURN_MISMATCH|0|observe|int\u2260int"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 4
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "low",
+    "rationale": "deterministic triage could not resolve the divergence; deferred to offline adjudication",
+    "blame": "neither",
+    "summary": "dry-run return values differ; dry-run return values differ; contract storage differs (mode=count); dry-run return values differ",
+    "rule_based": true,
+    "triage_deferred": true
+  }
+}

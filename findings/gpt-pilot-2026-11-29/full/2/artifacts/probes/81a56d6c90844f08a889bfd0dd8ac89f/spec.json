@@ -1,0 +1,89 @@
+{
+  "name": "mixed-packed-keccak-sha-boundaries",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract CryptoPackingProbe {\n    uint256 private sequence;\n    uint256 private packedLength;\n    bytes32 private packedKeccak;\n    bytes32 private packedSha;\n    bytes32 private encodedKeccak;\n\n    event Recorded(uint256 sequence, uint256 length, bytes32 keccakDigest, bytes32 shaDigest, bytes32 encodedDigest);\n\n    function record(uint8 tag, string calldata text, bytes calldata tail) external {\n        bytes memory packed = abi.encodePacked(tag, text, tail);\n        packedLength = packed.length;\n        packedKeccak = keccak256(packed);\n        packedSha = sha256(packed);\n        encodedKeccak = keccak256(abi.encode(tag, text, tail));\n        sequence += 1;\n        emit Recorded(sequence, packedLength, packedKeccak, packedSha, encodedKeccak);\n    }\n\n    function snapshot() external view returns (uint256, uint256, bytes32, bytes32, bytes32) {\n        return (sequence, packedLength, packedKeccak, packedSha, encodedKeccak);\n    }\n}\n",
+  "contract": "CryptoPackingProbe",
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        97,
+        "b",
+        "0x63"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        97,
+        "",
+        "0x6263"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        0,
+        "abcdefghijklmnopqrstuvw",
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        255,
+        "abcdefghijklmnopqrstuvwxyzABCDE",
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

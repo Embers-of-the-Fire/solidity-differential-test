@@ -1,0 +1,107 @@
+{
+  "name": "overload-library-arity-dispatch",
+  "contract": "OverloadLibraryProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-dihr1jk9",
+  "timing": {
+    "started_at": "2026-11-29T11:13:54.891+00:00",
+    "started_epoch": 1795950834.8916392,
+    "total_ms": 203.53044099829276,
+    "nodes": {}
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": false,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": [
+        "ParserError: Expected identifier but got reserved keyword 'apply'\n --> input.sol:4:14:\n  |\n4 |     function apply(uint256 value) internal pure returns (uint256) {\n  |              ^^^^^\n\n"
+      ],
+      "warnings": [],
+      "artifacts": null,
+      "elapsed_ms": 2.85168900154531
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 41711,
+        "metadata": true
+      },
+      "elapsed_ms": 200.64719199945102
+    }
+  },
+  "deploy": {},
+  "steps": [],
+  "divergences": [
+    {
+      "kind": "COMPILE_ASYMMETRY",
+      "step": null,
+      "detail": "one compiler rejected the source while the other accepted it",
+      "evm": {
+        "solc_ok": false,
+        "errors": [
+          "ParserError: Expected identifier but got reserved keyword 'apply'\n --> input.sol:4:14:\n  |\n4 |     function apply(uint256 value) internal pure returns (uint256) {\n  |              ^^^^^\n\n"
+        ]
+      },
+      "polkadot": {
+        "solang_ok": true,
+        "errors": null
+      },
+      "point": "compile",
+      "signature": "COMPILE_ASYMMETRY|compile||solc-rejects",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": "compile",
+    "signature": "COMPILE_ASYMMETRY|compile||solc-rejects"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "category": "invalid_probe",
+    "confidence": "high",
+    "rationale": "The reference compiler rejects the source because `apply` is a reserved Solidity keyword. solc 0.8.33 reports `ParserError: Expected identifier but got reserved keyword 'apply'` at input.sol:4:14, the first library function declaration. Solang 0.3.5 accepts the source and produces 41,711 bytes of Wasm, establishing a parser-acceptance difference. The invalid reference source prevents this probe from exercising the intended overload and library arity dispatch. Deployment and execution results are empty.",
+    "blame": "probe_source",
+    "summary": "The sole compile divergence comes from using the reserved identifier `apply` in the generated reference-profile probe.",
+    "assessments": [
+      {
+        "signature": "COMPILE_ASYMMETRY|compile||solc-rejects",
+        "reason": "invalid_or_unexercisable_probe",
+        "code": "reserved_keyword_identifier",
+        "note": "Divergence 1, COMPILE_ASYMMETRY|compile||solc-rejects. Both Scale overloads use `apply`, and both contract overloads invoke that name. solc rejects the first declaration as a reserved-keyword parser error, while Solang accepts it. No calls, getter results, or events were recorded, so the intended overload-dispatch behavior remains unexercised."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 0,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

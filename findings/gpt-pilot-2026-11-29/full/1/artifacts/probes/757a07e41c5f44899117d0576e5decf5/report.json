@@ -1,0 +1,1038 @@
+{
+  "name": "inherited-overload-virtual-dispatch",
+  "contract": "Derived",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "exact",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-i26cx1iy",
+  "timing": {
+    "started_at": "2026-11-29T11:44:35.023+00:00",
+    "started_epoch": 1795952675.0237732,
+    "total_ms": 2456.3305279989436,
+    "nodes": {
+      "evm": {
+        "start_ms": 502.33318300161045,
+        "stop_ms": 1.1012690010829829
+      },
+      "polkadot": {
+        "start_ms": 615.7129050006915,
+        "stop_ms": 31.281723000574857
+      }
+    }
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 957,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 5.920167997828685
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": true,
+      "version": "solang version v0.3.5",
+      "errors": null,
+      "warnings": null,
+      "artifacts": {
+        "abi": false,
+        "bytecode_bytes": 0,
+        "wasm_bytes": 42052,
+        "metadata": true
+      },
+      "elapsed_ms": 394.1489470016677
+    }
+  },
+  "deploy": {
+    "evm": {
+      "status": "success",
+      "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+      "tx_hash": "6d410df9185cca661cf7f8cff0eb74652e30dab06e395372f3f32de4b932ed9f",
+      "error": null,
+      "elapsed_ms": 7.793192999088205
+    },
+    "polkadot": {
+      "status": "success",
+      "address": "5DHrNvH7d67T2pKXLQU9NZraGpUY1feXh6W1ngzQfZKuv7BT",
+      "tx_hash": null,
+      "error": null,
+      "elapsed_ms": 721.0770829988178
+    }
+  },
+  "steps": [
+    {
+      "index": 0,
+      "action": "call",
+      "function": "setValue",
+      "args": [
+        10
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.902592997997999,
+          "tx_ms": 5.249152996839257,
+          "snapshot_ms": 1.5406319980684202
+        },
+        "evm_total_ms": 9.695138000097359,
+        "polkadot": {
+          "dry_run_ms": 1.6084430026239716,
+          "tx_ms": 43.55331099941395,
+          "snapshot_ms": 1.1355690003256314
+        },
+        "polkadot_total_ms": 46.299482997710584
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "594aa60f818877886288c441e32c01ffd036e877d54e2eae3598a0698729d872",
+          "block_hash": "18476a88eba9e7110971bcd9ab58d6600e27963e1fa767f5e7700a917483ea65",
+          "gas_used": 43696,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 2,
+            "hash": "0x18476a88eba9e7110971bcd9ab58d6600e27963e1fa767f5e7700a917483ea65",
+            "timestamp": 1795952677
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000000a"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": null,
+          "revert_reason": null,
+          "return_data_raw": "0x",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x331bbd9f0ed6f8f4b469d6e3bc8beff14c8bf266076d0ea5be23be9e315ed1d5",
+          "block_hash": "0xdf569c84ce9ae9ad1fb169a2b68eb6cb43cf9c6ba8dc323aa45be08d85c5e059",
+          "gas_used": 846779949,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": [],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 2,
+            "hash": "0xdf569c84ce9ae9ad1fb169a2b68eb6cb43cf9c6ba8dc323aa45be08d85c5e059",
+            "timestamp": 1795952677283
+          },
+          "contract": {
+            "address": "5DHrNvH7d67T2pKXLQU9NZraGpUY1feXh6W1ngzQfZKuv7BT",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0a00000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [],
+              "value": null,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "exact",
+            "evm": {
+              "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000000a"
+            },
+            "polkadot": {
+              "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0a00000000000000000000000000000000000000000000000000000000000000"
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 1,
+      "action": "call",
+      "function": "dispatch",
+      "args": [
+        7
+      ],
+      "sender": "alice",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.70227399939904,
+          "tx_ms": 4.7393679997185245,
+          "snapshot_ms": 1.514552001026459
+        },
+        "evm_total_ms": 7.957854002597742,
+        "polkadot": {
+          "dry_run_ms": 1.2614600018423516,
+          "tx_ms": 43.452150999655714,
+          "snapshot_ms": 1.776784996764036
+        },
+        "polkadot_total_ms": 46.492206001857994
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 18,
+          "revert_reason": null,
+          "return_data_raw": "0x0000000000000000000000000000000000000000000000000000000000000012",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "c1818246082b97dd80332c3c015b3b78037dc017a96cb7dc9e487d8c7cd5b08d",
+          "block_hash": "748981de815f9f09d09add90d535d429e528c0b2916deec7fcd0b4438b17e853",
+          "gas_used": 27303,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 3,
+            "hash": "0x748981de815f9f09d09add90d535d429e528c0b2916deec7fcd0b4438b17e853",
+            "timestamp": 1795952677
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000000b"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 18,
+          "revert_reason": null,
+          "return_data_raw": "0x1200000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 18
+          }
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0xd70dddd71661c8abd216ebf62e32b7a8752a22f016d7d3ce75cd8bf16c89b24e",
+          "block_hash": "0x2a148ac190240800f3fdcde6157286ab868d6f170689aa3e036d91e61b4beecd",
+          "gas_used": 979350572,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": [],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 3,
+            "hash": "0x2a148ac190240800f3fdcde6157286ab868d6f170689aa3e036d91e61b4beecd",
+            "timestamp": 1795952677337
+          },
+          "contract": {
+            "address": "5DHrNvH7d67T2pKXLQU9NZraGpUY1feXh6W1ngzQfZKuv7BT",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0b00000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 18,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 18,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "exact",
+            "evm": {
+              "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000000b"
+            },
+            "polkadot": {
+              "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0b00000000000000000000000000000000000000000000000000000000000000"
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 2,
+      "action": "query",
+      "function": "inheritedValue",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.7103540012612939,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 1.711193999653915,
+        "polkadot": {
+          "dry_run_ms": 1.1559590020624455,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.1565189997782
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 11,
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000000000000b",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 11,
+          "revert_reason": null,
+          "return_data_raw": "0x0b00000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 11
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 11,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 11,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "exact",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": []
+    },
+    {
+      "index": 3,
+      "action": "call",
+      "function": "dispatch",
+      "args": [
+        7,
+        true
+      ],
+      "sender": "bob",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 1.6644339993945323,
+          "tx_ms": 5.870247001439566,
+          "snapshot_ms": 3.1360059983853716
+        },
+        "evm_total_ms": 10.67288700141944,
+        "polkadot": {
+          "dry_run_ms": 2.122956997482106,
+          "tx_ms": 45.07672399995499,
+          "snapshot_ms": 1.403061000019079
+        },
+        "polkadot_total_ms": 48.60789200029103
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 27,
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000000000001b",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "dc14d9c4e65f1b7b6381a24a55a42996506603496038b4216aa2e59cf171c47e",
+          "block_hash": "286c75827bc8cfdc06e45773f9d59c4b40b724d3bd9453be9c9672a78a47193e",
+          "gas_used": 27917,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": null,
+          "error": null
+        },
+        "state": {
+          "chain": "evm",
+          "block": {
+            "number": 4,
+            "hash": "0x286c75827bc8cfdc06e45773f9d59c4b40b724d3bd9453be9c9672a78a47193e",
+            "timestamp": 1795952677
+          },
+          "contract": {
+            "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+            "balance": "0",
+            "nonce": 1
+          },
+          "storage": {
+            "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000000d"
+          }
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 19,
+          "revert_reason": null,
+          "return_data_raw": "0x1300000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 19
+          }
+        },
+        "tx": {
+          "status": "success",
+          "tx_hash": "0x8135a476be3459b9f9b2504e725c555585556b5fa2946df875513b5681e77fd0",
+          "block_hash": "0x20420fd660e872bdcc85adbcb0bdaff4d2e54f913c8dde65f21a5da1a4146d35",
+          "gas_used": 979350572,
+          "events": [],
+          "raw_events": [],
+          "decoded_observations": [],
+          "error": null
+        },
+        "state": {
+          "chain": "polkadot",
+          "block": {
+            "number": 4,
+            "hash": "0x20420fd660e872bdcc85adbcb0bdaff4d2e54f913c8dde65f21a5da1a4146d35",
+            "timestamp": 1795952677399
+          },
+          "contract": {
+            "address": "5DHrNvH7d67T2pKXLQU9NZraGpUY1feXh6W1ngzQfZKuv7BT",
+            "balance": "1000000000",
+            "nonce": 0
+          },
+          "storage": {
+            "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0c00000000000000000000000000000000000000000000000000000000000000"
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 27,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 19,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "different",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "events",
+            "outcome": "equal",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "exact",
+            "evm": {
+              "0x0000000000000000000000000000000000000000000000000000000000000000": "0x000000000000000000000000000000000000000000000000000000000000000d"
+            },
+            "polkadot": {
+              "0xff0f22492f44bac4c4b30ae58d0e8daa0000000000000000000000000000000000000000000000000000000000000000": "0x0c00000000000000000000000000000000000000000000000000000000000000"
+            },
+            "raw_equal": false,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 3,
+          "detail": "dry-run return values differ",
+          "evm": 27,
+          "polkadot": 19,
+          "point": 3,
+          "signature": "RETURN_MISMATCH|3|dispatch|typed(uint256)/typed\u2260typed"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "action": "query",
+      "function": "inheritedValue",
+      "args": [],
+      "sender": "deployer",
+      "value": 0,
+      "timing": {
+        "evm": {
+          "dry_run_ms": 2.80708200079971,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "evm_total_ms": 2.8086719976272434,
+        "polkadot": {
+          "dry_run_ms": 1.2125899993407074,
+          "tx_ms": null,
+          "snapshot_ms": null
+        },
+        "polkadot_total_ms": 1.2134300013713073
+      },
+      "evm": {
+        "chain": "evm",
+        "dry_run": {
+          "status": "success",
+          "return_value": 13,
+          "revert_reason": null,
+          "return_data_raw": "0x000000000000000000000000000000000000000000000000000000000000000d",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": null
+        }
+      },
+      "polkadot": {
+        "chain": "polkadot",
+        "dry_run": {
+          "status": "success",
+          "return_value": 12,
+          "revert_reason": null,
+          "return_data_raw": "0x0c00000000000000000000000000000000000000000000000000000000000000",
+          "debug_message": null,
+          "error": null,
+          "decoded_observation": {
+            "value": 12
+          }
+        }
+      },
+      "observations": {
+        "values": [
+          {
+            "chain": "evm",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 13,
+              "reason": "typed",
+              "encoding": "evm-abi"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "evm-topics-and-abi",
+              "independent_decode_changed": false
+            }
+          },
+          {
+            "chain": "polkadot",
+            "return": {
+              "types": [
+                {
+                  "internalType": "uint256",
+                  "name": "",
+                  "type": "uint256"
+                }
+              ],
+              "value": 12,
+              "reason": "typed",
+              "encoding": "scale"
+            },
+            "events": {
+              "value": [],
+              "reason": "typed",
+              "types": [],
+              "encoding": "scale",
+              "independent_decode_changed": false
+            }
+          }
+        ],
+        "comparisons": [
+          {
+            "signal": "status",
+            "outcome": "equal",
+            "reason": "logical_equal"
+          },
+          {
+            "signal": "return",
+            "outcome": "different",
+            "reason": "typed_value_comparison"
+          },
+          {
+            "signal": "revert_reason",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "transaction_status",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "events",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "gas",
+            "outcome": "unavailable",
+            "reason": "disabled_or_unavailable"
+          },
+          {
+            "signal": "storage",
+            "outcome": "diagnostic",
+            "reason": "raw_storage_layout_not_logical_state",
+            "mode": "exact",
+            "evm": null,
+            "polkadot": null,
+            "raw_equal": null,
+            "encodings": {
+              "evm": "big-endian-words",
+              "polkadot": "scale-little-endian-cells"
+            }
+          }
+        ]
+      },
+      "divergences": [
+        {
+          "kind": "RETURN_MISMATCH",
+          "step": 4,
+          "detail": "dry-run return values differ",
+          "evm": 13,
+          "polkadot": 12,
+          "point": 4,
+          "signature": "RETURN_MISMATCH|4|inheritedValue|typed(uint256)/typed\u2260typed"
+        }
+      ]
+    }
+  ],
+  "divergences": [
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 3,
+      "detail": "dry-run return values differ",
+      "evm": 27,
+      "polkadot": 19,
+      "point": 3,
+      "signature": "RETURN_MISMATCH|3|dispatch|typed(uint256)/typed\u2260typed",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    },
+    {
+      "kind": "RETURN_MISMATCH",
+      "step": 4,
+      "detail": "dry-run return values differ",
+      "evm": 13,
+      "polkadot": 12,
+      "point": 4,
+      "signature": "RETURN_MISMATCH|4|inheritedValue|typed(uint256)/typed\u2260typed",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": 3,
+    "signature": "RETURN_MISMATCH|3|dispatch|typed(uint256)/typed\u2260typed"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 2
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "medium",
+    "rationale": "Both toolchains compile and deploy successfully. Both chains reach inheritedValue = 11 before step 3. Solidity requires Derived.dispatch(uint256,bool) with arguments [7,true] to increment that value by 2 and return 14 + 13 = 27. EVM produces 27 and commits 13. Polkadot produces 19 and commits 12, matching Derived.dispatch(uint8) with argument 7. The step 4 getter independently confirms the logical state discrepancy. The report omits submitted selectors, calldata, and overload metadata, leaving compiler dispatch and harness overload selection as possible causes.",
+    "blame": "Solang/Polkadot overload execution path or harness overload selection. Compiler attribution remains unresolved without submitted call data and metadata.",
+    "summary": "Two divergences arise from the two-argument dispatch call. Its Polkadot return and state update match the one-argument override, and the following getter exposes the persisted state difference.",
+    "assessments": [
+      {
+        "signature": "RETURN_MISMATCH|3|dispatch|typed(uint256)/typed\u2260typed",
+        "reason": "unclassified",
+        "code": "inherited_overload_dispatch_attribution_unresolved",
+        "note": "Report divergence 0, RETURN_MISMATCH at step 3. The preceding getter returns 11 on both chains. dispatch(7,true) must execute the two-argument Derived override, producing state 13 and return 27. EVM returns 27, while Polkadot returns 19 with SCALE raw data beginning 0x13 and commits state 12. These Polkadot results exactly match the one-argument override's increment by 1 and return 7 + 12. The overloads have different arities and both are public, so the probe satisfies the stated entry-point constraints. Submitted selectors, encoded arguments, and metadata mappings are needed to distinguish execution_or_harness_error from compiler_semantic_defect."
+      },
+      {
+        "signature": "RETURN_MISMATCH|4|inheritedValue|typed(uint256)/typed\u2260typed",
+        "reason": "unclassified",
+        "code": "inherited_overload_dispatch_state_propagation",
+        "note": "Report divergence 1, RETURN_MISMATCH at step 4. inheritedValue() returns 13 on EVM and 12 on Polkadot, confirming the state difference committed at step 3. The getter values agree with the respective storage cells after interpreting EVM big-endian words and Polkadot SCALE little-endian cells. This is a logical state discrepancy propagated from step 3. Attribution depends on resolving that call's overload selection."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 0,
+      "strict_compiler_defects": 0,
+      "unclassified": 2
+    }
+  }
+}

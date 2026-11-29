@@ -1,0 +1,86 @@
+{
+  "name": "dynamic-array-utf8-byte-boundaries",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\ncontract DynamicBoundaryProbe {\n    string[] private texts;\n    bytes private payload;\n    uint256 private textBytes;\n\n    event Stored(uint256 count, uint256 totalTextBytes, bytes data);\n\n    function store(string[] calldata values, bytes calldata data) external {\n        delete texts;\n        textBytes = 0;\n        for (uint256 i = 0; i < values.length; i++) {\n            texts.push(values[i]);\n            textBytes += bytes(values[i]).length;\n        }\n        payload = data;\n        emit Stored(texts.length, textBytes, payload);\n    }\n\n    function read() external view returns (string[] memory, bytes memory, uint256) {\n        return (texts, payload, textBytes);\n    }\n}\n",
+  "contract": "DynamicBoundaryProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "store",
+      "args": [
+        [
+          "1234567890123456789012345678901",
+          "12345678901234567890123456789012",
+          "123456789012345678901234567890123"
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read"
+    },
+    {
+      "action": "call",
+      "function": "store",
+      "args": [
+        [
+          "",
+          "\u00e9\ud83d\ude42\u6f22\u5b57",
+          "left\u0000right",
+          "12345678901234567890123456789012"
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read"
+    },
+    {
+      "action": "call",
+      "function": "store",
+      "args": [
+        [
+          ""
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read"
+    },
+    {
+      "action": "call",
+      "function": "store",
+      "args": [
+        [],
+        "0x"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "read"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

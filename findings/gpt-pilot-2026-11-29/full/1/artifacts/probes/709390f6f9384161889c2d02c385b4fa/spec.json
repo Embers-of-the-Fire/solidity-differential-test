@@ -1,0 +1,41 @@
+{
+  "name": "packed-hash-encoding-uint8",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract CryptoProbe {\n    bytes32 public packedHash;\n    bytes32 public encodedHash;\n    bytes32 public mixedHash;\n    event Hashes(bytes32 packedHash, bytes32 encodedHash, bytes32 mixedHash);\n\n    function compute() external {\n        packedHash = keccak256(abi.encodePacked(uint8(1), uint8(3), \"xy\", hex\"aabb\"));\n        encodedHash = keccak256(abi.encode(uint8(1), uint8(3), \"xy\", hex\"aabb\"));\n        mixedHash = sha256(abi.encodePacked(uint8(1), \"xy\", hex\"aabb\"));\n        emit Hashes(packedHash, encodedHash, mixedHash);\n    }\n}\n",
+  "contract": "CryptoProbe",
+  "oracle": {
+    "storage": "exact",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "compute",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "packedHash",
+      "args": []
+    },
+    {
+      "action": "query",
+      "function": "encodedHash",
+      "args": []
+    },
+    {
+      "action": "query",
+      "function": "mixedHash",
+      "args": []
+    }
+  ],
+  "execution": "on-chain",
+  "meta": {
+    "parent_id": "a5d27d0929b41e14",
+    "origin": "mutated_llm"
+  }
+}

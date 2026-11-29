@@ -1,0 +1,109 @@
+{
+  "name": "previous-blockhash-storage-genesis-literal",
+  "contract": "PreviousBlockhashProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-ty2gpjzq",
+  "timing": {
+    "started_at": "2026-11-29T11:42:24.689+00:00",
+    "started_epoch": 1795952544.689582,
+    "total_ms": 12.074082998879021,
+    "nodes": {}
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 702,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 4.509702001087135
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": false,
+      "version": "solang version v0.3.5",
+      "errors": [
+        "\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-0jhtzpmm/input.sol:11:23\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m11\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         sampledHash = \u001b[0m\u001b[31mblockhash\u001b[0m(0);\n   \u001b[0m\u001b[34m\u2502\u001b[0m                       \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m"
+      ],
+      "warnings": null,
+      "artifacts": null,
+      "elapsed_ms": 7.547740999143571
+    }
+  },
+  "deploy": {},
+  "steps": [],
+  "divergences": [
+    {
+      "kind": "COMPILE_ASYMMETRY",
+      "step": null,
+      "detail": "one compiler rejected the source while the other accepted it",
+      "evm": {
+        "solc_ok": true,
+        "errors": null
+      },
+      "polkadot": {
+        "solang_ok": false,
+        "errors": [
+          "\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-0jhtzpmm/input.sol:11:23\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m11\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         sampledHash = \u001b[0m\u001b[31mblockhash\u001b[0m(0);\n   \u001b[0m\u001b[34m\u2502\u001b[0m                       \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m"
+        ]
+      },
+      "point": "compile",
+      "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": "compile",
+    "signature": "COMPILE_ASYMMETRY|compile||solang-rejects"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "high",
+    "rationale": "Solc 0.8.33 accepts the source, while Solang v0.3.5 rejects it with the concrete diagnostic \u201cunknown function or type 'blockhash'\u201d at `blockhash(0)`. This confirms the compile asymmetry is specifically due to `blockhash`, but the diagnostic does not establish that the restriction is documented for the target.",
+    "blame": "Solang",
+    "summary": "Solang rejects the literal `blockhash(0)` call that solc accepts. The evidence supports an undocumented compatibility gap, not a confirmed documented target limitation.",
+    "assessments": [
+      {
+        "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+        "reason": "undocumented_compatibility_gap",
+        "code": "unsupported_target_construct",
+        "note": "The diagnostic pinpoints `blockhash` on line 11; no runtime comparison is possible because Solang compilation failed. The report provides no target documentation confirming this limitation."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 1,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

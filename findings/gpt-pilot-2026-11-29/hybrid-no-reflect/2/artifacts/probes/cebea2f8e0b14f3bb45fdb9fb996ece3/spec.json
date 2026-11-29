@@ -1,0 +1,50 @@
+{
+  "name": "blockhash-previous-block",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract PreviousBlockHash {\n    bytes32 public recordedHash;\n    uint256 public recordedNumber;\n\n    function record() external {\n        recordedNumber = block.number;\n        recordedHash = blockhash(block.number - 1);\n    }\n\n    function previousHash() external view returns (uint256, bytes32) {\n        return (block.number, blockhash(block.number - 1));\n    }\n}",
+  "contract": "PreviousBlockHash",
+  "constructor": {
+    "args": []
+  },
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "record",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "recordedNumber",
+      "args": []
+    },
+    {
+      "action": "query",
+      "function": "recordedHash",
+      "args": []
+    },
+    {
+      "action": "query",
+      "function": "previousHash",
+      "args": []
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

@@ -1,0 +1,78 @@
+{
+  "name": "narrow-signed-shift-extension",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract IntegerProbe {\n    int8 public narrowed;\n    int64 public widened;\n    int64 public arithmeticShift;\n    uint64 public logicalShift;\n    int64 public unsignedWidened;\n\n    function apply(int16 input, uint8 distance) public {\n        int8 small = int8(input);\n        narrowed = small;\n        widened = int64(small);\n        arithmeticShift = int64(small >> distance);\n        logicalShift = uint64(uint8(small) >> distance);\n        unsignedWidened = int64(uint64(uint8(small)));\n    }\n\n    function snapshot() public view returns (int8, int64, int64, uint64, int64) {\n        return (narrowed, widened, arithmeticShift, logicalShift, unsignedWidened);\n    }\n}\n",
+  "contract": "IntegerProbe",
+  "solc": {
+    "optimizer": false
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        248,
+        1
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        384,
+        7
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        -257,
+        8
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "apply",
+      "args": [
+        383,
+        8
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

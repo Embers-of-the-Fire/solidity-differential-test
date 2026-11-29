@@ -1,0 +1,54 @@
+{
+  "seed_id": "crypto-builtins",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Under profile=\"reference\", Solang v0.3.5 on Polkadot and solc 0.8.33 on EVM differ for keccak256(abi.encode(uint8(1), uint16(x), \"xy\", hex\"aabb\")) and its packed counterpart at x = 0x0203 and 0x01ff. At x = 0x0203, the differing per-target values persist across successive compute calls by Alice and Bob. Replacing uint16(x) with uint8(3) preserves the standard-encoding hash divergence and yields agreement for the packed hash. The standard-encoding divergence therefore also occurs with exclusively uint8 integer arguments. Retain undocumented_compatibility_gap with stable code abi_hash_compatibility. Encoding preimages and the precise mechanism remain unresolved, with uint16 representation a possible contributor to the earlier packed divergence.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "packed-hash-encoding",
+          "verdict": "DIVERGENCE",
+          "note": "Both toolchains compile, deploy, and execute successfully. packedHash differs between EVM 0xd4434544970fdc88dcbdee16be9bc7a5899a2d625cec551e7b3cb9db99a9be00 and Polkadot 0xd83b5566f276e3c72384244dd9bafa588430204cc23a5d60564b1ddfe9cbce15. encodedHash differs between EVM 0x0ac93bc1156d48b6b4f153975b08ee846d7af9a859faa5c94bd296b25ef470e5 and Polkadot 0xafafdd16acabbff4e1a9834b5f3bd35da8194be18b6d6c3b329c37c1702055d6. Getters and non-indexed event payloads agree within each target. mixedHash agrees across targets at 0x09c99cef7d60ab077aee2b0c6fbe2889a36ece60c64ae5253aeda191cd629a02. The supplied triage assigns compiler_semantic_defect with code abi_encoding_uint16_representation."
+        },
+        {
+          "probe": "packed-hash-encoding-p0",
+          "verdict": "DIVERGENCE",
+          "note": "Both deployments and both compute calls succeeded. The two calls reproduced the same non-indexed event payload on each target, and the raw and typed bytes32 getters matched their corresponding event arguments: packedHash was 0xd4434544\u2026 on EVM versus 0xd83b5566\u2026 on Polkadot; encodedHash was 0x0ac93bc1\u2026 versus 0xafafdd16\u2026. mixedHash matched in both events and getters at 0x09c99cef7d60ab077aee2b0c6fbe2889a36ece60c64ae5253aeda191cd629a02. Raw storage layout was not used to establish the mismatch."
+        },
+        {
+          "probe": "packed-hash-encoding-boundary-01ff",
+          "verdict": "DIVERGENCE",
+          "note": "Both targets compiled, deployed, and executed successfully. At x = 0x01ff, the packed digest was 0x6676a3f1\u2026 on EVM versus 0xf97a2655\u2026 on Polkadot, and the standard ABI digest was 0x305a5aea\u2026 versus 0x11afb82b\u2026. On each target, the non-indexed event payload and raw and typed bytes32 getter returns corroborated the same values without relying on raw storage. The SHA-256 control omitting uint16 agreed at 0x09c99cef\u2026. Probe triage classified the event, packed getter, and standard getter as undocumented_compatibility_gap with codes abi_encoding_hash_compatibility, abi_encode_packed_hash_compatibility, and abi_encode_hash_compatibility, respectively."
+        },
+        {
+          "probe": "packed-hash-encoding-uint8",
+          "verdict": "DIVERGENCE",
+          "note": "Both targets compiled, deployed, and executed successfully. For (uint8(1), uint8(3), \"xy\", hex\"aabb\"), encodedHash differed between EVM 0xe2ff31fb4b7c1baece48ff1fba5794358e2f10bde7f9bfe20bbc1cbc26db8a2e and Polkadot 0xf9dd1c2fe99b20d10842cb3fc8331bd0d957868c662ab03bae3d77c326afdb5a. Raw and typed bytes32 getter returns and non-indexed event payloads corroborated these values. packedHash agreed at 0x2db69fe6e2b37fe16798c020e0481e79ec5eab28fcd196a4e9dc9474beb9810c, and the SHA-256 control agreed at 0x09c99cef7d60ab077aee2b0c6fbe2889a36ece60c64ae5253aeda191cd629a02. Supplied triage assigns compiler_semantic_defect with code abi_encode_uint8_word_padding. Direct preimage inspection remains necessary to establish that proposed padding mechanism and classify the compatibility gap."
+        },
+        {
+          "probe": "packed-hash-encoding-repeated-compute",
+          "verdict": "DIVERGENCE",
+          "note": "Both targets compiled, deployed, and successfully executed successive calls from Alice and Bob. Each target reproduced its own packed and standard keccak256 values in both non-indexed events and the corresponding raw and typed getters. The packed values were 0xd4434544\u2026 on EVM and 0xd83b5566\u2026 on Polkadot, and the standard values were 0x0ac93bc1\u2026 and 0xafafdd16\u2026. The SHA-256 control agreed in both events and the first getter. Triage assigned undocumented_compatibility_gap with codes abi_encoding_hash_compatibility, abi_encode_packed_hash_compatibility, and abi_encode_hash_compatibility. Preimages and the cause remain unresolved."
+        }
+      ],
+      "next_probe": "Use profile=\"reference\". First isolate the uint8 case with a public pure inspect(bytes memory standardReference) returning encoding lengths and bytewise equality booleans for abi.encodePacked(uint8(1), uint8(3), \"xy\", hex\"aabb\") against hex\"01037879aabb\" and abi.encode of the same expressions against standardReference. Obtain standardReference from a solc getter returning that exact standard encoding and submit identical bytes to both targets. Include public pure hashBytes(bytes memory input) returning keccak256(input), and query it with both reference preimages to exercise hashing through runtime arguments. If an encoding equality check fails, inspect individual bytes through a public pure accessor with a distinct function name. Then apply the same checks to the original uint16 tuples at 0x01ff and 0x0203."
+    },
+    {
+      "id": "h2",
+      "statement": "Under profile=\"reference\", Solang v0.3.5 on Polkadot and solc 0.8.33 on EVM agree on RIPEMD-160 digests for identical runtime byte inputs.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "packed-hash-encoding-ripemd160",
+          "verdict": "DIVERGENCE",
+          "note": "Both targets compiled, deployed, and executed successfully. The RIPEMD-160 expression over abi.encodePacked(uint8(1), \"xy\", hex\"aabb\") agreed at 0x99a3b794d184a9b8a92e8f5b50f6bd459f2c7158 in the typed bytes20 getter and non-indexed event argument. The overall divergence came from the two existing keccak256 hash differences. Runtime byte inputs and additional message lengths remain untested."
+        }
+      ],
+      "next_probe": "Use profile=\"reference\" and a public pure function digest(bytes memory input) returning ripemd160(input). Query both targets with identical inputs 0x, 0x017879aabb, and a byte sequence longer than 64 bytes, then compare the typed bytes20 returns."
+    }
+  ],
+  "updated_ts": 1795952418.4292867
+}

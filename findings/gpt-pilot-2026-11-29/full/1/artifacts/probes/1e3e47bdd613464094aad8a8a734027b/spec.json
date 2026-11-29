@@ -1,0 +1,40 @@
+{
+  "name": "indexed-event-ordering",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract IndexedEventOrdering {\n    uint256 private count;\n\n    event One(address indexed who);\n    event Two(address indexed who, uint256 indexed number);\n    event Three(address indexed who, uint256 indexed number, string indexed label);\n    event Dynamic(string indexed text, bytes indexed data);\n    event Plain(uint256 number, string text);\n\n    function emitAll(string calldata text, bytes calldata data, uint256 number) external {\n        count += 1;\n        emit One(msg.sender);\n        emit Two(msg.sender, number);\n        emit Three(msg.sender, number, text);\n        emit Dynamic(text, data);\n        emit Plain(number, text);\n        emit Two(msg.sender, number);\n    }\n\n    function getCount() external view returns (uint256) {\n        return count;\n    }\n}",
+  "contract": "IndexedEventOrdering",
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "emitAll",
+      "args": [
+        "alpha",
+        "0x01020304",
+        7
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "getCount"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

@@ -1,0 +1,39 @@
+{
+  "name": "previous-blockhash-support",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract PreviousBlockhashProbe {\n    bytes32 public savedHash;\n    uint256 public savedHeight;\n\n    function capture() external {\n        uint256 height = block.number;\n        require(height > 0, \"no previous block\");\n        savedHeight = height - 1;\n        savedHash = blockhash(height - 1);\n    }\n\n    function readSaved() external view returns (uint256, bytes32) {\n        return (savedHeight, savedHash);\n    }\n}",
+  "contract": "PreviousBlockhashProbe",
+  "constructor": {
+    "args": []
+  },
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "readSaved"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

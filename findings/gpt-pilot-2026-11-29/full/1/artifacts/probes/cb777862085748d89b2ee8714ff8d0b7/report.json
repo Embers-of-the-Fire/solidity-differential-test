@@ -1,0 +1,109 @@
+{
+  "name": "previous-blockhash-storage-future-height",
+  "contract": "PreviousBlockhashProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-xnei53bx",
+  "timing": {
+    "started_at": "2026-11-29T11:42:24.709+00:00",
+    "started_epoch": 1795952544.7095103,
+    "total_ms": 11.857240999233909,
+    "nodes": {}
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 716,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 4.230839997035218
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": false,
+      "version": "solang version v0.3.5",
+      "errors": [
+        "\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-elppbflt/input.sol:11:23\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m11\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         sampledHash = \u001b[0m\u001b[31mblockhash\u001b[0m(sampledBlock);\n   \u001b[0m\u001b[34m\u2502\u001b[0m                       \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m"
+      ],
+      "warnings": null,
+      "artifacts": null,
+      "elapsed_ms": 7.604820999404183
+    }
+  },
+  "deploy": {},
+  "steps": [],
+  "divergences": [
+    {
+      "kind": "COMPILE_ASYMMETRY",
+      "step": null,
+      "detail": "one compiler rejected the source while the other accepted it",
+      "evm": {
+        "solc_ok": true,
+        "errors": null
+      },
+      "polkadot": {
+        "solang_ok": false,
+        "errors": [
+          "\u001b[0m\u001b[1m\u001b[38;5;9merror\u001b[0m\u001b[1m: unknown function or type 'blockhash'\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-elppbflt/input.sol:11:23\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m11\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         sampledHash = \u001b[0m\u001b[31mblockhash\u001b[0m(sampledBlock);\n   \u001b[0m\u001b[34m\u2502\u001b[0m                       \u001b[0m\u001b[31m^^^^^^^^^\u001b[0m"
+        ]
+      },
+      "point": "compile",
+      "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": "compile",
+    "signature": "COMPILE_ASYMMETRY|compile||solang-rejects"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "high",
+    "rationale": "solc 0.8.33+commit.64118f21.Linux.g++ accepts the source and produces 716 bytes of bytecode. Solang v0.3.5 rejects blockhash(sampledBlock) at input.sol:11:23 with \"unknown function or type 'blockhash'\". This establishes an undocumented compatibility gap for the reference profile. The supplied evidence contains no target documentation establishing a documented limitation, and the diagnostic does not explicitly identify a Polkadot restriction. Deployment and execution did not occur, so the report establishes only the compile asymmetry.",
+    "blame": "Solang v0.3.5 Polkadot compiler, builtin function recognition",
+    "summary": "One compile divergence is a broad reportable candidate with reason undocumented_compatibility_gap. The strict compiler-defect count is zero.",
+    "assessments": [
+      {
+        "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+        "reason": "undocumented_compatibility_gap",
+        "code": "unsupported_target_construct",
+        "note": "Divergence 0, COMPILE_ASYMMETRY|compile||solang-rejects. solc Version: 0.8.33+commit.64118f21.Linux.g++ succeeds. solang version v0.3.5 fails with the complete diagnostic below, with ANSI styling removed.\nerror: unknown function or type 'blockhash'\n   \u250c\u2500 /tmp/solang-elppbflt/input.sol:11:23\n   \u2502\n11 \u2502         sampledHash = blockhash(sampledBlock);\n   \u2502                       ^^^^^^^^^\nThe diagnostic directly attributes rejection to blockhash. The supplied unsupported-target rule requires explicit Polkadot limitation wording, which this diagnostic lacks. No documentation supplies that evidence. The deterministic assessment is null. The deploy object and steps array are empty, leaving future-height digest behavior untested."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 1,
+      "strict_compiler_defects": 0,
+      "unclassified": 0
+    }
+  }
+}

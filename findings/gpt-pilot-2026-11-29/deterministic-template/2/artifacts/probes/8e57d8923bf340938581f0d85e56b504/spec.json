@@ -1,0 +1,46 @@
+{
+  "name": "template-int-semantics-division",
+  "solidity": "// SPDX-License-Identifier: MIT\npragma solidity >=0.8.0;\n\ncontract IntProbe {\n    int256 private last;\n\n    function preview(int256 value) public pure returns (int256) {\n        return value / (2);\n    }\n\n    function record(int256 value) public returns (int256) {\n        last = preview(value);\n        return last;\n    }\n\n    function current() public view returns (int256) {\n        return last;\n    }\n}\n",
+  "contract": "IntProbe",
+  "constructor": {
+    "args": []
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "steps": [
+    {
+      "action": "query",
+      "function": "preview",
+      "args": [
+        -7
+      ],
+      "sender": "deployer",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        256
+      ],
+      "sender": "charlie",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "current",
+      "args": [],
+      "sender": "deployer",
+      "value": 0
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  }
+}

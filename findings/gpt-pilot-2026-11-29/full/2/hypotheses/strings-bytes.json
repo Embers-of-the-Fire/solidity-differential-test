@@ -1,0 +1,20 @@
+{
+  "seed_id": "strings-bytes",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solang v0.3.5 has an internal compiler panic when compiling this ordinary dynamic-data contract, likely involving the combination of dynamic string/bytes storage, bytes.concat, and a tuple return. This is a compiler_semantic_defect candidate with reason code compiler_internal_panic.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "dynamic-string-bytes-boundaries",
+          "verdict": "DIVERGENCE",
+          "note": "solc accepted the contract and produced artifacts, while Solang v0.3.5 panicked at src/emit/instructions.rs:774:54 with Option::unwrap() on a None value before deployment."
+        }
+      ],
+      "next_probe": "Compile the same contract after replacing data = bytes.concat(bytes(value), suffix) with data = suffix while keeping dynamic string/bytes storage and snapshot() tuple returns."
+    }
+  ],
+  "updated_ts": 1795953033.8520124
+}

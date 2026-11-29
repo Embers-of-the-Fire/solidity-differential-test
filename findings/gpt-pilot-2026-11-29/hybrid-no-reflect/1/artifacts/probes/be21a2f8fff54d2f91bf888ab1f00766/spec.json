@@ -1,0 +1,73 @@
+{
+  "name": "revert-reason-panic-variants",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract RevertReasonPanicVariants {\n    uint256 public count;\n\n    function seed() external {\n        count = 7;\n    }\n\n    function requireFail() external {\n        count = 1;\n        require(false, \"req-message\");\n    }\n\n    function assertFail() external {\n        count = 2;\n        assert(false);\n    }\n\n    function overflow() external {\n        count = 3;\n        uint256 value = type(uint256).max;\n        value += 1;\n    }\n\n    function divideByZero(uint256 divisor) external pure returns (uint256) {\n        return 1 / divisor;\n    }\n\n    function outOfBounds() external pure returns (uint256) {\n        uint256[] memory values = new uint256[](1);\n        return values[1];\n    }\n}",
+  "contract": "RevertReasonPanicVariants",
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": false,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "seed",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "requireFail",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "assertFail",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "overflow",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "divideByZero",
+      "args": [
+        0
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "outOfBounds",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "count"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

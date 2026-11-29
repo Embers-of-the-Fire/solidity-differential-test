@@ -1,0 +1,48 @@
+{
+  "name": "template-crypto-builtins-keccak",
+  "solidity": "// SPDX-License-Identifier: MIT\npragma solidity >=0.8.0;\n\ncontract CryptoProbe {\n    bytes32 private last;\n    uint256 private constant SALT = 1;\n\n    function preview(uint256 value, string memory text)\n        public\n        pure\n        returns (bytes32)\n    {\n        return keccak256(abi.encode(value, text, SALT));\n    }\n\n    function record(uint256 value, string memory text) public returns (bytes32) {\n        last = preview(value, text);\n        return last;\n    }\n\n    function current() public view returns (bytes32) {\n        return last;\n    }\n}\n",
+  "contract": "CryptoProbe",
+  "constructor": {
+    "args": []
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "steps": [
+    {
+      "action": "query",
+      "function": "preview",
+      "args": [
+        65535,
+        "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+      ],
+      "sender": "deployer",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        4294967296,
+        ""
+      ],
+      "sender": "deployer",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "current",
+      "args": [],
+      "sender": "deployer",
+      "value": 0
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  }
+}

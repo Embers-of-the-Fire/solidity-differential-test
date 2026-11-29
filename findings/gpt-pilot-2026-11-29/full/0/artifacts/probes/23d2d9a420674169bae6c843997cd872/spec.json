@@ -1,0 +1,61 @@
+{
+  "name": "indexed-bytes-boundaries-duplicate-order",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract IndexedBytesProbe {\n    event Blob(bytes indexed key, bytes payload, uint256 batch);\n\n    uint256 public count;\n    bytes private first;\n    bytes private second;\n\n    function record(bytes calldata a, bytes calldata b) external {\n        first = a;\n        second = b;\n        uint256 batch = count / 3;\n        // Expected event order is A, B, A, including identical duplicates.\n        // Each EVM key topic equals keccak256 of the raw payload bytes.\n        // Interpret target topic encoding before classifying a mismatch.\n        // Representation differences use event_topic_representation.\n        emit Blob(a, a, batch);\n        emit Blob(b, b, batch);\n        emit Blob(a, a, batch);\n        count += 3;\n    }\n\n    function snapshot() external view returns (uint256, bytes memory, bytes memory) {\n        return (count, first, second);\n    }\n}\n",
+  "contract": "IndexedBytesProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        "0x",
+        "0x00"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e",
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "record",
+      "args": [
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f00",
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

@@ -2,8 +2,9 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T09:14:29Z against repository revision `50a3940`.
-Milestone 5 is committed. The working tree was clean before this handoff update.
+Updated at 2026-11-29T10:25:13Z against repository revision `16be4af`.
+Milestone 6 code support is committed. The working tree was clean before this
+handoff update.
 
 ## Current objective
 
@@ -61,12 +62,10 @@ and feedback) is implemented and its focused non-slow agent suite, formatter,
 and linter pass; exact evidence follows. Milestone 1 still needs its concise
 family-level baseline summary. No campaign launched and no upstream contacted.
 
-Next is Milestone 6 (`plans/6-evaluation-and-models.md`). Start by inspecting
-the existing evaluation harness, baseline configurations, budget accounting,
-and review metrics, then implement missing support and validate locally.
-The Milestone 5 test outcomes below are recorded implementation evidence;
-this checkpoint inspected the commit and relevant code but did not rerun tests
-or establish campaign-level efficiency gains.
+Milestone 6 (`plans/6-evaluation-and-models.md`) next needs pilot preparation
+and execution. The Milestone 5 test outcomes below are recorded implementation
+evidence; this checkpoint inspected the Milestone 6 commit and templates but
+did not rerun tests or establish campaign-level efficiency gains.
 Before launching paid pilots, verify actual model endpoint identifiers and
 pricing and obtain the researcher's pilot budget and selected configurations.
 The proposed pilot has two or three repeats; full-matrix repeat count remains

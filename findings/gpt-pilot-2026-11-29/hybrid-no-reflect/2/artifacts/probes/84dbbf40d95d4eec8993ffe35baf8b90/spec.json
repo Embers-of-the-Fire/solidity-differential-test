@@ -1,0 +1,95 @@
+{
+  "name": "dynamic-string-array-boundary-replacement",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract DynamicStringArrayProbe {\n    string[] private texts;\n    bytes private payload;\n    uint256 private revision;\n\n    event Updated(uint256 revision, uint256 items, uint256 byteLength);\n\n    function replace(string[] memory incoming, bytes memory raw) public {\n        delete texts;\n        for (uint256 i = 0; i < incoming.length; i++) {\n            texts.push(incoming[i]);\n        }\n        payload = raw;\n        revision += 1;\n        emit Updated(revision, texts.length, payload.length);\n    }\n\n    function snapshot() public view returns (\n        string[] memory values,\n        bytes memory raw,\n        uint256 version,\n        uint256[] memory byteLengths\n    ) {\n        values = texts;\n        raw = payload;\n        version = revision;\n        byteLengths = new uint256[](texts.length);\n        for (uint256 i = 0; i < texts.length; i++) {\n            byteLengths[i] = bytes(texts[i]).length;\n        }\n    }\n}\n",
+  "contract": "DynamicStringArrayProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "replace",
+      "args": [
+        [
+          "",
+          "0123456789012345678901234567890",
+          "01234567890123456789012345678901",
+          "012345678901234567890123456789012",
+          "\u00e9\u4e2d\ud83d\ude42"
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "replace",
+      "args": [
+        [
+          "\ud83d\ude42\u4e2d\u00e9",
+          "",
+          "e\u0301"
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "replace",
+      "args": [
+        [
+          "",
+          "A\u0000B",
+          "012345678901234567890123456789012",
+          "\u00e9\u4e2d\ud83d\ude42",
+          ""
+        ],
+        "0x000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f20"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    },
+    {
+      "action": "call",
+      "function": "replace",
+      "args": [
+        [],
+        "0x"
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

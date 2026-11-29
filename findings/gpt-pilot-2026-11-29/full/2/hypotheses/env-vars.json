@@ -1,0 +1,20 @@
+{
+  "seed_id": "env-vars",
+  "hypotheses": [
+    {
+      "id": "h1",
+      "statement": "Solang v0.3.5 targeting Polkadot rejects the standard Solidity builtin blockhash at name resolution, even when its argument is a literal and the contract does not use block.number; solc 0.8.33 accepts it.",
+      "status": "open",
+      "confidence": "medium",
+      "evidence": [
+        {
+          "probe": "previous-blockhash-support",
+          "verdict": "DIVERGENCE",
+          "note": "Solc 0.8.33 accepted `blockhash(height - 1)`; Solang v0.3.5 targeting Polkadot rejected it with `unknown function or type 'blockhash'`. Neither deployment nor runtime behavior was observed. Reason: undocumented_compatibility_gap; code: blockhash_unrecognized. Broad reportable candidate, not a strict compiler semantic defect."
+        }
+      ],
+      "next_probe": "Run a compile-only comparison with profile set to reference and the same compiler versions. Compile `pragma solidity >=0.8.0; contract BlockhashProbe { function probe() external view returns (bytes32) { return blockhash(0); } }`. Check whether solc accepts it and Solang again reports `unknown function or type 'blockhash'`."
+    }
+  ],
+  "updated_ts": 1795952776.438901
+}

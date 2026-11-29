@@ -1,0 +1,44 @@
+{
+  "name": "previous-blockhash-storage-genesis-literal",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\ncontract PreviousBlockhashProbe {\n    uint256 public count;\n    uint256 private sampledBlock;\n    bytes32 private sampledHash;\n\n    function capture() public {\n        uint256 currentBlock = block.number;\n        require(currentBlock > 0, \"no previous block\");\n        sampledBlock = 0;\n        sampledHash = blockhash(0);\n        count += 1;\n    }\n\n    function snapshot() public view returns (uint256 captures, uint256 height, bytes32 digest) {\n        return (count, sampledBlock, sampledHash);\n    }\n}\n",
+  "contract": "PreviousBlockhashProbe",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "hypothesis": "Solc accepts blockhash(0) in the parent's capture path, while Solang targeting Polkadot rejects it even when the argument is a literal rather than a storage read.",
+  "interpretation": {
+    "compile_asymmetry": {
+      "reason": "undocumented_compatibility_gap",
+      "target_reason": "unsupported_target_construct",
+      "evidence_required": "Confirm solc succeeds and preserve the complete Solang diagnostic and compiler versions. Attribute rejection to blockhash only if the diagnostic identifies it; use documented_target_limitation only if target documentation confirms the limitation."
+    },
+    "runtime_environment": {
+      "reason": "documented_target_limitation",
+      "target_reason": "environment_value",
+      "evidence_required": "If both compile and capture succeeds, snapshot should report one capture at sampled height zero. Check the digest against each chain's genesis hash and the capture height. On EVM, block zero is eligible only at execution heights 1 through 256. Do not compare genesis hashes across chains or infer a stub solely from a zero digest."
+    }
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "capture",
+      "args": [],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot",
+      "args": []
+    }
+  ],
+  "execution": "on-chain",
+  "meta": {
+    "parent_id": "2a4e1df6f2ed0ec4",
+    "origin": "mutated_llm"
+  }
+}

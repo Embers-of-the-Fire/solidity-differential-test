@@ -1,0 +1,71 @@
+{
+  "name": "packed-hash-padding-boundaries",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract PackedHashBoundaries {\n    uint256 private messageLength;\n    bytes32 private packedKeccak;\n    bytes32 private directKeccak;\n    bytes32 private packedSha;\n    bytes32 private directSha;\n    bool private encodingMatches;\n\n    function exercise(uint256 length) external {\n        require(length >= 4 && length <= 256, \"length\");\n        bytes memory payload = new bytes(length - 4);\n        bytes memory direct = new bytes(length);\n        direct[0] = bytes1(uint8(165));\n        direct[1] = bytes1(uint8(65));\n        direct[2] = bytes1(uint8(0));\n        direct[3] = bytes1(uint8(66));\n        for (uint256 i = 0; i < payload.length; i++) {\n            bytes1 item = bytes1(uint8((i * 37 + 19) % 256));\n            payload[i] = item;\n            direct[i + 4] = item;\n        }\n        bytes memory packed = abi.encodePacked(uint8(165), \"A\\x00B\", payload);\n        encodingMatches = packed.length == direct.length;\n        if (encodingMatches) {\n            for (uint256 i = 0; i < direct.length; i++) {\n                if (packed[i] != direct[i]) encodingMatches = false;\n            }\n        }\n        messageLength = packed.length;\n        packedKeccak = keccak256(packed);\n        directKeccak = keccak256(direct);\n        packedSha = sha256(packed);\n        directSha = sha256(direct);\n    }\n\n    function snapshot() external view returns (\n        uint256 length, bool matches, bytes32 keccakPacked,\n        bytes32 keccakDirect, bytes32 shaPacked, bytes32 shaDirect\n    ) {\n        return (messageLength, encodingMatches, packedKeccak,\n            directKeccak, packedSha, directSha);\n    }\n}\n",
+  "contract": "PackedHashBoundaries",
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "exercise",
+      "args": [
+        55
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "exercise",
+      "args": [
+        56
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "exercise",
+      "args": [
+        135
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    },
+    {
+      "action": "call",
+      "function": "exercise",
+      "args": [
+        136
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

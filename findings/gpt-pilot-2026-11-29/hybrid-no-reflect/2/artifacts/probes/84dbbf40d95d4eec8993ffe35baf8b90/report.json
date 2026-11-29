@@ -1,0 +1,109 @@
+{
+  "name": "dynamic-string-array-boundary-replacement",
+  "contract": "DynamicStringArrayProbe",
+  "tool_versions": {
+    "solc": "Version: 0.8.33+commit.64118f21.Linux.g++",
+    "solang": "solang version v0.3.5",
+    "anvil": "anvil Version: 1.7.1-dev",
+    "substrate-contracts-node": "substrate-contracts-node 0.42.0-f209befc88c"
+  },
+  "oracle_config": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "execution": "on-chain",
+  "profile": "reference",
+  "workdir": "/tmp/oracle-run-yc55ydcy",
+  "timing": {
+    "started_at": "2026-11-29T12:09:12.549+00:00",
+    "started_epoch": 1795954152.5499494,
+    "total_ms": 47.09187299886253,
+    "nodes": {}
+  },
+  "compile": {
+    "solc": {
+      "compiler": "solc",
+      "ok": true,
+      "version": "Version: 0.8.33+commit.64118f21.Linux.g++",
+      "errors": null,
+      "warnings": [
+        "Warning: SPDX license identifier not provided in source file. Before publishing, consider adding a comment containing \"SPDX-License-Identifier: <SPDX-License>\" to each source file. Use \"SPDX-License-Identifier: UNLICENSED\" for non-open-source code. Please see https://spdx.org for more information.\n--> input.sol\n\n"
+      ],
+      "artifacts": {
+        "abi": true,
+        "bytecode_bytes": 3862,
+        "wasm_bytes": 0,
+        "metadata": false
+      },
+      "elapsed_ms": 8.345397000084631
+    },
+    "solang": {
+      "compiler": "solang",
+      "ok": false,
+      "version": "solang version v0.3.5",
+      "errors": [
+        "\u001b[0m\u001b[1m\u001b[38;5;11mwarning\u001b[0m\u001b[1m: conversion truncates uint256 to uint32, as memory size is type uint32 on target Polkadot\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-ayffl0pu/input.sol:29:43\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m29\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         byteLengths = new uint256[](texts.\u001b[0m\u001b[33mlength\u001b[0m);\n   \u001b[0m\u001b[34m\u2502\u001b[0m                                           \u001b[0m\u001b[33m^^^^^^\u001b[0m\n\n\nthread 'main' panicked at src/emit/instructions.rs:774:54:\ncalled `Option::unwrap()` on a `None` value\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+      ],
+      "warnings": null,
+      "artifacts": null,
+      "elapsed_ms": 38.719256001058966
+    }
+  },
+  "deploy": {},
+  "steps": [],
+  "divergences": [
+    {
+      "kind": "COMPILE_ASYMMETRY",
+      "step": null,
+      "detail": "one compiler rejected the source while the other accepted it",
+      "evm": {
+        "solc_ok": true,
+        "errors": null
+      },
+      "polkadot": {
+        "solang_ok": false,
+        "errors": [
+          "\u001b[0m\u001b[1m\u001b[38;5;11mwarning\u001b[0m\u001b[1m: conversion truncates uint256 to uint32, as memory size is type uint32 on target Polkadot\u001b[0m\n   \u001b[0m\u001b[34m\u250c\u2500\u001b[0m /tmp/solang-ayffl0pu/input.sol:29:43\n   \u001b[0m\u001b[34m\u2502\u001b[0m\n\u001b[0m\u001b[34m29\u001b[0m \u001b[0m\u001b[34m\u2502\u001b[0m         byteLengths = new uint256[](texts.\u001b[0m\u001b[33mlength\u001b[0m);\n   \u001b[0m\u001b[34m\u2502\u001b[0m                                           \u001b[0m\u001b[33m^^^^^^\u001b[0m\n\n\nthread 'main' panicked at src/emit/instructions.rs:774:54:\ncalled `Option::unwrap()` on a `None` value\nnote: run with `RUST_BACKTRACE=1` environment variable to display a backtrace"
+        ]
+      },
+      "point": "compile",
+      "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+      "assessment": {
+        "reason": "unclassified"
+      }
+    }
+  ],
+  "earliest_divergence": {
+    "point": "compile",
+    "signature": "COMPILE_ASYMMETRY|compile||solang-rejects"
+  },
+  "verdict": "DIVERGENCE",
+  "candidate_metrics": {
+    "broad_candidates": 0,
+    "strict_compiler_defects": 0,
+    "unclassified": 1
+  },
+  "triage": {
+    "category": "bug_candidate",
+    "confidence": "high",
+    "rationale": "solc 0.8.33 accepted the source and emitted bytecode, while Solang v0.3.5 panicked at src/emit/instructions.rs:774:54 by calling Option::unwrap() on None. The preceding warning about narrowing texts.length from uint256 to uint32 describes a target constraint, but it does not identify an unsupported construct or explain the panic. The evidence establishes a compiler crash, not its root cause.",
+    "blame": "Solang v0.3.5 Polkadot code emission",
+    "summary": "The sole divergence is a compile-time Solang crash. No deployments or steps ran, so runtime behavior was not assessed.",
+    "assessments": [
+      {
+        "signature": "COMPILE_ASYMMETRY|compile||solang-rejects",
+        "reason": "compiler_semantic_defect",
+        "code": "compiler_codegen_panic",
+        "note": "COMPILE_ASYMMETRY|compile||solang-rejects: solc emitted 3862 bytes of bytecode; Solang returned no artifacts after panicking in src/emit/instructions.rs:774:54. The allocation-length warning is not an explicit unsupported-construct diagnostic, and the report does not establish which source construct triggered the panic."
+      }
+    ],
+    "rule_based": false,
+    "candidate_metrics": {
+      "broad_candidates": 1,
+      "strict_compiler_defects": 1,
+      "unclassified": 0
+    }
+  }
+}
