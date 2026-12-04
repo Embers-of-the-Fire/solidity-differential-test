@@ -5,6 +5,7 @@ import random
 
 from agent.corpus import (
     ENERGY_DECAY,
+    ENERGY_DIVERGENT,
     ENERGY_FLOOR,
     ENERGY_INIT,
     Corpus,
@@ -114,10 +115,10 @@ def test_energy_updates_and_floor(tmp_path):
     assert parent is not None
     assert parent["energy"] == ENERGY_INIT
     corpus.record_offspring(parent["id"], "divergent")
-    assert parent["energy"] == ENERGY_INIT + 1.0
+    assert parent["energy"] == ENERGY_INIT + ENERGY_DIVERGENT
     assert parent["offspring"] == {"runs": 1, "divergent": 1, "novel": 0, "invalid": 0}
     corpus.record_offspring(parent["id"], "novel")
-    assert parent["energy"] == ENERGY_INIT + 3.0
+    assert parent["energy"] == ENERGY_INIT + ENERGY_DIVERGENT + 2.0
     for _ in range(50):
         corpus.record_offspring(parent["id"], "invalid")
     assert parent["energy"] == ENERGY_FLOOR
@@ -186,7 +187,7 @@ def test_parent_selection_converges_to_high_yield(tmp_path):
     corpus = Corpus(tmp_path / "corpus.jsonl")
     strong = admit(corpus, spec=spec(name="strong"))
     weak = admit(corpus, spec=spec(name="weak"), report=div_report("K2"))
-    other_seed = admit(corpus, spec=spec(name="other"), seed_id="s2")
+    other_seed = admit(corpus, spec=spec(name="other"), seed_id="s2", origin="seed")
     assert strong is not None and weak is not None and other_seed is not None
     for _ in range(5):
         corpus.record_offspring(strong["id"], "novel")
@@ -215,3 +216,69 @@ def test_save_reload_roundtrip(tmp_path):
     assert e["parent_id"] is None
     assert "meta" not in e["spec"]
     json.loads(path.read_text().strip())  # valid JSONL
+
+
+def test_repeats_lose_energy_and_cross_seed_novelty(tmp_path):
+    corpus = Corpus(tmp_path / "corpus.jsonl")
+    parent = admit(corpus)
+    assert admit(corpus, spec=spec(name="cross-seed"), seed_id="s2") is None
+    for _ in range(12):
+        corpus.record_offspring(parent["id"], "divergent")
+    assert parent["energy"] == ENERGY_FLOOR
+    corpus.record_offspring(parent["id"], "novel")
+    assert parent["energy"] > ENERGY_INIT
+
+
+def test_distinct_assessment_codes_do_not_collapse_on_signature(tmp_path):
+    corpus = Corpus(tmp_path / "corpus.jsonl")
+
+    def assessed(code):
+        report = div_report()
+        report["divergences"][0]["signature"] = "RETURN_MISMATCH|0|f|int≠int"
+        report["triage"] = {
+            "assessments": [
+                {
+                    "signature": "RETURN_MISMATCH|0|f|int≠int",
+                    "reason": "undocumented_compatibility_gap",
+                    "code": code,
+                }
+            ]
+        }
+        return report
+
+    assert admit(corpus, report=assessed("encoding")) is not None
+    assert (
+        admit(corpus, spec=spec(name="diagnostic"), report=assessed("hashing"))
+        is not None
+    )
+    repeated = assessed("encoding")
+    repeated["divergences"].append({"kind": "EVENT_MISMATCH"})
+    assert admit(corpus, spec=spec(name="downstream"), report=repeated) is None
+
+
+def test_legacy_artifacts_and_invalid_seeds_are_never_selected(tmp_path):
+    corpus = Corpus(tmp_path / "corpus.jsonl")
+    for category in ("oracle_artifact", "known_semantic", "invalid_probe", "error"):
+        entry = admit(
+            corpus, spec=spec(name=category), category=category, admit_all=True
+        )
+        del entry["mutation_eligible"]
+    seeded = admit(
+        corpus, spec=spec(name="invalid-seed"), report=ERROR_REPORT, origin="seed"
+    )
+    assert seeded["mutation_eligible"] is False
+    assert corpus.select_parent("s1", random.Random(0)) is None
+    valid = admit(corpus, spec=spec(name="legacy-candidate"))
+    del valid["mutation_eligible"]
+    assert corpus.select_parent("s1", random.Random(0)) == valid
+
+
+def test_reclassified_existing_parent_loses_eligibility(tmp_path):
+    corpus = Corpus(tmp_path / "corpus.jsonl")
+    entry = admit(corpus)
+    assert corpus.select_parent("s1", random.Random(0)) == entry
+    assert admit(corpus, category="oracle_artifact") is None
+    assert entry["mutation_eligible"] is False
+    assert entry["eligibility_reason"] == "oracle_artifact"
+    corpus.save()
+    assert Corpus(corpus.path).select_parent("s1", random.Random(0)) is None

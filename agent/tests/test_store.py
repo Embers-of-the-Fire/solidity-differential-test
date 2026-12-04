@@ -1,3 +1,7 @@
+import json
+
+import pytest
+
 from agent.store import FindingStore, fingerprint
 
 
@@ -182,3 +186,34 @@ def test_finding_links_to_first_witness_probe(tmp_path):
     )
     assert fid is not None
     assert store.get_finding(fid)["origin_probe_id"] == probe_id
+
+
+@pytest.mark.parametrize("verdict", ["PASS", "ERROR", "INVALID", "DIVERGENCE"])
+def test_every_probe_keeps_original_report_and_spec(tmp_path, verdict):
+    store = FindingStore(tmp_path)
+    report = {**div_report(), "verdict": verdict, "diagnostic": "original"}
+    store.record_probe(spec=spec(), report=report, seed_id="s", category="error")
+    probe = store.probes()[0]
+    assert json.loads((tmp_path / probe["spec_path"]).read_text()) == spec()
+    assert json.loads((tmp_path / probe["report_path"]).read_text()) == report
+
+
+def test_feedback_reuse_requires_same_inputs_versions_and_evidence(tmp_path):
+    store = FindingStore(tmp_path)
+    report = {**div_report(), "triage": TRIAGE, "timing": {"total_ms": 1}}
+    store.record_probe(
+        spec=spec(), report=report, seed_id="s", category="bug_candidate"
+    )
+    assert store.matching_assessment(spec(name="renamed"), report)
+    assert store.matching_assessment(spec(), {**report, "timing": {"total_ms": 2}})
+    assert (
+        store.matching_assessment(spec(source="contract c { uint x; }"), report) is None
+    )
+    assert (
+        store.matching_assessment(spec(), {**report, "tool_versions": {"solc": "new"}})
+        is None
+    )
+    assert store.matching_assessment(spec(), {**report, "diagnostics": "new"}) is None
+    changed = div_report()
+    changed["divergences"][0]["polkadot"] = "changed observation"
+    assert store.matching_assessment(spec(), changed) is None

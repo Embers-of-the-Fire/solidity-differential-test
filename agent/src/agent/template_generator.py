@@ -106,7 +106,7 @@ def _spec(
 def _contract_structure(rng: random.Random) -> dict[str, Any]:
     initial = rng.choice(_SMALL_UINTS)
     argument = rng.choice(_SMALL_UINTS)
-    replacement = rng.choice(_SMALL_UINTS)
+    replacement = rng.choice(tuple(value for value in _SMALL_UINTS if value != initial))
     multiplier = rng.choice((1, 2, 3, 5))
     increment = rng.choice((0, 1, 3, 7))
     source = f"""contract StructureBase {{
@@ -351,8 +351,14 @@ def _int_semantics(rng: random.Random) -> dict[str, Any]:
 def _revert_reasons(rng: random.Random) -> dict[str, Any]:
     mode = rng.choice(("require", "revert", "assert"))
     forbidden = rng.choice((0, 1, 2, 255, 256))
-    allowed = rng.choice(tuple(v for v in _UINT_BOUNDARIES if v != forbidden))
     divisor = rng.choice((1, 2, 3, 7))
+    allowed = rng.choice(
+        tuple(
+            v
+            for v in _UINT_BOUNDARIES
+            if v >= divisor and v // divisor != forbidden // divisor
+        )
+    )
     if mode == "require":
         guard = f'require(value != {forbidden}, "boundary rejected");'
     elif mode == "revert":
@@ -367,8 +373,8 @@ def _revert_reasons(rng: random.Random) -> dict[str, Any]:
     uint256 private accepted;
 
     function check(uint256 value) public returns (uint256) {{
-        {guard}
         accepted = value / {divisor};
+        {guard}
         return accepted;
     }}
 
@@ -377,8 +383,9 @@ def _revert_reasons(rng: random.Random) -> dict[str, Any]:
     }}
 }}"""
     steps = [
-        _step("call", "check", [forbidden], sender=rng.choice(_SENDERS)),
         _step("call", "check", [allowed], sender=rng.choice(_SENDERS)),
+        _step("query", "current"),
+        _step("call", "check", [forbidden], sender=rng.choice(_SENDERS)),
         _step("query", "current"),
     ]
     return _spec("revert_reasons", mode, "RevertProbe", source, steps)

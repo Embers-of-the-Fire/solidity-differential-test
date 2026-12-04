@@ -36,8 +36,8 @@ $hypotheses
 
 - literal -> boundary value: replace an integer literal with 2**k-1, 2**k,
   2**k+1, 0, 1, or a sign edge (-1, -2**(k-1)) matching its width
-- integer width/sign change: uint8 <-> uint16 <-> uint256 <-> int8 ... int256
-- operator substitution: + <-> -, * <-> /, << <-> >>, < <-> <=, == <-> !=
+- integer width/sign change: `uint8 <-> uint16 <-> uint256 <-> int8 ... int256`
+- operator substitution: `+ <-> -`, `* <-> /`, `<< <-> >>`, `< <-> <=`, `== <-> !=`
 - storage layout perturbation: reorder fields, or add a small field, to
   change slot packing
 - wrap/unwrap a statement in `unchecked { }`
@@ -50,7 +50,9 @@ $hypotheses
 
 Reply with ONE JSON object and nothing else:
 
+```text
 {"mutants": [<spec>, <spec>, ...]}
+```
 
 - Exactly $n specs, each a COMPLETE spec (same schema as the parent).
 - Give each mutant a distinct "name" derived from the parent's name.
@@ -58,17 +60,25 @@ Reply with ONE JSON object and nothing else:
 
 # Hard constraints (violations are discarded, wasting the mutant)
 
-- Exactly ONE contract per spec. Inline source only (no imports).
+- Select ONE concrete deployment target in "contract". Inline source only.
+  Base contracts, interfaces, and internal library helpers may share the source.
 - "action" is "call" (state-changing) or "query" (read-only).
 - Steps are dispatched by FUNCTION NAME + JSON args only. No raw calldata.
+- Overloads must have distinct argument counts. Call public/external entry
+  points or public getters on the selected target, including inherited ones.
 - Senders: only "deployer", "alice", "bob", "charlie".
 - Addresses in args: use "$$deployer", "$$alice", "$$bob", "$$charlie", "$$contract".
 - Args must be JSON scalars, hex strings for bytesN/bytes ("0x..."), or arrays.
   NO structs/tuples as args.
-- value: integer, keep it small (<= 10**15).
+- value: integer, at most `10**15`.
 - Max 8 steps. Keep contracts small (< 60 lines). Every step's function must
   exist in the contract.
 - Solidity pragma: use "pragma solidity >=0.8.0;".
 - Both compilers must accept the source UNLESS the asymmetry itself is the probe.
+- Preserve the state dependency under investigation. Use committed calls for
+  setup and mutation, followed by getter readback. Include a successful setup
+  control before testing rollback or a dependent branch.
+- In a source comment, state the semantic question, expected solc/EVM result,
+  and which changed observable distinguishes this mutant from prior evidence.
 
 Reply with ONLY the JSON object.

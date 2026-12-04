@@ -143,8 +143,8 @@ def test_probe_records_carry_cumulative_counters(tmp_path):
     probes = loop.store.probes()
     assert len(probes) == 2
     assert [p["oracle_runs_total"] for p in probes] == [1, 2]
-    # recorded after generate (PASS skips the triage call), before reflect
-    assert [p["llm_calls_total"] for p in probes] == [1, 3]
+    # Probe evidence includes completed feedback calls as well as generation.
+    assert [p["llm_calls_total"] for p in probes] == [2, 4]
 
 
 def test_hunt_summary_reports_new_stop_reason(tmp_path):

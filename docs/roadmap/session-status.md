@@ -2,6 +2,178 @@
 
 ## Last checkpoint
 
+Implementation checkpoint 2026-12-04 against `9bf1963`. The user requested
+implementation of `plans/5-corpus-and-feedback.md`. Milestone 5's narrowed
+tool-quality scope is complete. Milestone 6 retains empirical validation and
+review of representative reproducible findings.
+
+### Implemented behavior
+
+- Generation and mutation now support helper contracts/interfaces/internal
+  libraries with one concrete deployment target and distinct-arity dispatch.
+  Seed corrections remove internal try/catch and missing-function fallback
+  suggestions, use legal cast chains, and require logical storage readback.
+  Argument containers must be arrays, and reference preflight checks public
+  mapping/array getter arity.
+- Prompts request a semantic question, expected EVM behavior, and a
+  discriminating observable in source comments. Stateful guidance covers
+  setup, mutation, inherited dispatch, and rollback readback. Inheritance
+  templates now change the initial value. Revert templates establish nonzero
+  state, attempt a different write before reverting, and read the state again.
+- Every probe retains its original full spec and report, including agreement
+  and execution errors. Existing original-probe links, versions, minimized
+  specs/reports, and minimality evidence remain available for replay.
+  Invalid seed entries and historical artifact/error entries cannot become
+  normal parents. New disqualifying evidence disables an existing parent.
+- Repeated divergences contribute −0.1 parent energy, matching the existing
+  invalid/duplicate decrement. Novel classes retain +2, floor 0.1 and
+  per-round decay 0.95. Earliest signature and assessment reason/code form a
+  campaign-wide novelty pair. Downstream kind combinations no longer supply
+  an independent admission path. Seed scheduling counts exact repeated
+  evidence alongside probe counts and existing terminal-hypothesis weighting.
+- Reference triage reuses a successful assessment only when executable input,
+  versions, diagnostics, and full report evidence match apart from names and
+  timing. Changed evidence receives fresh review. Reviewed repeats with no
+  open hypothesis skip reflection. Agreeing generated and mutated controls can
+  resolve open hypotheses, and failed feedback remains retryable. Sibling
+  processing archives each assessment before the next sibling's lookup.
+- New probe fields `feedback_key`, `feedback`, and `corpus_decision` retain
+  assessment-reuse references, reflection decisions, corpus identity and
+  eligibility, offspring classification, and parent energy changes. Generated
+  probe usage includes feedback. Mutation probes retain feedback usage deltas
+  and cumulative counters, and round summaries retain total usage. Seed stats
+  add `repeated_evidence`. These fields support Milestone 6 accounting.
+- Generation memory includes assessment codes/notes and archive/disposition
+  references. Notebook rendering includes recent evidence and unresolved
+  next-probe instructions.
+
+### Evidence and limitations
+
+The selective historical review in
+`sessions/pilot-probe-review-2026-12-04.md` supplies the motivating examples.
+This implementation also inspected the original specs/reports for full/0
+probes `bf8a35b9f1504165a3fba7a1760dbe75`,
+`3e95a8682412418980fede9f978b093f`,
+`739cd7f9902e4e08b83d3c4f72965669`, and
+`617a58af202646869d78dccda68b1626`, their crypto notebook, and minimized
+finding `b78e8fd3eb0a3505`. Paths resolve under
+`findings/gpt-pilot-2026-11-29/full/0/`.
+
+The initial finding and p0 repeat the digest discrepancy, with p0 adding
+input/repeat confirmation. The minimized finding preserves a single event
+discrepancy while its original probe retains getter corroboration.
+The preimage follow-up exposes new byte-level evidence despite sharing the
+earliest event signature. The uint16 probe changes packed-encoding behavior
+and leaves an additional preimage question in its historical notebook.
+The existing December 4 control review subsequently localizes the tested
+uint16 behavior to documented target encoding. These cases motivate preserving
+changed diagnostic evidence and using signatures only as grouping hints.
+
+Novelty pairs remain heuristics. Distinct mechanisms can share a signature
+and assessment code, and equivalent mechanisms can receive different codes.
+The tests preserve distinctions when either component changes. Automatic
+grouping does not establish reviewed root causes. Exact feedback reuse retains
+volatile report evidence, including transaction and block data, so semantically
+equivalent fresh executions can still receive review. Open hypotheses retain
+feedback even for matching evidence. Scheduling constants have deterministic
+regression coverage, and campaign-level usefulness remains unmeasured.
+Historical probes without archived agreement/error reports cannot acquire
+missing evidence retroactively.
+
+The 12 new on-chain controls passed. Eight cover storage-reference updates,
+array update/pop, inherited shared-state dispatch, and rollback under both
+reference and legacy profiles. Four exercise the changed deterministic
+inheritance and require/revert/assert templates. Each asserts committed-call
+status and concrete getter results on both chains. The full agent suite also
+runs the existing legacy smoke and reference reduction/replay controls.
+Runtime checks for the changed scope are complete.
+
+### Verification
+
+The following commands ran from the repository root.
+
+```sh
+uv run --package solidity-diff-agent pytest agent/tests/ -m 'not slow' -q -rs
+nix develop --command uv run --package solidity-diff-agent \
+  pytest agent/tests/ -q -rs
+nix develop --command uv run --package solidity-diff-oracle \
+  pytest oracle/tests/ -q -rs
+uvx ruff format agent/src agent/tests
+uvx ruff format --check agent/src agent/tests
+uvx ruff check oracle/src oracle/tests agent/src agent/tests
+git diff --check
+```
+
+- Non-slow agent checks yielded **293 passed, 1 skipped, 18 deselected**.
+
+- Full agent checks yielded **311 passed, 1 skipped**.
+
+- Full oracle checks yielded **79 passed**.
+
+- The skip is `agent/tests/test_seeds_derived.py:27`, an empty parameter set.
+  The deselected tests are the 18 slow on-chain cases.
+
+- Ruff formatting reported **66 files already formatted**. Lint and whitespace
+  checks passed. All 10 seed JSON files parsed and matched two-space formatting
+  with Unicode preserved.
+
+- mdformat formatting and checks passed for the two roadmap files, agent
+  README, and both changed prompt templates. YAML front matter was retained
+  while formatting Markdown bodies. The command was
+  `nix-shell -p mdformat --run 'python3 /tmp/opencode/m5-format-markdown.py'`.
+  The temporary script invokes `mdformat --number` and `mdformat --check --number`
+  on each body.
+
+- Markdown lint passed with zero issues for both roadmap files under defaults.
+  The README and prompt templates passed with scoped exclusions for MD013
+  line lengths, MD041 first-line headings, and MD060 table-column style.
+  These accommodate existing long code/tables and direct instruction templates.
+  The exact commands were as follows.
+
+  ```sh
+  nix-shell -p markdownlint-cli2 --run \
+    'markdownlint-cli2 \
+      docs/roadmap/plans/5-corpus-and-feedback.md \
+      docs/roadmap/session-status.md'
+  nix-shell -p markdownlint-cli2 --run \
+    'markdownlint-cli2 --config /tmp/opencode/m5-markdownlint.json \
+      agent/README.md \
+      agent/src/agent/prompts/generate.md \
+      agent/src/agent/prompts/mutate.md'
+  ```
+
+- Initial focused regressions yielded 109 passed and three failures involving
+  pass classification, cross-seed unsigned fallback, and notebook fixture
+  persistence. Those failures were fixed. An intermediate full agent run
+  yielded 298 passed, one skipped, and one failure in the old pre-reflection
+  counter expectation. That regression now verifies post-feedback counters.
+  Initial Ruff lint found an extra blank line in the new control imports,
+  which was corrected. Initial default Markdown lint reported 32 issues across
+  four files. Prompt code examples were fenced to preserve their syntax during
+  formatting, long roadmap commands were wrapped, and README/template lint
+  received the scoped exclusions above. The initial JSON-format comparison
+  expected ASCII escapes and failed on existing Unicode seed text. The final
+  check preserves Unicode and passes.
+
+- Pytest emitted the existing `websockets.legacy` deprecation warning. Nix
+  warned about the dirty working tree. Concurrent initial devshell evaluations
+  reported an ignored SQLite evaluation-cache busy error, then both entered
+  the shell and executed their suites.
+
+- Verified versions are UV 0.12.5, Ruff 0.17.6, pytest 9.1.1,
+  eth-utils 5.3.1, web3 7.16.0, substrate-interface 1.8.1,
+  solc 0.8.33+commit.64118f21.Linux.g++, Solang 0.3.5,
+  anvil 1.7.1-dev, and substrate-contracts-node 0.42.0-f209befc88c.
+  Temporary Markdown tooling uses Nix-provided mdformat 1.0.0 and
+  markdownlint-cli2 0.24.2 with markdownlint 0.42.2.
+
+The next implementation-dependent work is Milestone 6's oracle validation and
+representative reviewed findings. The roadmap's related-work review remains
+pending. This checkpoint records implementation and regression evidence.
+Search-effectiveness claims await empirical evaluation.
+
+## Historical alignment checkpoint
+
 Roadmap alignment checkpoint 2026-12-04T07:15Z against `721b755`. The
 researcher confirmed the primary direction is cross-testing Solc and Solang in
 the current EVM/Polkadot case study. The roadmap no longer requires search

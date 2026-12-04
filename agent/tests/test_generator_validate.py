@@ -1,4 +1,7 @@
-from agent.generator import validate_spec_dict
+import pytest
+
+from agent.generator import build_generation_prompt, validate_spec_dict
+from agent.seeds import load_seeds
 
 VALID_SOURCE = """// SPDX-License-Identifier: MIT
 pragma solidity >=0.8.0;
@@ -87,3 +90,44 @@ def test_label_args_and_value_ok():
     spec["steps"][0]["args"] = ["$alice", ["$bob", 3], "0xdeadbeef"]
     spec["steps"][0]["value"] = 10**15
     assert validate_spec_dict(spec) == []
+
+
+@pytest.mark.parametrize("args", [None, 1, "0x12", {"x": 1}])
+def test_argument_containers_must_be_arrays(args):
+    spec = valid_spec()
+    spec["steps"][0]["args"] = args
+    assert any("args" in p for p in validate_spec_dict(spec))
+    spec = valid_spec()
+    spec["constructor"]["args"] = args
+    assert any("constructor.args" in p for p in validate_spec_dict(spec))
+
+
+def test_generation_prompt_retains_diagnostic_evidence_and_supported_dispatch():
+    seed = next(s for s in load_seeds() if s.id == "contract-structure")
+    _, prompt = build_generation_prompt(
+        seed,
+        [
+            {
+                "name": "previous",
+                "probe_id": "p1",
+                "report_path": "artifacts/p1/report.json",
+                "triage": {
+                    "assessments": [
+                        {
+                            "reason": "undocumented_compatibility_gap",
+                            "code": "abi_encode_target_encoding",
+                            "note": "preimages were unavailable",
+                        }
+                    ]
+                },
+                "corpus_decision": {"disposition": "known_finding"},
+            }
+        ],
+    )
+    assert "Select ONE concrete deployment target" in prompt
+    assert "distinct argument counts" in prompt
+    assert "Exactly ONE contract per spec" not in prompt
+    assert "abi_encode_target_encoding" in prompt
+    assert "preimages were unavailable" in prompt
+    assert "artifacts/p1/report.json" in prompt
+    assert "known_finding" in prompt

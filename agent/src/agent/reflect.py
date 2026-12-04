@@ -66,6 +66,8 @@ def reflect_notebook(
         )
     except LLMError as e:
         log(f"[reflect] skipped: {e}")
+        if report.get("feedback") is not None:
+            report["feedback"]["reflection"] = "failed"
         return notebook
     notebook, rejected = apply_ops(notebook, out["ops"])
     if rejected:

@@ -3,10 +3,10 @@
   "title": "Inheritance, overloads and dispatch",
   "why": "Function overloading (spec disambiguates by arg count), inheritance linearization, virtual/override and library calls exercise solang's own dispatcher and mangling scheme rather than solc's.",
   "hints": [
-    "Two overloads f(uint8) and f(uint256) — arg-count disambiguation in the spec.",
-    "Inherited state variables and overridden functions.",
-    "Internal library functions and using-for.",
-    "Interfaces and abstract contracts.",
-    "Multiple constructors (solang requires named constructors; solc 0.8 allows only one — asymmetry expected)."
+    "Use distinct-arity overloads such as f() and f(uint256); same-arity overloads cannot be selected reliably by the oracle.",
+    "Select one concrete derived contract. Exercise inherited shared state and overridden functions before and after a committed update, with getter readback.",
+    "Internal library functions and using-for may be declared in the same source and reached through public wrappers; avoid linked external libraries.",
+    "Interfaces and abstract base contracts may accompany the concrete selected target; deploy only that concrete target.",
+    "Use one standard Solidity constructor per contract and provide the selected target's arguments, including any required base initialization."
   ]
 }

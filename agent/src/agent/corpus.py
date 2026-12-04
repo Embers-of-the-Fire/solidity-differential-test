@@ -10,12 +10,12 @@ Entry schema:
 
     id          sha1 of the canonical spec json (without "meta"), 16 hex
     ts          admission time
-    seed        seed id (corpus is partitioned per seed; no cross-seed sharing)
+    seed        seed id (parent selection is partitioned per seed)
     parent_id   corpus id of the parent, or null when generated from scratch
     origin      generated | mutated_llm | mutated_prog | seed
     spec        the spec dict (without "meta")
     outcome     {verdict, kinds, category} of the run that admitted it
-    admitted_by divergence | novel_kinds | seed | unfiltered
+    admitted_by divergence | seed | unfiltered
     energy      selection weight (see constants below)
     offspring   {runs, divergent, novel, invalid}
 """
@@ -32,7 +32,7 @@ from typing import Any
 from .executor import divergence_kinds, earliest_signature
 
 ENERGY_INIT = 1.0
-ENERGY_DIVERGENT = 1.0
+ENERGY_DIVERGENT = -0.1
 ENERGY_NOVEL = 2.0
 ENERGY_INVALID = -0.1
 ENERGY_FLOOR = 0.1
@@ -70,13 +70,6 @@ class Corpus:
                 return e
         return None
 
-    def _kind_combos(self, seed_id: str) -> set[tuple[str, ...]]:
-        return {
-            tuple(e["outcome"]["kinds"])
-            for e in self._entries
-            if e["seed"] == seed_id and e["outcome"]["kinds"]
-        }
-
     @staticmethod
     def _semantic_class(category: str, report: dict[str, Any]) -> str:
         assessments = report.get("triage", {}).get("assessments", [])
@@ -89,21 +82,17 @@ class Corpus:
             None,
         )
         if earliest and earliest.get("reason"):
-            return earliest["reason"]
+            return f"{earliest['reason']}:{earliest.get('code', 'unspecified')}"
         kinds = ",".join(sorted(divergence_kinds(report)))
         return f"{category}:{kinds}" if kinds else category
 
-    def _novel_class(self, seed_id: str, report: dict[str, Any], category: str) -> bool:
+    def _novel_class(self, report: dict[str, Any], category: str) -> bool:
         signature = earliest_signature(report)
         semantic_class = self._semantic_class(category, report)
         for entry in self._entries:
-            if entry["seed"] != seed_id:
-                continue
             prior = entry.get("earliest_signature")
             prior_class = entry.get("semantic_class", entry["outcome"].get("category"))
-            if signature is not None and signature == prior:
-                return False
-            if semantic_class == prior_class:
+            if (signature, semantic_class) == (prior, prior_class):
                 return False
         return True
 
@@ -121,16 +110,27 @@ class Corpus:
         known_finding: bool,
         admit_all: bool = False,
     ) -> dict[str, Any] | None:
-        """Admit an executed spec per the v1 outcome-based rule.
+        """Admit unseen candidate classes across seed partitions.
 
         Returns the new entry, or None when the spec is not admitted
-        (PASS runs, known findings, already-seen kind combos, duplicates).
+        (PASS runs, known findings, already-seen classes, duplicates).
         With admit_all=True every unseen executed spec is admitted as
         "unfiltered" (the evaluation harness's random-restart control).
         """
         entry_id = spec_id(spec)
-        if self._by_id(entry_id) is not None:
-            return None  # content-derived id: re-admission is a no-op
+        existing = self._by_id(entry_id)
+        if existing is not None:
+            if (
+                report.get("verdict") in ("INVALID", "ERROR")
+                or category
+                in ("known_semantic", "oracle_artifact", "invalid_probe", "error")
+                or known_finding
+            ):
+                existing["mutation_eligible"] = False
+                existing["eligibility_reason"] = (
+                    "known_finding" if known_finding else category
+                )
+            return None
         kinds = sorted(divergence_kinds(report))
         signature = earliest_signature(report)
         semantic_class = self._semantic_class(category, report)
@@ -144,14 +144,8 @@ class Corpus:
             admitted_by = "unfiltered"
         elif origin == "seed":
             admitted_by = "seed"
-        elif mutation_eligible and self._novel_class(seed_id, report, category):
+        elif mutation_eligible and self._novel_class(report, category):
             admitted_by = "divergence"
-        elif (
-            mutation_eligible
-            and kinds
-            and tuple(kinds) not in self._kind_combos(seed_id)
-        ):
-            admitted_by = "novel_kinds"
         if admitted_by is None:
             return None
         entry = {
@@ -167,7 +161,13 @@ class Corpus:
                 "category": category,
             },
             "admitted_by": admitted_by,
-            "mutation_eligible": mutation_eligible or origin == "seed",
+            "mutation_eligible": mutation_eligible
+            or (
+                origin == "seed"
+                and report.get("verdict") == "PASS"
+                and category in ("pass", "bug_candidate")
+            ),
+            "eligibility_reason": "known_finding" if known_finding else category,
             "earliest_signature": signature,
             "semantic_class": semantic_class,
             "energy": ENERGY_INIT,
@@ -193,9 +193,13 @@ class Corpus:
             return "invalid"
         if not parent.get("mutation_eligible", True):
             return "ineligible"
+        if report.get("verdict") == "PASS":
+            return "pass"
+        if category != "bug_candidate":
+            return "ineligible"
         kinds = sorted(divergence_kinds(report))
         if kinds:
-            if self._novel_class(parent["seed"], report, category):
+            if self._novel_class(report, category):
                 return "novel"
             return "divergent"
         return "pass"
@@ -224,7 +228,14 @@ class Corpus:
 
     def select_parent(self, seed_id: str, rng: random.Random) -> dict[str, Any] | None:
         """Fitness-proportional (roulette) selection within one seed."""
-        entries = [e for e in self.entries(seed_id) if e.get("mutation_eligible", True)]
+        entries = [
+            e
+            for e in self.entries(seed_id)
+            if e.get("mutation_eligible", True)
+            and e["outcome"].get("verdict") not in ("INVALID", "ERROR")
+            and e["outcome"].get("category")
+            not in ("known_semantic", "oracle_artifact", "invalid_probe", "error")
+        ]
         if not entries:
             return None
         return rng.choices(entries, weights=[e["energy"] for e in entries], k=1)[0]

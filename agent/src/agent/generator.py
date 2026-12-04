@@ -60,7 +60,11 @@ def validate_spec_dict(d: dict[str, Any]) -> list[str]:
         problems.append(f"'contract' name {contract!r} not declared in the source")
 
     ctor = d.get("constructor", {})
-    if not isinstance(ctor, dict) or not _args_ok(ctor.get("args", [])):
+    if (
+        not isinstance(ctor, dict)
+        or not isinstance(ctor.get("args", []), list)
+        or not _args_ok(ctor.get("args", []))
+    ):
         problems.append("'constructor.args' must be JSON scalars/arrays (no objects)")
 
     steps = d.get("steps")
@@ -82,7 +86,9 @@ def validate_spec_dict(d: dict[str, Any]) -> list[str]:
                 problems.append(f"step {i}: function {fn!r} not declared in source")
             if s.get("sender", "deployer") not in SENDERS:
                 problems.append(f"step {i}: sender must be one of {sorted(SENDERS)}")
-            if not _args_ok(s.get("args", [])):
+            if not isinstance(s.get("args", []), list) or not _args_ok(
+                s.get("args", [])
+            ):
                 problems.append(
                     f"step {i}: args must be JSON scalars/arrays (no objects)"
                 )
@@ -108,6 +114,17 @@ def _memory_digest(recent: list[dict[str, Any]]) -> str:
         lines.append(
             f"- {p.get('name')} [{p.get('seed')}] -> {p.get('verdict')}/{p.get('category')} ({kinds})"
         )
+        lines.append(
+            f"  evidence: {p.get('probe_id', 'legacy')} {p.get('report_path', '')}"
+        )
+        for assessment in p.get("triage", {}).get("assessments", []):
+            lines.append(
+                f"  {assessment.get('reason')}/{assessment.get('code')}: {assessment.get('note', '')}"
+            )
+        if p.get("feedback"):
+            lines.append(f"  feedback: {p['feedback']}")
+        if p.get("corpus_decision"):
+            lines.append(f"  corpus disposition: {p['corpus_decision']}")
     return "\n".join(lines)
 
 

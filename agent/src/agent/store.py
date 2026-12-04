@@ -42,6 +42,25 @@ def fingerprint(signatures: set[str]) -> str:
     return h.hexdigest()[:16]
 
 
+def feedback_key(spec: dict[str, Any], report: dict[str, Any]) -> str:
+    """Match executable inputs and full evidence, ignoring names and timing."""
+
+    def without_timing(value: Any) -> Any:
+        if isinstance(value, dict):
+            return {k: without_timing(v) for k, v in value.items() if k != "timing"}
+        if isinstance(value, list):
+            return [without_timing(v) for v in value]
+        return value
+
+    payload = {
+        "spec": {k: v for k, v in spec.items() if k not in ("name", "meta")},
+        "report": without_timing(
+            {k: v for k, v in report.items() if k not in ("name", "triage", "feedback")}
+        ),
+    }
+    return hashlib.sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest()
+
+
 class FindingStore:
     def __init__(self, root: str | Path):
         self.root = Path(root)
@@ -68,13 +87,9 @@ class FindingStore:
         llm_tokens_total: int | None = None,
         parent_id: str | None = None,
         origin: str = "generated",
+        corpus_decision: dict[str, Any] | None = None,
     ) -> str:
-        """Record one probe and retain full evidence for every divergence.
-
-        The returned ID links later minimized findings to the first-witness
-        execution. Legacy non-divergent probes remain compact: their specs and
-        reports are not written to disk.
-        """
+        """Archive every probe and link minimized findings to original evidence."""
         probe_id = uuid.uuid4().hex
         record = {
             "probe_id": probe_id,
@@ -92,20 +107,22 @@ class FindingStore:
             "oracle_runs_total": oracle_runs_total,
             "llm_calls_total": llm_calls_total,
             "llm_tokens_total": llm_tokens_total,
+            "feedback_key": feedback_key(spec, report),
+            "feedback": report.get("feedback"),
+            "corpus_decision": corpus_decision,
         }
         if report.get("triage"):
             record["triage"] = report["triage"]
         if report.get("verdict") == "INVALID":
             record["reason"] = report.get("reason", "invalid_or_unexercisable_probe")
-        if report.get("verdict") in ("DIVERGENCE", "INVALID"):
-            artifact_dir = self.root / "artifacts" / "probes" / probe_id
-            artifact_dir.mkdir(parents=True, exist_ok=True)
-            spec_path = artifact_dir / "spec.json"
-            report_path = artifact_dir / "report.json"
-            spec_path.write_text(json.dumps(spec, indent=2) + "\n")
-            report_path.write_text(json.dumps(report, indent=2) + "\n")
-            record["spec_path"] = str(spec_path.relative_to(self.root))
-            record["report_path"] = str(report_path.relative_to(self.root))
+        artifact_dir = self.root / "artifacts" / "probes" / probe_id
+        artifact_dir.mkdir(parents=True, exist_ok=True)
+        spec_path = artifact_dir / "spec.json"
+        report_path = artifact_dir / "report.json"
+        spec_path.write_text(json.dumps(spec, indent=2) + "\n")
+        report_path.write_text(json.dumps(report, indent=2) + "\n")
+        record["spec_path"] = str(spec_path.relative_to(self.root))
+        record["report_path"] = str(report_path.relative_to(self.root))
         self._append(self._probes, record)
         return probe_id
 
@@ -123,6 +140,22 @@ class FindingStore:
             for line in self._probes.read_text().strip().splitlines()
             if line.strip()
         ]
+
+    def matching_assessment(
+        self, spec: dict[str, Any], report: dict[str, Any]
+    ) -> dict[str, Any] | None:
+        """Reuse only an exact evidence match with a successful assessment."""
+        key = feedback_key(spec, report)
+        return next(
+            (
+                p
+                for p in reversed(self.probes())
+                if p.get("feedback_key") == key
+                and p.get("triage")
+                and not p["triage"].get("triage_failed")
+            ),
+            None,
+        )
 
     # --- usage / cost -------------------------------------------------------
 
@@ -218,11 +251,14 @@ class FindingStore:
             return {}
         return json.loads(self._seeds_state.read_text())
 
-    def note_seed_result(self, seed_id: str, kinds: set[str]) -> None:
+    def note_seed_result(
+        self, seed_id: str, kinds: set[str], *, repeated: bool = False
+    ) -> None:
         stats = self.seed_stats()
         entry = stats.setdefault(seed_id, {"probes": 0, "kinds_found": []})
         entry["probes"] += 1
         entry["kinds_found"] = sorted(set(entry["kinds_found"]) | kinds)
+        entry["repeated_evidence"] = entry.get("repeated_evidence", 0) + int(repeated)
         self._seeds_state.write_text(json.dumps(stats, indent=2))
 
     # --- helpers ------------------------------------------------------------

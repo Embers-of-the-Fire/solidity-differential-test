@@ -1,7 +1,7 @@
 ---
 milestone: 5
 topic: corpus-and-feedback
-status: partial
+status: complete
 depends_on:
   - 4-triage-and-preflight
 expected_content:
@@ -233,6 +233,51 @@ Run affected on-chain controls through the flake devshell, including existing
 legacy replay controls when their paths are affected. Run Ruff formatting and
 lint checks and `git diff --check`. Record failed checks, skips, exact tool
 versions, and pending runtime checks in `../session-status.md`.
+
+## Implementation checkpoint (2026-12-04)
+
+The narrowed implementation scope is complete. Empirical search quality remains
+unmeasured. Exact commands, outcomes, tool versions, and limitations are recorded
+in `../session-status.md` under the 2026-12-04 implementation checkpoint.
+
+- Generation and mutation allow helper declarations around one concrete target,
+  require callable name/arity entry points, and request semantic questions,
+  expected EVM observations, setup controls, and state readback. Seed repairs
+  cover overloads, inheritance, internal try/catch, legal casts, inaccessible
+  fallback entry points, and logical storage observations.
+- Getter preflight checks mapping/array index arity. Argument containers must be
+  JSON arrays. Inheritance and rollback templates exercise an actual state
+  change, with successful setup and explicit readback.
+- Every outcome retains its original spec and full report. Invalid seeds and
+  historical artifact/error entries lose selection eligibility. Reclassification
+  also disables an existing parent. Original and minimized witness provenance
+  continues through the existing finding and probe links.
+- Repeated divergences decrease parent energy by 0.1. Novel classes retain the
+  existing +2 contribution. Novelty uses earliest signature paired with
+  assessment reason/code across seeds, and the downstream kind-combination
+  fallback has been removed. Exact repeated evidence contributes to seed
+  scheduling alongside coverage and terminal notebook state.
+- Reference feedback reuse requires matching executable input and full report
+  evidence apart from names and timing. Changed inputs, diagnostics, and versions
+  receive fresh triage. Open hypotheses preserve reflection, including agreeing
+  controls. Reviewed repeats without open questions skip reflection. Failed
+  feedback remains retryable. Identical siblings use the same archived evidence
+  lookup.
+- Probe records retain feedback decisions and source-probe references, corpus
+  disposition/eligibility, offspring classification, parent energy changes,
+  feedback usage, and cumulative counters. Prompt memory includes assessment
+  notes and archival references, and notebooks render recent evidence.
+- Full verification yielded 311 agent tests passed with one empty-seed skip,
+  and 79 oracle tests passed. The non-slow agent suite yielded 293 passed,
+  one skipped, and 18 deselected. Twelve added on-chain cases verify storage
+  references, array mutation, inheritance, rollback, and the changed templates.
+
+Signature/reason/code pairs remain heuristic groupings and can collide or drift
+between assessments. Exact feedback matching retains volatile runtime evidence,
+so equivalent executions can still receive fresh feedback. These limits are
+part of the Milestone 6 handoff. The existing selective pilot review supplies
+the motivating digest-repeat, direct-preimage, and width-boundary cases in
+`../sessions/pilot-probe-review-2026-12-04.md`.
 
 ## Evaluation handoff
 

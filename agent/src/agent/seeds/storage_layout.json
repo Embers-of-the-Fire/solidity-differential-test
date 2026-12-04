@@ -1,12 +1,14 @@
 {
   "id": "storage-layout",
   "title": "Storage packing and layout",
-  "why": "EVM packs multiple small variables into 32-byte slots; pallet-contracts stores SCALE-encoded values in a child trie. The oracle compares storage in count mode, but packing bugs in either compiler can surface as mismatched entry counts or values.",
+  "why": "EVM packs small variables into slots while pallet-contracts uses a different storage representation. Under the reference profile, raw layout is diagnostic. Test logical packing, aliasing, and update behavior through explicit getter queries.",
   "hints": [
     "Several adjacent uint8/bool/int32 fields written in different orders.",
     "Struct with mixed-width fields (note: structs cannot cross the spec arg boundary — use internal helpers).",
     "Mapping with uint8 keys vs address keys.",
     "Delete a storage variable after setting it (zero-stripping edge cases).",
-    "bytes/string shorter and longer than 32 bytes."
+    "bytes/string shorter and longer than 32 bytes.",
+    "Initialize a struct or array element, update it through a storage reference, and read back both the changed element and an untouched neighbor.",
+    "Push, update, and pop a dynamic array through committed calls, querying its length and surviving elements after each mutation."
   ]
 }

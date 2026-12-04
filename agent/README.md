@@ -9,7 +9,7 @@ behavioral divergences between the two Solidity compiler implementations.
 A feedback-driven fuzzing loop around the oracle
 (`spec JSON -> verdict + divergences[]`). Each round is one of two kinds:
 
-```
+```text
                     pick seed card (coverage-first)
                               |
               +--- p_mutate --+-- (1 - p_mutate) ---+
@@ -25,26 +25,29 @@ A feedback-driven fuzzing loop around the oracle
                          v
         triage (deterministic rules -> LLM only if uncovered)
                          v
-   corpus admission + energy feedback on the parent
+            reflect (notebook update)
                          v
-   reflect (notebook update) -> minimize -> dedup -> findings DB
+   corpus admission + energy feedback -> minimize -> dedup -> findings DB
 ```
 
 - **Seeds** (`src/agent/seeds/*.json`, or `--seeds-dir` for a frozen corpus):
   cards describing suspected divergence areas. Coverage-first sampling rotates
-  through the least-probed cards; seeds whose hypotheses are all resolved are
-  softly deprioritized. Topic-level scheduling only — input-level scheduling
+  through the least-probed cards, accounting for exact repeated evidence.
+  Seeds whose hypotheses are all resolved are softly deprioritized.
+  Topic-level scheduling only — input-level scheduling
   is the corpus's job.
 - **Corpus** (`corpus.py`): admitted specs with lineage (`parent_id`,
   `origin`) and per-parent offspring stats. Admission rule: divergence (not a
-  known fingerprint) with a novel earliest signature/semantic class, seed
+  known fingerprint) with a novel earliest-signature and assessment-reason/code
+  pair across seeds, seed
   bootstrap entries, or everything when `admission=off` (evaluation control).
-  Every divergence remains in the probe artifact archive; known findings,
-  non-candidate classifications, invalid probes, and execution errors are not
-  ordinary mutation parents. Older corpus entries without an eligibility field
-  remain selectable for compatibility.
-  Parent selection is fitness-proportional on `energy`: +1 divergent
-  offspring, +2 novel, −0.1 invalid/duplicate, floor 0.1, ×0.95 decay/round.
+  Every probe retains its full spec and report in the artifact archive.
+  Known findings, non-candidate classifications, invalid probes, and execution
+  errors lose mutation eligibility. Selection also checks historical outcome
+  fields when an eligibility field is missing.
+  Parent energy changes by +2 for a novel class and −0.1 for repeated
+  divergences, invalid probes, or duplicate inputs, with floor 0.1 and
+  ×0.95 decay per round. Classes remain heuristic groupings.
 - **Mutation** (`mutate.py`): two operator families. Programmatic
   sequence-level operators (shuffle calls, duplicate step, perturb args to
   boundary values, swap sender, insert read-back query, zero value) are
@@ -55,11 +58,16 @@ A feedback-driven fuzzing loop around the oracle
 - **Hypotheses** (`hypotheses.py`, `reflect.py`): the loop's durable,
   cross-round memory — the semantic feedback signal standing in for coverage
   (which is incomparable across EVM and WASM backends). After each probe a
-  reflect call updates the per-seed notebook
+  relevant reflect call updates the per-seed notebook
   (`findings/hypotheses/<seed_id>.json`): add / confirm / refute / refine /
-  retarget ops, validated deterministically. Reference-profile reflection is
-  limited to divergent bug candidates; legacy reflection keeps its prior
-  per-probe behavior. `reflect=never` is the feedback ablation axis.
+  retarget ops, validated deterministically. Reference-profile feedback reuses
+  triage for matching executable input and full report evidence, ignoring
+  names and timing. Changed diagnostics, tool versions, or inputs trigger
+  fresh triage. Divergent candidates receive reflection, as do agreeing
+  controls when hypotheses remain open. Reviewed repeats with no open
+  question skip reflection. Failed feedback remains retryable.
+  Legacy reflection keeps its prior per-probe behavior.
+  `reflect=never` is the feedback ablation axis.
 - **Generation** (`generator.py`): from-scratch spec generation for empty or
   under-explored corpus partitions; a validate-and-repair loop (`llm.py`)
   enforces the schema before any oracle run.
@@ -102,6 +110,16 @@ constructs reach compilation and triage with their diagnostics. Rules-only
 triage defers unresolved cases to offline review. Generation prompts request
 the reference profile, and mutation preserves a reference parent's profile.
 Specifications that omit `profile` retain legacy execution and triage.
+
+Probe records include `feedback_key`, `feedback`, and `corpus_decision`.
+These retain assessment-reuse references, reflection decisions, corpus entry
+identity and eligibility, offspring classification, and parent energy before
+and after feedback. Mutation probes record feedback usage deltas and cumulative
+call/token counters after feedback. Round summaries retain total usage.
+`seeds_state.json` records `repeated_evidence` alongside probe and kind counts.
+Full reports retain tool versions and original diagnostics, and findings retain
+their original-probe link, original spec, minimized spec, report, and minimality
+evidence.
 
 **LLM-call arithmetic**: a generation round costs ~2–3 calls (1 generate +
 0–1 triage + 0–1 reflect, + minimize on candidates). A mutation round costs

@@ -36,6 +36,12 @@ def spec(source, *, function="f", args=None, **extra):
             spec("contract C { constructor(uint x) {} function f() public {} }"),
             "constructor_argument_count",
         ),
+        (spec("contract C { uint[] public f; }"), "getter_argument_count"),
+        (
+            spec("contract C { mapping(uint => uint[]) public f; }", args=[1]),
+            "getter_argument_count",
+        ),
+        (spec("contract C { uint public f; }", args=[1]), "getter_argument_count"),
     ],
 )
 def test_unexercisable_reference_entry_points(probe, code):
@@ -49,6 +55,8 @@ def test_unexercisable_reference_entry_points(probe, code):
     "probe",
     [
         spec("contract C { uint public f; }"),
+        spec("contract C { uint[] public f; }", args=[0]),
+        spec("contract C { mapping(uint => uint[]) public f; }", args=[1, 0]),
         spec("contract B { function f() public virtual {} } contract C is B {}"),
         spec(
             "contract B { function f() public virtual {} } contract C is B { function f() public override {} }"

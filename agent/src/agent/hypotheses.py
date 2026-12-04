@@ -186,6 +186,11 @@ def render_for_prompt(notebook: dict[str, Any]) -> str:
             lines.append(
                 f"- [refuted] {h['id']}: {h['statement']} (do NOT re-test this)"
             )
+        for evidence in h.get("evidence", [])[-3:]:
+            lines.append(
+                f"  EVIDENCE {evidence.get('probe')}: {evidence.get('verdict')} "
+                f"{evidence.get('note', '')}"
+            )
     return "\n".join(lines)
 
 

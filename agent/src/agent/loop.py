@@ -8,6 +8,7 @@ from collections.abc import Callable
 from typing import Any
 
 from .config import AgentConfig
+from .corpus import spec_id
 from .executor import (
     Executor,
     OracleRunner,
@@ -22,7 +23,7 @@ from .minimize import ReduceConfig, minimize
 from .mutate import llm_mutants, programmatic_mutants
 from .preflight import invalid_report, preflight
 from .reflect import reflect_notebook
-from .seeds import load_seeds, pick_seed
+from .seeds import Seed, load_seeds, pick_seed
 from .stop import LoopState, StopPolicy
 from .store import FindingStore, fingerprint
 from .triage import triage_report
@@ -94,6 +95,122 @@ class HuntLoop:
             )
         return generate_spec(self.client, seed, self.store.recent_probes(), notebook)
 
+    def _feedback(
+        self,
+        seed: Seed,
+        notebook: dict[str, Any],
+        spec: dict[str, Any],
+        report: dict[str, Any],
+        phase_ms: dict[str, float],
+        *,
+        mutation: bool = False,
+    ) -> tuple[dict[str, Any], dict[str, Any]]:
+        """Keep feedback decisions tied to the archived input and evidence."""
+        reference = spec.get("profile", "legacy") == "reference"
+        prior = self.store.matching_assessment(spec, report) if reference else None
+        if (
+            prior
+            and self.cfg.triage_backend == "llm"
+            and prior["triage"].get("triage_deferred")
+        ):
+            prior = None
+        t0 = time.perf_counter()
+        triage = (
+            dict(prior["triage"])
+            if prior
+            else triage_report(
+                self.client, spec, report, backend=self.cfg.triage_backend
+            )
+        )
+        phase_ms["triage_ms"] = (
+            phase_ms.get("triage_ms", 0.0) + (time.perf_counter() - t0) * 1000.0
+        )
+        report["triage"] = triage
+        feedback = {
+            "triage": "reused_exact_evidence" if prior else "fresh",
+            "source_probe_id": prior["probe_id"] if prior else None,
+            "reflection": "disabled",
+        }
+        open_question = any(h["status"] == "open" for h in notebook["hypotheses"])
+        relevant = (
+            report.get("verdict") == "DIVERGENCE"
+            and triage["category"] == "bug_candidate"
+        ) or (report.get("verdict") == "PASS" and open_question)
+        if not reference:
+            relevant = triage["category"] != "error" and not report.get("preflight")
+            if mutation:
+                relevant = relevant and report.get("verdict") == "DIVERGENCE"
+        prior_reflection = (prior or {}).get("feedback") or {}
+        if (
+            prior
+            and not open_question
+            and prior_reflection.get("reflection")
+            in ("reviewed", "repeated_evidence_no_open_question")
+        ):
+            relevant = False
+            feedback["reflection"] = "repeated_evidence_no_open_question"
+        elif not relevant:
+            feedback["reflection"] = "no_relevant_question"
+        report["feedback"] = feedback
+        if relevant and self.cfg.reflect != "never":
+            t0 = time.perf_counter()
+            notebook = reflect_notebook(
+                self.client, self.store.root, seed, spec, report, triage, log=self.log
+            )
+            phase_ms["reflect_ms"] = (
+                phase_ms.get("reflect_ms", 0.0) + (time.perf_counter() - t0) * 1000.0
+            )
+            if feedback["reflection"] != "failed":
+                feedback["reflection"] = "reviewed"
+        report["feedback"] = feedback
+        return triage, notebook
+
+    def _corpus_feedback(
+        self,
+        seed_id: str,
+        spec: dict[str, Any],
+        report: dict[str, Any],
+        category: str,
+        origin: str,
+        parent: dict[str, Any] | None = None,
+    ) -> dict[str, Any]:
+        corpus = self.store.corpus
+        outcome = None
+        energy_before = parent["energy"] if parent else None
+        if parent:
+            outcome = corpus.classify_offspring(
+                parent=parent, spec=spec, report=report, category=category
+            )
+            corpus.record_offspring(parent["id"], outcome)
+        known = (
+            fingerprint(divergence_signatures(report))
+            in self.store.known_fingerprints()
+        )
+        entry = corpus.admit(
+            spec=spec,
+            report=report,
+            seed_id=seed_id,
+            parent_id=parent["id"] if parent else None,
+            origin=origin,
+            category=category,
+            known_finding=known,
+            admit_all=self.cfg.admission == "off",
+        )
+        if entry:
+            self.log(f"[corpus] admitted {entry['id']} ({entry['admitted_by']})")
+        retained = next((e for e in corpus.entries() if e["id"] == spec_id(spec)), None)
+        return {
+            "entry_id": retained["id"] if retained else None,
+            "admitted_by": entry["admitted_by"] if entry else None,
+            "mutation_eligible": retained.get("mutation_eligible", True)
+            if retained
+            else False,
+            "disposition": "known_finding" if known else category,
+            "offspring_outcome": outcome,
+            "parent_energy_before": energy_before,
+            "parent_energy_after": parent["energy"] if parent else None,
+        }
+
     def round(self, only_seeds: list[str] | None = None) -> dict[str, Any]:
         """One generate-run-triage-reflect cycle. Returns a probe summary."""
         t_round = time.perf_counter()
@@ -145,11 +262,7 @@ class HuntLoop:
         kinds = divergence_kinds(report)
         self.log(f"[run] verdict={verdict} kinds={sorted(kinds) or '-'}")
 
-        t0 = time.perf_counter()
-        triage = triage_report(
-            self.client, spec, report, backend=self.cfg.triage_backend
-        )
-        phase_ms["triage_ms"] = (time.perf_counter() - t0) * 1000.0
+        triage, notebook = self._feedback(seed, notebook, spec, report, phase_ms)
         category = triage["category"]
         report["triage"] = triage
         self.log(
@@ -158,6 +271,7 @@ class HuntLoop:
 
         phase_ms["round_ms"] = (time.perf_counter() - t_round) * 1000.0
         usage = self.client.usage_since(usage_mark)["totals"]
+        corpus_decision = self._corpus_feedback(seed.id, spec, report, category, origin)
         probe_id = self.store.record_probe(
             spec=spec,
             report=report,
@@ -170,40 +284,17 @@ class HuntLoop:
             llm_tokens_total=self.client.usage_totals()["totals"]["total_tokens"],
             parent_id=parent_id,
             origin=origin,
+            corpus_decision=corpus_decision,
         )
-        self.store.note_seed_result(seed.id, kinds)
+        self.store.note_seed_result(
+            seed.id,
+            kinds,
+            repeated=report["feedback"]["triage"] == "reused_exact_evidence",
+        )
 
         corpus = self.store.corpus
-        fp = fingerprint(divergence_signatures(report))
-        entry = corpus.admit(
-            spec=spec,
-            report=report,
-            seed_id=seed.id,
-            parent_id=parent_id,
-            origin=origin,
-            category=category,
-            known_finding=fp in self.store.known_fingerprints(),
-            admit_all=self.cfg.admission == "off",
-        )
-        if entry is not None:
-            self.log(f"[corpus] admitted {entry['id']} ({entry['admitted_by']})")
         corpus.decay()
         corpus.save()
-
-        feedback_relevant = spec.get("profile", "legacy") != "reference" or (
-            category == "bug_candidate" and verdict == "DIVERGENCE"
-        )
-        if (
-            feedback_relevant
-            and category != "error"
-            and not problems
-            and self.cfg.reflect != "never"
-        ):
-            t0 = time.perf_counter()
-            notebook = reflect_notebook(
-                self.client, self.store.root, seed, spec, report, triage, log=self.log
-            )
-            phase_ms["reflect_ms"] = (time.perf_counter() - t0) * 1000.0
 
         summary: dict[str, Any] = {
             "seed": seed.id,
@@ -361,12 +452,16 @@ class HuntLoop:
         # and the parent's energy is penalized per the corpus rules.
         for cand in invalid:
             cand["meta"] = {"parent_id": parent_id, "origin": "mutated_llm"}
+            report = {
+                **invalid_report([]),
+                "validation_problems": validate_spec_dict(cand),
+            }
+            corpus_decision = self._corpus_feedback(
+                seed.id, cand, report, "invalid_probe", "mutated_llm", parent
+            )
             self.store.record_probe(
                 spec=cand,
-                report={
-                    **invalid_report([]),
-                    "validation_problems": validate_spec_dict(cand),
-                },
+                report=report,
                 seed_id=seed.id,
                 category="invalid_probe",
                 parent_id=parent_id,
@@ -374,8 +469,8 @@ class HuntLoop:
                 oracle_runs_total=self.executor.runs,
                 llm_calls_total=self.client.calls,
                 llm_tokens_total=self.client.usage_totals()["totals"]["total_tokens"],
+                corpus_decision=corpus_decision,
             )
-            corpus.record_offspring(parent_id, "invalid")
 
         t0 = time.perf_counter()
         problems = [preflight(s) for s, _ in batch]
@@ -387,31 +482,19 @@ class HuntLoop:
         reports = [invalid_report(p) if p else next(executed) for p in problems]
         phase_ms["oracle_ms"] = (time.perf_counter() - t0) * 1000.0
 
-        t0 = time.perf_counter()
         triages = []
-        discovery_counters = []
-        for (spec, _), report in zip(batch, reports, strict=True):
-            triages.append(
-                triage_report(
-                    self.client, spec, report, backend=self.cfg.triage_backend
-                )
-            )
-            report["triage"] = triages[-1]
-            discovery_counters.append(
-                (
-                    self.client.calls,
-                    self.client.usage_totals()["totals"]["total_tokens"],
-                )
-            )
-        phase_ms["triage_ms"] = (time.perf_counter() - t0) * 1000.0
-
-        known_fps = self.store.known_fingerprints()
         per_mutant: list[dict[str, Any]] = []
         probe_ids: list[str] = []
         union_kinds: set[str] = set()
-        for (spec, origin), report, triage, (llm_calls, llm_tokens) in zip(
-            batch, reports, triages, discovery_counters, strict=True
-        ):
+        for (spec, origin), report in zip(batch, reports, strict=True):
+            feedback_mark = self.client.usage_marker()
+            probe_phase_ms: dict[str, float] = {}
+            triage, notebook = self._feedback(
+                seed, notebook, spec, report, probe_phase_ms, mutation=True
+            )
+            triages.append(triage)
+            for key, elapsed in probe_phase_ms.items():
+                phase_ms[key] = phase_ms.get(key, 0.0) + elapsed
             verdict = report.get("verdict")
             kinds = divergence_kinds(report)
             union_kinds |= kinds
@@ -419,6 +502,9 @@ class HuntLoop:
             self.log(
                 f"[run] {spec.get('name')} verdict={verdict} "
                 f"kinds={sorted(kinds) or '-'} category={category}"
+            )
+            corpus_decision = self._corpus_feedback(
+                seed.id, spec, report, category, origin, parent
             )
             probe_id = self.store.record_probe(
                 spec=spec,
@@ -428,30 +514,18 @@ class HuntLoop:
                 parent_id=parent_id,
                 origin=origin,
                 oracle_runs_total=self.executor.runs,
-                llm_calls_total=llm_calls,
-                llm_tokens_total=llm_tokens,
+                timing=probe_phase_ms,
+                usage=self.client.usage_since(feedback_mark)["totals"],
+                llm_calls_total=self.client.calls,
+                llm_tokens_total=self.client.usage_totals()["totals"]["total_tokens"],
+                corpus_decision=corpus_decision,
             )
             probe_ids.append(probe_id)
-            self.store.note_seed_result(seed.id, kinds)
-            corpus.record_offspring(
-                parent_id,
-                corpus.classify_offspring(
-                    parent=parent, spec=spec, report=report, category=category
-                ),
+            self.store.note_seed_result(
+                seed.id,
+                kinds,
+                repeated=report["feedback"]["triage"] == "reused_exact_evidence",
             )
-            fp = fingerprint(divergence_signatures(report))
-            entry = corpus.admit(
-                spec=spec,
-                report=report,
-                seed_id=seed.id,
-                parent_id=parent_id,
-                origin=origin,
-                category=category,
-                known_finding=fp in known_fps,
-                admit_all=self.cfg.admission == "off",
-            )
-            if entry is not None:
-                self.log(f"[corpus] admitted {entry['id']} ({entry['admitted_by']})")
             per_mutant.append(
                 {
                     "probe_id": probe_id,
@@ -464,29 +538,6 @@ class HuntLoop:
             )
         corpus.decay()
         corpus.save()
-
-        # LLM follow-up per divergent mutant: reflect on each divergence,
-        # minimize each bug_candidate (known fingerprints skipped first).
-        t0 = time.perf_counter()
-        for (spec, _), report, triage in zip(batch, reports, triages, strict=True):
-            feedback_relevant = spec.get("profile", "legacy") != "reference" or (
-                triage["category"] == "bug_candidate"
-            )
-            if (
-                report.get("verdict") == "DIVERGENCE"
-                and feedback_relevant
-                and self.cfg.reflect != "never"
-            ):
-                notebook = reflect_notebook(
-                    self.client,
-                    self.store.root,
-                    seed,
-                    spec,
-                    report,
-                    triage,
-                    log=self.log,
-                )
-        phase_ms["reflect_ms"] = (time.perf_counter() - t0) * 1000.0
 
         finding_ids: list[str] = []
         t0 = time.perf_counter()

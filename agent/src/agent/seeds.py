@@ -80,7 +80,8 @@ def pick_seed(
     resolved = resolved or set()
 
     def weight(s: Seed) -> int:
-        probes = stats.get(s.id, {}).get("probes", 0)
+        entry = stats.get(s.id, {})
+        probes = entry.get("probes", 0) + entry.get("repeated_evidence", 0)
         return probes * 2 if s.id in resolved else probes
 
     return min(pool, key=weight)
