@@ -28,8 +28,10 @@ Produce the final evidence package for the ISSTA submission.
 
 ## Work
 
-Run the stabilized pilot, then the full baseline and model matrix. Use fresh
-findings directories and frozen campaign metadata.
+Use Milestone 6's reviewed quality-pilot results to select the full baseline
+and model campaign scope and budgets. Run those campaigns in fresh findings
+directories with frozen metadata. Continue preparing report dossiers and
+reviewing independent candidates while the quality pilot is pending.
 
 Review all reportable clusters and file upstream reports. Count at least 15
 meaningful reports as the planning target when the budget supports it. Record

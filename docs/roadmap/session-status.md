@@ -2,14 +2,28 @@
 
 ## Last checkpoint
 
-Updated at 2026-11-29T10:25:13Z against repository revision `16be4af`.
-Milestone 6 code support is committed. The working tree was clean before this
-handoff update.
+Updated at 2026-11-30T05:22:45Z against repository revision `860affb`.
+The researcher authorized milestone and handoff edits to put the project back
+on track toward fewer repetitive, low-value probes and more useful results.
+The roadmap now resumes Milestone 5 search-quality implementation, followed by
+Milestone 6's controlled quality pilot and evidence-based campaign planning.
+The active plan is recorded below with executable steps and completion evidence.
+
+Working-tree changes include `decisions.md`, `plan.md`, Milestone 5–7 notes,
+and this handoff. Existing code changes are
+`oracle/src/oracle/chains/polkadot.py` and untracked
+`oracle/tests/test_polkadot_dispatch.py`. Their dispatch fix has been inspected.
+Runtime verification remains pending.
 
 ## Current objective
 
 Continue the Solidity differential-testing project toward the ISSTA 2027
 submission, using the roadmap files here as the shared plan and handoff.
+Prioritize evidence that the search produces fewer repetitive or trivial
+probes and more diagnostically useful, reproducible, reportable results.
+The current request authorizes documentation updates. The next implementation
+task is defined below. Paid-run settings and numerical experimental targets
+remain open operational choices.
 
 ## Project decisions and plan
 
@@ -56,41 +70,99 @@ current state.
 
 ## Active milestone and next action
 
-Milestones 2, 3, and 4 are implemented, validated, committed, and recorded as
-complete in their plans (`fd09eea`, `c5f0317`, `fe659e8`). Milestone 5 (corpus
-and feedback) is implemented and its focused non-slow agent suite, formatter,
-and linter pass; exact evidence follows. Milestone 1 still needs its concise
-family-level baseline summary. No campaign launched and no upstream contacted.
+Milestones 2–4 are complete with committed evidence (`fd09eea`, `c5f0317`,
+`fe659e8`). Milestone 5 is partial, with committed infrastructure (`50a3940`)
+and reopened search-quality work. Milestone 6 is partial, with committed
+evaluation support (`16be4af`), preliminary pilot evidence, and pending
+accounting/profile corrections and quality evaluation. Milestone 1 still needs
+its concise family-level baseline summary. Milestone 7 remains pending.
 
-Milestone 6 (`plans/6-evaluation-and-models.md`) next needs pilot preparation
-and execution. The Milestone 5 test outcomes below are recorded implementation
-evidence; this checkpoint inspected the Milestone 6 commit and templates but
-did not rerun tests or establish campaign-level efficiency gains.
-Before launching paid pilots, verify actual model endpoint identifiers and
-pricing and obtain the researcher's pilot budget and selected configurations.
-The proposed pilot has two or three repeats; full-matrix repeat count remains
-subject to affordability and researcher confirmation in `decisions.md`.
+The preceding handoff was stale about pilot execution. Commit `860affb` contains
+`agent/eval/gpt_pilot.json` and completed results under
+`findings/gpt-pilot-2026-11-29/`. Direct inspection of `runs.csv`, per-run records,
+the generator, and the evaluation loop establishes the following.
 
-Milestone 6 code-support is implemented locally: the evaluation runner now
-extracts human-confirmed cluster counts and candidate screening validation from
-the existing review analyzer, and records configured/actual oracle and LLM
-usage plus any overrun and stop reason (including failed runs). Baseline
-matrices now include generation-only, both mutation-only arms, full search,
-no-reflection, no-admission, and a deterministic template/rules no-LLM arm;
-the ISSTA matrix also retains its dry-run control. Pilot and per-model matrix
-scaffolds are in `agent/eval/pilot_template.json` and
-`agent/eval/model_run_template.json`.
+- All nine runs completed with status `ok`. The arms are full search,
+  no-reflection, and deterministic templates, each with three repeats.
+- Each run configured 50 oracle executions and 100 LLM calls. Actual oracle
+  use was 51–88 executions. All stopped with `oracle_budget`, with overruns
+  of 1–38 executions. `HuntLoop.hunt` checks the policy between rounds, after
+  a round may have executed a batch and reduced several witnesses.
+- The archive contains 28 finding records across the nine runs. Every row has
+  zero reviewed clusters. There are no pilot `review/decisions.jsonl` or
+  `review/screening.jsonl` files. Human-reviewed yield remains unmeasured.
+- `template_generator.py` omits the spec profile, which defaults to `legacy`.
+  All 11 retained template finding specs omit it, and their reports record
+  `legacy`. All nine full-search and eight no-reflection finding specs record
+  `reference`. This confounds the template comparison with oracle semantics
+  and requires explicit profile alignment in a new controlled pilot.
+- Saved model metadata records `gpt-6.2-sol` for main and light stages through
+  a relay, temperature 1.0, 4096 maximum tokens, and configured input/cached/
+  output prices of USD 2.0/0.1/10.0 per million tokens. Availability, model
+  identity, and billed pricing have not been independently verified here.
+- Pilot metadata freezes seed hashes and records solc 0.8.33, Solang 0.3.5,
+  anvil 1.7.1-dev, and substrate-contracts-node 0.42.0. Generation-only and
+  both mutation-only baselines have not been exercised in this pilot.
 
-No pilot is authorized or launched. Before launch, the researcher must confirm
-the exact endpoint/model identifiers (including light-model routing), endpoint
-class, prices for uncached/cached input and output tokens, temperature and token
-limits, selected arms, frozen seed corpus, compatible compiler/node versions,
-common oracle budget, repeat count, and a total USD pilot ceiling. The pilot
-template's 50 oracle / 100 LLM call budget and two repeats are provisional
-scaffolding only. Round-level stopping may spend beyond either cap within the
-final round; the runner now exposes that overrun explicitly rather than hiding
-it. Repeated-run/model-matrix decisions remain subject to researcher and
-advisor confirmation in `decisions.md`.
+### Next executable step
+
+Begin Milestone 5 step 1 with representative original/minimized pilot specs,
+raw reports, and notebook evidence. Record useful diagnostic progress and
+exhausted repetitions using existing review records. The crypto preimage
+follow-ups in `full/0/hypotheses/crypto-builtins.json` provide one starting
+case. Pair them with repeated digest witnesses and an uncertain case requiring
+more evidence.
+
+Use these cases to drive focused regressions and repair repetition rewards
+and scheduling in `corpus.py`, `seeds.py`, and existing store statistics.
+Then extend prompt memory, hypothesis-directed generation, and feedback
+gating through the normal hunt paths. See
+`plans/5-corpus-and-feedback.md` for the ordered work packages.
+
+The inspected code gives repeated divergent offspring positive parent energy,
+performs feedback before its known-witness reduction check, and renders only
+eight recent probe headlines for generation. Prompt and seed constraints also
+conflict over inheritance and arity-only dispatch. Their campaign-level effect
+on repetition and useful-result yield remains to be measured.
+
+Family grouping needs supported behavioral evidence. Signatures and broad
+reason labels can collide across distinct mechanisms. Preserve useful
+diagnostic follow-ups, including agreeing controls, while giving exhausted
+repeats declining priority. Compact minimized witnesses can be strong results.
+
+### Implementation and evaluation checkpoints
+
+1. Complete Milestone 5's search changes and regressions. Record exact UV/Nix
+   commands, Ruff checks, runtime controls, and legacy-path verification where
+   affected. Track implementation completion independently of empirical gains.
+2. Complete Milestone 6's shared comparison corrections. Make campaign profiles
+   explicit, enforce effective oracle budgets through batches and reduction,
+   validate dispatch, and support broad/strict reviewed cluster metrics.
+3. Freeze a one-model quality-pilot protocol comparing the pre-follow-up and
+   revised search policies with identical shared harness corrections. Record
+   corpus hashes, versions, changed prompts, budgets, repeats, cost ceiling,
+   review rubric, and stop conditions before launch.
+4. Evaluate reviewed cluster yield, repeated-family rate, diagnostic progress,
+   candidate precision, invalid/artifact rates, and actual cost. Inspect a
+   sample of down-prioritized cases. Use the evidence to choose further search
+   work or full-campaign scope.
+
+Milestone 5 implementation and Milestone 6 accounting/review corrections can
+proceed concurrently where file ownership and technical dependencies permit.
+Representative review, the historical family summary, and report preparation
+can proceed alongside them.
+
+Implementation inspection also found that `review_analysis.py` counts only
+`confirmed_solang_bug` as confirmed, and `evaluate.py` exposes that count as
+`reviewed_clusters`. Check that the review output supports both the agreed
+broad compatibility-cluster outcome and strict compiler-defect outcome when
+review records are added.
+
+Exact scheduling weights will follow focused regression evidence. Pilot
+budgets, repeats, numerical improvement targets, and a total USD ceiling remain
+to be agreed before a paid run. Existing model metadata provides a starting
+configuration for verification. Campaign and upstream-submission authorization
+must be recovered from the current conversation when execution is requested.
 
 ### Milestone 5 implementation evidence (2026-11-29)
 
@@ -107,13 +179,21 @@ advisor confirmation in `decisions.md`.
   legacy reflection and triage behavior remain unchanged. Probe records retain
   existing per-probe LLM usage counters.
 - Checks from repository root:
-  - `uv run --package solidity-diff-agent pytest agent/tests/test_corpus.py agent/tests/test_loop.py agent/tests/test_reflect.py agent/tests/test_triage.py -q`
-    -> **42 passed**.
+  - The focused suite yielded **42 passed**.
+
+    ```sh
+    uv run --package solidity-diff-agent pytest \
+      agent/tests/test_corpus.py agent/tests/test_loop.py \
+      agent/tests/test_reflect.py agent/tests/test_triage.py -q
+    ```
+
   - `uv run --package solidity-diff-agent pytest agent/tests/ -m 'not slow' -q -rs`
     -> **268 passed, 1 skipped, 6 deselected**. Skip:
     `agent/tests/test_seeds_derived.py:27` (empty parameter set); six slow tests
     were deselected.
+
   - `uvx ruff format agent/src agent/tests` -> **64 files unchanged**.
+
   - `uvx ruff check oracle/src oracle/tests agent/src agent/tests` ->
     **All checks passed**.
 - Pytest emitted the existing `websockets.legacy` deprecation warning. No
@@ -312,7 +392,7 @@ five (one self-call, one initial repeated-event, three follow-up).
 
 An upstream-history lookup on 2026-11-29 found Solang issue #1399,
 “Scratch buffer data leakages” (opened 2023-06-26; still open when accessed):
-https://github.com/hyperledger-solang/solang/issues/1399. It describes
+<https://github.com/hyperledger-solang/solang/issues/1399>. It describes
 Polkadot-target scratch-buffer reuse in event emission as a potential source
 of stale/bogus payload data. This is a close known-upstream match to the
 observed repeated-event overwrite, so the campaign witness may be evidence
@@ -321,10 +401,16 @@ it as a new upstream issue without checking whether the exact defect is covered
 or still present in current Solang.
 
 Per researcher authorization, the authenticated GitHub CLI was used read-only
-on 2026-11-29: `gh issue view 1399 --repo hyperledger-solang/solang --json
-number,title,state,createdAt,updatedAt,url,labels,body,comments` returned OPEN,
-labels `bug` and `polkadot`, created 2023-06-26 and last updated 2023-07-07;
-the body discusses scratch-buffer reuse and stale/bogus data during `emit`.
+on 2026-11-29 with the following command.
+
+```sh
+gh issue view 1399 --repo hyperledger-solang/solang \
+  --json number,title,state,createdAt,updatedAt,url,labels,body,comments
+```
+
+It returned OPEN, labels `bug` and `polkadot`, created 2023-06-26 and last
+updated 2023-07-07. The body discusses scratch-buffer reuse and stale/bogus
+data during `emit`.
 The issue has no comments. A separate read-only PR search for `1399` returned
 only unrelated PR #1390, so it did not establish a fix. This confirms a
 strongly related open report, but does not establish whether the current
@@ -337,18 +423,33 @@ that matches to existing upstream reports are not new-report yield and changes
 Milestone 1 to a family-level baseline summary with selective witness checks,
 not exhaustive per-finding review.
 
-Recommended next phase: proceed to the reference-behavior/target-reason profile
-and oracle observation work (Milestones 2–3), then implement deterministic
-classification/preflight (Milestone 4). In particular, do not classify #1399
-as a documented target limitation solely because it is previously reported:
-track it as an existing compiler defect/upstream report, while excluding it
-from novel-report yield.
+The earlier next-phase recommendation was made before Milestones 2–4 were
+implemented. Follow the active milestone section above for current work.
+For this event control, use the independent payload-decoding correction above
+when interpreting the historical report and its suggested issue #1399 match.
 
 ## Experiment and submission authorization
 
-This handoff records no running campaign, paid-run budget, or specific
-authorized upstream submission. Check the current conversation and actual
-processes before launching or resuming work.
+The archived 2026-11-29 pilot is complete. A scoped process check on
+2026-11-30 found no running agent/oracle CLI or chain-node process. This
+session establishes no new paid-run budget or authorized upstream submission.
+Check the current conversation and actual processes before launching or
+resuming work.
+
+The researcher supplied the search-quality objective and authorized the
+milestone/handoff revision. The agent used the existing milestone sequence,
+made Milestones 5 and 6 partial, and added ordered implementation, evaluation,
+and review evidence requirements. Milestone 7 now uses the quality-pilot
+outcome to plan full-campaign scope.
+
+This turn edits the overall plan, Milestone 5–7 notes, and this handoff.
+The earlier decision-file objective remains the recorded researcher direction.
+Documentation checks passed for all six currently changed roadmap documents.
+The formatter check uses mdformat 1.0.0 with `--number` on Markdown bodies,
+retaining YAML front matter. `markdownlint-cli2` 0.24.2 reported zero issues,
+and `git diff --check` passed. Temporary Markdown tooling came through
+`nix-shell -p mdformat` and `nix-shell -p markdownlint-cli2`. Runtime and Python
+regression verification remain pending for the implementation work.
 
 ## Persistence
 

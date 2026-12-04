@@ -15,6 +15,15 @@ The primary question is:
 The primary outcome is reportable root-cause or compatibility-gap clusters.
 Probe count and witness count remain supporting metrics.
 
+## Search-quality priority
+
+On 2026-11-30, the researcher emphasized that the roadmap should reduce
+trivial and repetitive tests and produce genuinely useful test cases and
+research results. Improving the search output is an explicit project
+objective. Implementation completion and successful harness runs provide
+supporting evidence. The intended search-quality improvement still needs
+empirical verification.
+
 ## Reference behavior and target
 
 Standard Solidity and solc/EVM behavior are the reference profile.

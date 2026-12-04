@@ -92,6 +92,30 @@ counts documented target limitations according to the research decision. The
 strict metric helps reviewers understand how much of the result comes from
 target behavior.
 
+## Immediate search-quality work
+
+The researcher emphasizes fewer trivial and repetitive probes and more useful
+test cases and results. A 2026-11-30 code inspection found remaining gaps in
+Milestone 5's repetition rewards, feedback gating, and generation memory.
+Its admission and feedback infrastructure is implemented, with search-quality
+follow-up and empirical validation pending.
+
+The active plan resumes Milestone 5 with representative pilot review,
+repetition-aware scheduling, hypothesis-directed generation, and
+evidence-directed feedback. Ordered work packages and implementation exit
+criteria are in `plans/5-corpus-and-feedback.md`. Milestone 6 then evaluates
+reviewed reportable clusters per common oracle budget, repeated-family rate,
+and diagnostic progress on unresolved mechanisms. Review also assesses
+whether stateful scenarios exercise their intended behavior. Source length
+and step count are supporting descriptions of the tests.
+
+The profile and budget corrections in Milestone 6 make that quality comparison
+interpretable. The search-quality pilot should inform full-campaign planning
+and model-matrix expansion. Milestones 5 and 6 have partial status, with
+implementation checkpoints and empirical outcomes tracked independently.
+Concrete scheduling weights follow regression evidence. Paid-run settings,
+cost ceilings, and numerical pilot targets require agreement before launch.
+
 ## Final completion criteria
 
 The stabilization program is complete when:

@@ -12,7 +12,11 @@ from scalecodec.base import ScaleBytes, ScaleDecoder
 from scalecodec.types import Str
 from scalecodec.utils.ss58 import ss58_decode
 from substrateinterface import Keypair, SubstrateInterface
-from substrateinterface.contracts import ContractCode, ContractEvent
+from substrateinterface.contracts import (
+    ContractCode,
+    ContractEvent,
+    ContractExecutionReceipt,
+)
 
 from ..accounts import LabelResolver
 from ..scalemini import (
@@ -109,15 +113,32 @@ class ContractsNodeChain(ChainAdapter):
 
     # -- helpers -------------------------------------------------------------
 
-    def _message_abi(self, name: str, nargs: int | None = None) -> dict:
+    def _message_abi(self, name: str, nargs: int) -> dict:
         candidates = [
             m
             for m in self.contract.metadata.metadata_dict["spec"]["messages"]
-            if m["label"] == name and (nargs is None or len(m.get("args", [])) == nargs)
+            if m["label"] == name and len(m.get("args", [])) == nargs
         ]
         if not candidates:
             raise ValueError(f"message '{name}' with {nargs} args not in metadata")
+        if len(candidates) > 1:
+            raise ValueError(
+                f"ambiguous message '{name}' with {nargs} args in metadata"
+            )
         return candidates[0]
+
+    def _encode_message(self, message: dict, args: list[Any]) -> ScaleBytes:
+        params = message.get("args", [])
+        values = self._encode_args_dict(params, args)
+        data = ScaleBytes(message["selector"])
+        for param in params:
+            type_string = self.contract.metadata.get_type_string_for_metadata_type(
+                param["type"]["type"]
+            )
+            data += self.substrate.encode_scale(
+                type_string=type_string, value=values[param["label"]]
+            )
+        return data
 
     def _encode_args_dict(self, params: list[dict], args: list[Any]) -> dict:
         if len(params) != len(args):
@@ -144,11 +165,14 @@ class ContractsNodeChain(ChainAdapter):
         return self._keypairs[label]
 
     def _decode_return_value(
-        self, method: str, data: bytes, *, observation: bool = False
+        self, message: dict, data: bytes, *, observation: bool = False
     ) -> Any:
-        type_string = self.contract.metadata.get_return_type_string_for_message(method)
-        if type_string is None:
+        return_type = message.get("returnType")
+        if return_type is None:
             return None
+        type_string = self.contract.metadata.get_type_string_for_metadata_type(
+            return_type["type"]
+        )
         obj = self.substrate.create_scale_object(type_string)
         obj.decode(ScaleBytes(data))
         if observation:
@@ -204,20 +228,17 @@ class ContractsNodeChain(ChainAdapter):
         return DeployOutcome("success", address=self.address)
 
     def dry_run(self, step: StepSpec) -> DryRunOutcome:
-        msg = self._message_abi(step.function, len(step.args))
-        args = self._encode_args_dict(msg.get("args", []), step.args)
-        input_data = self.contract.metadata.generate_message_data(
-            name=step.function, args=args
-        )
-        params = encode_contracts_api_call(
-            origin=self._keypair(step.sender).public_key,
-            dest=bytes.fromhex(ss58_decode(self.address)),
-            value=step.value,
-            gas_limit=None,
-            storage_deposit_limit=None,
-            input_data=bytes.fromhex(input_data.to_hex()[2:]),
-        )
         try:
+            msg = self._message_abi(step.function, len(step.args))
+            input_data = self._encode_message(msg, step.args)
+            params = encode_contracts_api_call(
+                origin=self._keypair(step.sender).public_key,
+                dest=bytes.fromhex(ss58_decode(self.address)),
+                value=step.value,
+                gas_limit=None,
+                storage_deposit_limit=None,
+                input_data=bytes(input_data.data),
+            )
             resp = self.substrate.rpc_request(
                 "state_call", ["ContractsApi_call", "0x" + params.hex(), None]
             )
@@ -240,7 +261,7 @@ class ContractsNodeChain(ChainAdapter):
                 debug_message=debug,
             )
         try:
-            decoded = self._decode_return_value(step.function, data, observation=True)
+            decoded = self._decode_return_value(msg, data, observation=True)
             value, observation = (
                 decoded if decoded is not None else (None, {"value": None})
             )
@@ -256,15 +277,28 @@ class ContractsNodeChain(ChainAdapter):
         )
 
     def transact(self, step: StepSpec) -> TxOutcome:
-        msg = self._message_abi(step.function, len(step.args))
-        args = self._encode_args_dict(msg.get("args", []), step.args)
         try:
-            receipt = self.contract.exec(
-                self._keypair(step.sender),
-                step.function,
-                args=args,
-                value=step.value,
-                gas_limit=GENEROUS_GAS,
+            msg = self._message_abi(step.function, len(step.args))
+            input_data = self._encode_message(msg, step.args)
+            call = self.substrate.compose_call(
+                call_module="Contracts",
+                call_function="call",
+                call_params={
+                    "dest": self.address,
+                    "value": step.value,
+                    "gas_limit": GENEROUS_GAS,
+                    "storage_deposit_limit": None,
+                    "data": input_data.to_hex(),
+                },
+            )
+            extrinsic = self.substrate.create_signed_extrinsic(
+                call=call, keypair=self._keypair(step.sender)
+            )
+            raw_receipt = self.substrate.submit_extrinsic(
+                extrinsic, wait_for_inclusion=True, wait_for_finalization=False
+            )
+            receipt = ContractExecutionReceipt.create_from_extrinsic_receipt(
+                raw_receipt, self.contract.metadata, self.address
             )
         except Exception as e:
             return TxOutcome("error", error=str(e))
