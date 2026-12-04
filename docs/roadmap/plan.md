@@ -1,20 +1,22 @@
 # Stabilization plan
 
-## Scope and primary contribution
+## Scope and candidate primary contribution
 
-The ISSTA project will propose a new semantic, stateful differential-testing
-solution for Solidity compilers. The evaluation will compare that solution
-against generation-only, mutation-only, no-reflection, and deterministic
-baselines under a common oracle budget.
+The researcher currently targets the narrower cross-testing setting of Solc
+and Solang, using solc/EVM and Solang/Polkadot as the case study. The proposed
+contribution is the tool and its ability to expose, preserve, and minimize
+behavioral differences across these toolchains. The exact novelty claim remains
+to be established against prior compiler-testing work.
 
 The current case study remains Solang's Polkadot target compared with
 solc/EVM. Solana is a later generalization. Existing Polkadot campaigns remain
-the baseline evidence for the stabilization work.
+context and candidate evidence, not necessarily a search-method baseline.
 
-The main research question is whether hypothesis-guided search, corpus
-feedback, and verified reduction produce more meaningful upstream reports per
-oracle budget than the baselines while preserving reproducibility and
-diagnostic quality.
+Do not make search-method superiority the primary claim unless the researcher
+later chooses to test it. The evaluation should focus on validating the
+cross-testing tool, presenting representative well-supported differences,
+showing minimization and replay, and explaining target limitations and
+artifacts. Use baselines or ablations only to support a specific claim.
 
 The primary profile uses standard Solidity and EVM/solc behavior as the
 reference. Documented Polkadot target limitations remain reportable candidate
@@ -23,9 +25,10 @@ separate reason label so the study distinguishes compiler defects, target
 limitations, and oracle artifacts without removing target limitations from the
 main candidate count.
 
-## Baseline to include in the working plan
+## Historical baseline matrix (optional under current direction)
 
-Every controlled campaign should include the following configurations.
+The prior plan listed the following configurations. They are not required by
+the current research-scope decision unless a later claim depends on them.
 
 - Full stabilized solution with generation, mutation, corpus admission,
   hypothesis reflection, triage, and verified reduction
@@ -36,20 +39,18 @@ Every controlled campaign should include the following configurations.
 - Deterministic no-LLM search using the template generator, deterministic
   triage, and deterministic reduction
 
-The existing template baseline is the required lower-bound baseline. If the
-budget permits, add a grammar or boundary-value generator as a stronger
-external-style baseline.
+These arms are not default requirements. Select a baseline only when it
+directly supports a claim the paper intends to make.
 
-The real campaign should run two or three model configurations with identical
-prompt contracts, seed corpora, compiler versions, and budget rules.
+The former campaign plan proposed two or three model configurations. They are
+optional unless model choice is part of a specific claim.
 
 - DeepSeek-V4.1Flash as the low-cost open-weight solution
 - Kimi-K3.1Pro as the open-weight flagship
 - ChatGPT-6.2Sol as the closed-weight flagship
 
-The campaign metadata must record model identity, endpoint class, temperature,
-token limits, pricing, prompt version, and any failed or unavailable model
-configuration.
+If a model-specific campaign is run, record model identity, endpoint class,
+temperature, token limits, pricing, prompt version, and failures.
 
 ## Research and implementation rules
 
@@ -59,32 +60,33 @@ directories. Keep every executed probe and report in the archive, while
 separating mutation eligibility from archival retention.
 
 Treat probes, minimized witnesses, root-cause clusters, and upstream reports as
-different units. The primary yield target is at least 15 meaningful upstream
-reports. A meaningful report must have a stable reproducer, a clear expected
-EVM behavior, a minimized witness, a distinct reportable issue or compatibility
-gap, and a recorded upstream submission. A fix is not required for the target.
+different units. Do not retain the prior target of at least 15 upstream reports
+as a current requirement. Report verified cases and submissions honestly.
+A meaningful report should have a stable reproducer, clear expected EVM
+behavior, a minimized witness, a distinct reportable issue or compatibility
+gap, and recorded submission status. A fix is not required.
 
-## Long-term milestone sequence
+## Milestone sequence under the current direction
 
 Implementation work is divided into the following milestones.
 
-1. Freeze the baseline and review current findings
+1. Establish a concise family-level baseline and related-work gap
 2. Define the reference-behavior and target-reason profile
 3. Stabilize oracle observations and artifact handling
 4. Strengthen deterministic triage and preflight validation
 5. Repair corpus admission and feedback scheduling
-6. Extend metrics and run the model-aware evaluation harness
-7. Run campaigns, file upstream reports, and prepare the paper artifact
+6. Validate the cross-testing tool and evaluate representative findings
+7. Finalize reviewed witnesses, upstream records, and paper artifact
 
 Each milestone has its own implementation note under `plans/`. Complete its
 exit criteria before starting the next code-changing milestone.
 
 ## Validation sequence
 
-Run unit tests after every code milestone. Replay the exported legacy witnesses
-under the legacy profile. Run an evaluation pilot with fresh output
-directories. Start the full campaign only after the pilot has stable metrics,
-complete provenance, and diagnosable failures.
+Run unit tests after every code milestone. Replay relevant legacy witnesses
+under the legacy profile. Use fresh directories for new controls and retain
+versions, raw reports, and replay evidence. A broad pilot or full comparative
+campaign is not an automatic prerequisite.
 
 The full evaluation should report broad compatibility candidates and a strict
 compiler-defect sensitivity analysis as separate metrics. The broad metric
@@ -92,7 +94,7 @@ counts documented target limitations according to the research decision. The
 strict metric helps reviewers understand how much of the result comes from
 target behavior.
 
-## Immediate search-quality work
+## Immediate tool-quality work
 
 The researcher emphasizes fewer trivial and repetitive probes and more useful
 test cases and results. A 2026-11-30 code inspection found remaining gaps in
@@ -100,23 +102,23 @@ Milestone 5's repetition rewards, feedback gating, and generation memory.
 Its admission and feedback infrastructure is implemented, with search-quality
 follow-up and empirical validation pending.
 
-The active plan resumes Milestone 5 with representative pilot review,
-repetition-aware scheduling, hypothesis-directed generation, and
-evidence-directed feedback. Ordered work packages and implementation exit
-criteria are in `plans/5-corpus-and-feedback.md`. Milestone 6 then evaluates
-reviewed reportable clusters per common oracle budget, repeated-family rate,
-and diagnostic progress on unresolved mechanisms. Review also assesses
-whether stateful scenarios exercise their intended behavior. Source length
-and step count are supporting descriptions of the tests.
+Milestone 5 is limited to tool-quality work needed for valid, reachable,
+interpretable Solc/Solang tests and reproducible witnesses.
+`plans/5-corpus-and-feedback.md` gives the required scope. Do not create a
+separate generation sub-milestone unless a demonstrated implementation blocker
+requires one. The 2026-12-04
+research-scope correction makes Milestone 6 a focused evaluation of tool
+correctness and representative cross-toolchain findings. Broad search-quality
+comparison is optional and claim-dependent.
 
-The profile and budget corrections in Milestone 6 make that quality comparison
-interpretable. The search-quality pilot should inform full-campaign planning
-and model-matrix expansion. Milestones 5 and 6 have partial status, with
+The profile and budget corrections remain necessary for interpretable
+cross-toolchain observations. A search-quality pilot and model matrix are not
+automatic prerequisites. Milestones 5 and 6 have partial status, with
 implementation checkpoints and empirical outcomes tracked independently.
-Concrete scheduling weights follow regression evidence. Paid-run settings,
-cost ceilings, and numerical pilot targets require agreement before launch.
+Concrete scheduling weights follow focused regression evidence. Any paid
+campaign requires a specific research question, scope, and authorization.
 
-## Final completion criteria
+## Final completion criteria for the cross-testing contribution
 
 The stabilization program is complete when:
 
@@ -124,14 +126,14 @@ The stabilization program is complete when:
 2. The reference-behavior profile is documented and tested.
 3. Target limitations, compiler defects, and oracle artifacts have distinct
    reason labels.
-4. The mutation corpus excludes known artifacts and invalid probes while the
-   archive retains them.
-5. LLM calls concentrate on novel or decision-relevant probes.
-6. Metrics distinguish probes, witnesses, clusters, and upstream reports.
-7. The model matrix and baselines run under common budgets.
-8. At least 15 meaningful upstream reports are produced when the available
-   budget supports that target.
-9. Paper claims point only to completed experiments and review decisions.
+4. The tool distinguishes behavioral differences from target limitations,
+   invalid probes, and oracle/harness artifacts, retaining raw evidence.
+5. Representative cross-toolchain findings have minimized witnesses,
+   independent replay evidence, versions, and root-cause review.
+6. Evaluation scope and measures directly support the stated contribution;
+   comparisons are included only when needed for a claim.
+7. Artifacts and provenance permit readers to verify the main evidence.
+8. Paper claims point only to completed experiments and review decisions.
 
 ## Future-work order
 

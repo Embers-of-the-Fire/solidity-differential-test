@@ -1,0 +1,51 @@
+{
+  "name": "inherited-overload-virtual-dispatch",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract Base {\n    uint256 public inheritedValue;\n\n    function setValue(uint256 value) public {\n        inheritedValue = value;\n    }\n\n    function dispatch(uint8 value) public virtual returns (uint256) {\n        return uint256(value) + inheritedValue;\n    }\n\n    function dispatch(uint256 value, bool doubled) public virtual returns (uint256) {\n        return (doubled ? value * 2 : value) + inheritedValue;\n    }\n}\n\ncontract Derived is Base {\n    function dispatch(uint8 value) public override returns (uint256) {\n        inheritedValue += 1;\n        return uint256(value) + inheritedValue;\n    }\n\n    function dispatch(uint256 value, bool doubled) public override returns (uint256) {\n        inheritedValue += 2;\n        return (doubled ? value * 2 : value) + inheritedValue;\n    }\n}",
+  "contract": "Derived",
+  "oracle": {
+    "storage": "exact",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "setValue",
+      "args": [
+        0
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "call",
+      "function": "dispatch",
+      "args": [
+        0
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "inheritedValue"
+    },
+    {
+      "action": "call",
+      "function": "dispatch",
+      "args": [
+        0,
+        false
+      ],
+      "sender": "bob",
+      "value": 0
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

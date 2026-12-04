@@ -1,0 +1,39 @@
+{
+  "name": "shift-review-two-step",
+  "profile": "reference",
+  "solidity": "pragma solidity >=0.8.0;\n\ncontract NarrowShiftProbe {\n    int8 signedRight;\n    int8 signedLeft;\n    uint8 unsignedRight;\n\n    function run(int8 x, uint256 amount) public {\n        signedRight = x >> amount;\n        unsignedRight = uint8(x) >> amount;\n        signedLeft = x << amount;\n    }\n\n    function snapshot() public view returns (int64, uint64, int64, uint64) {\n        return (signedRight, unsignedRight, signedLeft, uint8(signedRight));\n    }\n}\n",
+  "contract": "NarrowShiftProbe",
+  "solc": {
+    "optimizer": false
+  },
+  "solang": {
+    "opt_level": "default"
+  },
+  "oracle": {
+    "storage": "count",
+    "events": true,
+    "revert_reasons": true,
+    "gas": false
+  },
+  "steps": [
+    {
+      "action": "call",
+      "function": "run",
+      "args": [
+        1,
+        256
+      ],
+      "sender": "alice",
+      "value": 0
+    },
+    {
+      "action": "query",
+      "function": "snapshot"
+    }
+  ],
+  "meta": {
+    "parent_id": null,
+    "origin": "generated"
+  },
+  "execution": "on-chain"
+}

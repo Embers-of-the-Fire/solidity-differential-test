@@ -1,136 +1,124 @@
 ---
 milestone: 6
-topic: evaluation-and-models
+topic: cross-testing-evaluation
 status: partial
 depends_on:
   - 5-corpus-and-feedback
 expected_content:
-  - controlled before-and-after search-quality pilot
-  - baseline configuration matrix
-  - two- or three-model campaign matrix
-  - cluster-level metrics
-  - budget and failure accounting
-  - pilot and full-run procedures
+  - oracle and observation validation
+  - representative Solc/Solang behavioral differences
+  - minimized witness and replay evidence
+  - reasoned classification and limitations
+  - reproducible artifact provenance
 exit_criteria:
-  - implementation accounting and comparison-profile corrections are verified
-  - quality pilot has extractable metrics and reviewed representative evidence
-  - repetition and diagnostic progress are evaluated under common budgets
-  - model and baseline metadata are complete
-  - full matrix uses common budgets and repeated runs
+  - comparison semantics and versions are explicit
+  - representative cases replay with raw evidence retained
+  - compiler defects, documented target limitations, and artifacts are distinguished
+  - each reported cluster has a reviewed reproducer and disposition
+  - evaluation and artifact scope directly support the paper's contribution claim
 research_owner: researcher-and-advisor
 implementation_owner: coding-agent
 ---
-
-# Evaluation and model matrix
+# Cross-testing evaluation
 
 ## Goal
 
-Establish whether the search-quality work reduces repetitive exploration and
-improves useful evidence and reviewed reportable yield under a common budget.
-Use the results to plan controlled baseline and model comparisons.
+Evaluate the current Solc/Solang cross-testing setting: solc compiled for EVM
+and executed on anvil versus Solang compiled for Polkadot and executed on
+substrate-contracts-node. Establish that the oracle produces interpretable,
+reproducible evidence and report what behavioral differences this setting
+exposes.
+
+This milestone does **not** require showing that the search method outperforms
+generation-only, mutation-only, no-reflection, template, or competing tools.
+Add comparisons only when a specific contribution claim needs them.
 
 ## Work
 
-Extend the evaluation harness to count probes, witnesses, clusters, broad
-reportable candidates, strict compiler defects, target limitations, artifacts,
-invalid probes, and errors separately.
+### 1. Establish novelty and contribution scope
 
-Include full stabilized search, generation-only, programmatic mutation-only,
-LLM mutation-only when affordable, no-reflection, and deterministic no-LLM
-search.
+Complete a focused related-work review of compiler differential testing,
+Solidity compiler testing, and multi-backend Solidity behavior. Identify what
+prior work tests, which compiler/backend pairs it compares, what observations it
+uses, whether execution is stateful, and what evidence or reports it provides.
+Use this review to state the precise technical gap. The preliminary search in
+`../decisions.md` is orientation only, not sufficient novelty evidence.
 
-Run up to three model configurations:
+Do not describe cross-testing Solc and Solang as pioneering until the literature
+review supports that claim. If the setting itself is not novel, narrow the
+contribution to a technically distinct oracle capability, stateful method, or
+verified findings.
 
-- DeepSeek-V4.1Flash
-- Kimi-K3.1Pro
-- ChatGPT-6.2Sol
+### 2. Validate oracle semantics
 
-Use identical seed corpora, prompts, compiler versions, node versions, oracle
-budgets, and review protocols within comparable runs. Record endpoint class,
-pricing, token use, failure behavior, and temperature.
+- Freeze compiler and node versions and explicit comparison profile for each
+  new run.
+- Verify representative comparisons for compile results, typed returns,
+  transaction status, events, and queried state.
+- Preserve raw reports and observations so typed-decoding and target-encoding
+  artifacts can be checked.
+- Replay affected legacy witnesses where comparison or dispatch code changed.
+- Count oracle artifacts, invalid tests, and harness failures separately from
+  behavioral candidates.
 
-Start with the quality pilot described below. Use its measurements to select
-affordable budgets and repeats for the full baseline and model matrix.
-Five repeats remain the planning target, subject to the researcher's budget.
-Keep the historical-bug rediscovery matrix separate from latest-version search.
+### 3. Build a focused evidence set
 
-## Next evaluation sequence
+Select a manageable set of distinct, reproducible cross-toolchain cases. For
+each case retain:
 
-### 1. Correct the common evaluation paths
+- original probe and minimized spec;
+- expected solc/EVM behavior and its basis;
+- observed Solang/Polkadot behavior;
+- compiler and runtime versions;
+- raw report and independent replay;
+- reviewed root-cause or compatibility classification;
+- related upstream reports, submission status, and disposition when applicable.
 
-Make new campaign profiles explicit across LLM and template generation and
-mutation. Verify the oracle budget through batches, reduction, replay, and
-failure paths. Record search, reduction, and review costs with actual stop
-reasons. Validate the pending Polkadot dispatch fix before comparing
-dispatch-sensitive probes.
+Group sibling witnesses only when evidence supports a common mechanism.
+Distinguish probes, minimized witnesses, reviewed clusters, and upstream
+reports. Report the achieved case count; do not preserve the historical
+15-report target as a requirement.
 
-Extend the existing review analysis where necessary to extract broad reviewed
-compatibility clusters and strict compiler-defect clusters with their reason
-and upstream disposition. Check how absent review evidence is represented.
-Record reviewed denominators for precision and repetition estimates.
+### 4. Present limitations and scope
 
-### 2. Freeze a quality-pilot protocol
+State that Polkadot target limitations may be relevant portability differences
+without presenting them as compiler defects. Keep broad compatibility
+observations separate from strict compiler-semantic defects. Document
+unresolved mechanisms as hypotheses and identify cases excluded as invalid or
+artifacts.
 
-Compare the pre-follow-up search policy with Milestone 5's revised search
-policy on one verified model configuration. Apply common profile, dispatch,
-and accounting corrections to both arms. Record exact revisions, any shared
-patches, seed hashes, model routing, prices, versions, and prompt differences.
-Use fresh output directories for every arm and repeat.
+## Measures
 
-Define the question, included seed corpus, review sample, oracle budget,
-repeat policy, LLM and USD ceilings, and stop conditions before launch.
-Two or three repeats are the proposed pilot scale. Exact settings and paid-run
-authorization remain pending. Review outcomes across both arms using the same
-rubric and supported family groupings.
+Use measures that make the case-study evidence auditable: number of probes and
+retained witnesses, number of reviewed root-cause clusters, classifications,
+successful replay rate, reduction status, and upstream disposition. These are
+descriptive evidence counts, not a claim of relative search effectiveness.
+Include cost or runtime where useful for understanding feasibility, not as a
+benchmark contest.
 
-Measure the following outcomes.
+## Optional comparison studies
 
-- Distinct human-reviewed broad reportable clusters per 100 oracle executions
-- Strict compiler-defect clusters per 100 oracle executions
-- Repeated-family probe fraction, with its reviewed scope and denominator
-- Follow-ups that resolve an explicit question, with evidence-linked outcomes
-- Candidate precision and artifact, invalid-probe, and execution-error rates
-- Actual oracle, reduction, review, LLM, token, USD, and wall-time costs
-- Replay stability and whether stateful probes reach their intended dependency
+The former plan proposed a before/after search-quality pilot, several search
+baselines, and up to three model configurations. These are optional. If a
+paper claim is later made about hypothesis guidance, corpus feedback, model
+choice, or search efficiency, define the minimum controlled comparison needed
+to support that claim and obtain the required authorization before running
+paid or long campaigns.
 
-Report automated novelty estimates and reviewed outcomes with their evidence
-levels. Distinguish retained witnesses, reviewed clusters, and upstream
-submissions in every summary.
+## Historical pilot record
 
-### 3. Review the result and size the full campaign
-
-Record all pilot repeats, including failures and early stops. Compare
-repetition, diagnostic progress, and reviewed yield at common oracle budgets.
-Inspect cases whose scheduling priority changed and a sample of rejected
-probes. Report when the sample leaves a research question unresolved.
-
-Use the measured result to choose the next action. Continue focused search
-work when repetitive exploration persists or useful cases are suppressed.
-Plan the full baseline and model matrix when the pilot supports its cost and
-research value. Numerical improvement targets remain to be selected and
-recorded before the authorized pilot.
+The preliminary pilot remains archived under
+`findings/gpt-pilot-2026-11-29/`. It has nine completed runs across full,
+no-reflection, and deterministic-template arms, but the template arm used the
+legacy profile while the others used the reference profile, all runs exceeded
+the configured oracle budget, and there are no human review decisions. It
+cannot support a fair search-quality comparison and is not required to be
+repeated under the current contribution direction. Retain it as historical
+engineering evidence only.
 
 ## Exit evidence
 
-The evaluation answers whether the proposed solution improves meaningful
-upstream-report discovery and cost under a common budget.
-
-Code-support is committed in `16be4af`. Reviewed compiler-defect cluster counts
-and run-level budget/stop accounting are wired into evaluation output, and
-baseline/pilot scaffolds are available under `agent/eval/`.
-
-Commit `860affb` retains the preliminary pilot under
-`findings/gpt-pilot-2026-11-29/`. All nine runs completed across full search,
-no-reflection, and deterministic templates, with three repeats each. The
-archive has 28 finding records, with human cluster review pending.
-
-The 2026-11-30 inspection found actual oracle use of 51–88 executions against
-50 configured per run. Template findings used the legacy profile, while
-full-search and no-reflection findings used the reference profile. The next
-controlled pilot needs aligned comparison profiles and effective common-budget
-accounting. Review output also needs verification against both the agreed broad
-compatibility and strict compiler-defect cluster outcomes.
-
-The full model/baseline matrix remains pending. A new paid campaign requires
-an agreed endpoint configuration, cost ceiling, corpus, arms, and run budgets.
-See `../session-status.md` for the current evidence and next executable step.
+Milestone 6 is complete when the contribution claim is bounded by a focused
+related-work review and the paper's selected cross-testing cases have explicit
+versions, raw evidence, classification, minimization, replay, and provenance.
+No broad baseline/model matrix or minimum upstream-report count is implied.

@@ -5,31 +5,27 @@ status: partial
 depends_on:
   - 4-triage-and-preflight
 expected_content:
-  - archival versus mutation eligibility
-  - evidence-supported family novelty and diagnostic progress
-  - repetition-aware parent and seed scheduling
-  - hypothesis-directed generation and stateful scenarios
-  - novelty-aware triage and diagnostic reflection
-  - traceable search-quality and feedback cost counters
+  - valid, reachable probes for the Solc/Solang case study
+  - useful stateful tests and reproducible minimized witnesses
+  - archival separation for invalid probes and harness artifacts
 exit_criteria:
   - known artifacts and invalid probes do not become normal parents
-  - repeated offspring without diagnostic progress lose selection priority
-  - generation and mutation use established behavior and open questions
-  - useful agreeing controls update the relevant hypothesis
-  - supported stateful scenarios have observable reference expectations
+  - relevant stateful controls demonstrate that intended behavior is reached
+  - invalid and harness-artifact probes do not become normal mutation parents
+  - repeated or irrelevant tests do not dominate useful case generation
   - focused regressions and full non-slow agent checks pass
-  - implementation evidence is recorded for milestone 6 quality evaluation
+  - implementation evidence is recorded for milestone 6 evaluation
 research_owner: researcher-and-advisor
 implementation_owner: coding-agent
 ---
-
 # Corpus and feedback
 
 ## Goal
 
-Reduce repetitive, low-value exploration and increase reproducible tests that
-expose distinct reportable behavior or resolve an uncertain mechanism.
-Connect generation, scheduling, and feedback to that objective.
+Support the Solc/Solang cross-testing contribution by producing valid,
+reachable, interpretable tests and preserving minimized, reproducible
+witnesses. This milestone is engineering support, not a separate claim that
+our search method outperforms alternatives.
 
 ## Work
 
@@ -124,12 +120,45 @@ For example, the full/0 crypto notebook contains both repeated digest
 comparisons and a preimage-inspection follow-up that adds diagnostic evidence.
 Each follow-up needs an evidence-based assessment of its information gain.
 
-## Implementation sequence
+## Prior implementation sequence (retained for context)
 
 Use the existing corpus, probe archive, notebooks, prompts, and review records.
-The researcher authorized this roadmap revision on 2026-11-30. The following
-sequence defines the next implementation work. Concrete scheduling weights and
-the pilot budget need evidence from the corresponding checks and measurements.
+The sequence below was authored on 2026-11-30. Its review-first execution
+ordering is superseded by the 2026-12-04 priority correction above. Keep the
+details as context; use the linked roadmap set for current work. Concrete
+scheduling weights and the pilot budget need evidence from the corresponding
+checks and measurements.
+
+## Priority correction and execution roadmap (2026-12-04)
+
+The researcher clarified that the immediate priority is producing more
+meaningful probes, not extending analysis of already-produced outputs. The
+earlier sequence remains useful for context, but its review-first ordering is
+superseded for execution. Review only the evidence needed to formulate and test
+generation changes; do not make exhaustive historical review a prerequisite.
+
+The earlier optional sub-roadmap was deleted on 2026-12-04 after the researcher
+decided it was unnecessary as a separate workstream. The required implementation
+scope is listed below. Search-effectiveness claims are not part of this
+milestone.
+
+The required implementation scope is deliberately narrow:
+
+1. Repair concrete prompt/seed contradictions and target-dispatch mismatches
+   that cause invalid or misleading Solc/Solang probes.
+2. Ensure stateful tests reach their intended entry points and include
+   observable readback when state is part of the claim.
+3. Preserve full original reports, versions, and minimized witness/replay
+   provenance; do not let invalid probes or known harness artifacts enter the
+   normal mutation corpus.
+4. Add question-directed generation, semantic mutation, or repetition-aware
+   scheduling only when a concrete failure mode blocks useful cross-testing.
+   These are implementation techniques, not mandatory sub-contributions.
+5. Run focused regressions and the normal agent/oracle checks. Record exact
+   evidence and remaining limitations.
+
+Do not implement an elaborate intent schema, model matrix, or scheduling
+research solely to complete a roadmap checklist.
 
 ### 1. Establish useful and repetitive outcomes
 
@@ -205,15 +234,12 @@ legacy replay controls when their paths are affected. Run Ruff formatting and
 lint checks and `git diff --check`. Record failed checks, skips, exact tool
 versions, and pending runtime checks in `../session-status.md`.
 
-## Empirical validation handoff
+## Evaluation handoff
 
-Use Milestone 6's controlled quality pilot to compare the recorded
-pre-follow-up implementation with the revised search loop. Both configurations
-use the same reference profile, effective oracle budget, corpus, model setup,
-and common harness corrections. Track reviewed clusters, repeated-family rate,
-diagnostic progress, candidate precision, invalid/artifact rates, and cost.
-The pilot outcome determines the next search iteration and the scale of the
-full campaign.
+Milestone 6 validates the tool and representative cross-toolchain findings
+under the current contribution direction. A controlled before/after quality
+pilot is optional; run it only if a search-improvement claim is retained.
+Implementation completion and empirical search-quality claims remain separate.
 
 A compact reproducer of a distinct defect or consequential compatibility gap
 can be a strong result. Test usefulness depends on supported behavior,

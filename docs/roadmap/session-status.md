@@ -2,6 +2,75 @@
 
 ## Last checkpoint
 
+Roadmap alignment checkpoint 2026-12-04T07:15Z against `721b755`. The
+researcher confirmed the primary direction is cross-testing Solc and Solang in
+the current EVM/Polkadot case study. The roadmap no longer requires search
+method comparisons, a model matrix, a quality pilot, or a minimum report count.
+Milestone 5 now covers only concrete tool-quality needs; elaborate
+probe-intent and scheduling designs are optional/deferred. Milestone 6 focuses
+on oracle validation and representative, reviewed, minimized, replayable
+findings. Milestone 7 focuses on the reproducible evidence set and paper.
+
+**Next executable step:** conduct a focused related-work review of Solidity
+compiler testing and cross-backend Solc/Solang testing to establish the precise
+novelty gap. Then implement only the tool changes needed to make selected
+cross-toolchain cases valid, interpretable, and reproducible. The literature
+search to date is preliminary and is not sufficient to claim novelty.
+
+The researcher directed deletion of the optional meaningful-probe-generation
+sub-roadmap. Its deferred proposals are not active work; the minimum required
+tool-quality scope remains in `plans/5-corpus-and-feedback.md`.
+
+The roadmap revision modified `decisions.md`, `plan.md`, Milestones 5–7, and
+this handoff. After deletion, the affected Markdown was formatted and linted;
+lint reported zero issues, and `git diff --check` passed. No code or campaign
+was changed in this revision.
+
+Historical roadmap checkpoint 2026-12-04T04:35Z against `721b755`. The researcher
+requested a probe review and authorized further evidence gathering. A
+selective report is in `sessions/pilot-probe-review-2026-12-04.md`, with
+fresh controls in `findings/review-controls-20261204/`. Crypto preimage and
+uint16 controls establish documented target encoding differences. A two-step
+shift replay reproduces the mismatch and exposes the step-index restriction in
+strict reduction. Blockhash compile controls reproduce the target rejection with
+both uint64 and uint256 arguments. An overload replay passes with current
+dispatch and a former-encoding control reproduces the archived mismatch.
+The dispatch suite passed 15 tests with the existing websockets warning.
+These are agent reviews, not human-reviewed cluster counts or submissions.
+The researcher clarified that the project priority is producing meaningful
+outputs, not extended post-hoc analysis. A temporary optional sub-roadmap was
+created and then deleted at the researcher's direction. Its still-relevant
+minimum tool-quality scope is now in `plans/5-corpus-and-feedback.md`.
+Review-control outputs remain under `findings/review-controls-20261204/`.
+
+Historical research-direction checkpoint 2026-12-04T07:11Z against `721b755`. The
+researcher confirmed the intended contribution is the narrower Solc/Solang
+cross-testing setting. Search-method superiority, broad model/baseline
+comparisons, and a 15-report minimum are not requirements. The roadmap now
+defines focused oracle validation and representative, reviewed, minimized,
+replayable findings as the evaluation. Milestone 5 is narrowed to concrete
+tool-quality blockers; the elaborate probe-intent and scheduling packages are
+optional/deferred. A focused related-work review is still needed before making
+a novelty claim. Working-tree edits cover `decisions.md`, `plan.md`, and
+Milestones 5–7. The earlier probe review and controls remain preserved at their
+listed paths. Formatting/lint checks
+for that revision passed; the current alignment checkpoint further narrows
+Milestone 5 and replaces stale Milestone 6 and 7 requirements.
+
+## Historical handoff and pilot evidence
+
+The following entries preserve earlier notes for provenance. Their
+next-action recommendations and project-direction statements are superseded
+by the latest checkpoint above.
+
+Status review at 2026-12-04T04:02:12Z against revision `721b755` found a
+clean working tree. That revision committed the dispatch changes and test
+described as working-tree changes below. Their runtime verification remains
+unconfirmed. The archived pilot's `runs.csv` still records nine completed runs
+and budget overruns. No new implementation or experiment was undertaken in
+this status review. The next executable step remains Milestone 5 representative
+pilot review.
+
 Updated at 2026-11-30T05:22:45Z against repository revision `860affb`.
 The researcher authorized milestone and handoff edits to put the project back
 on track toward fewer repetitive, low-value probes and more useful results.
